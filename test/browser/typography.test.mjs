@@ -4,7 +4,7 @@ import { home } from './home.mjs';
 
 for (const tools of [false, true]) {
   test(`${tools ? '/tools/' : '/'} headings use one complete font in both themes`, async (t) => {
-    const page = await home(t, { tools, colorScheme: 'light' });
+    const page = await home(t, { tools, width: 320, colorScheme: 'light' });
     // Computed font-family alone cannot detect missing characters in a WOFF2 subset.
     const session = await page.context().newCDPSession(page);
     await session.send('DOM.enable');
@@ -20,10 +20,25 @@ for (const tools of [false, true]) {
         document.documentElement.dataset.theme = theme;
         await document.fonts.ready;
       }, theme);
+      const sections = await page.locator('h2').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node);
+          return [style.fontWeight, style.fontSize, style.lineHeight];
+        }),
+      );
+      assert.equal(sections[0][0], '600');
+      for (const section of sections) assert.deepEqual(section, sections[0]);
       for (const nodeId of nodeIds) {
         const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
         assert.deepEqual(fonts.map((f) => f.isCustomFont && f.familyName), ['StudySerif']);
       }
+    }
+    if (tools) {
+      // A line break just before “ab？” used to move the rest of the page as the font loaded.
+      const lines = await page.locator('#voice h2').evaluate((node) =>
+        Math.round(node.offsetHeight / parseFloat(getComputedStyle(node).lineHeight)),
+      );
+      assert.equal(lines, 1);
     }
   });
 }

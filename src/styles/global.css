@@ -163,7 +163,8 @@ h2 {
 }
 @media (max-width: 680px) {
   h2 {
-    font-size: clamp(24px, 7.2vw, 30px);
+    /* Keep the longest mixed Chinese/Latin title on one line at 320px. */
+    font-size: clamp(21px, 6.6vw, 30px);
   }
 }
 a {
