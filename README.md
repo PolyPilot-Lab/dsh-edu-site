@@ -1,8 +1,14 @@
-# DSH-EDU 官网
+# DSH-EDU 官网 · 把课件变成期末分数
 
-[dsh-edu.com](https://dsh-edu.com) 的独立 Astro 源码。应用开发、安装包和历史版本保留在 [PolyPilot-Lab/dsh-edu](https://github.com/PolyPilot-Lab/dsh-edu)。
+DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。练到不用提示也能做对。
 
-首页用三道预设选择题演示独立复测。看过提示或选错后答对仍标为受助。网页不调用模型，也不会将练习记录写入客户端。工具页收纳白板、字幕、互动实验、原页和草稿示例。
+**[下载 macOS / Android 客户端](https://github.com/PolyPilot-Lab/dsh-edu/releases/latest)** · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu) · [历史版本](https://github.com/PolyPilot-Lab/dsh-edu/releases)
+
+![官网首页展示一道来自课件的定积分练习，可以看提示或换一道题](public/og.jpg)
+
+这里是 `dsh-edu.com` 的 Astro 网站源码。首页用三道预设选择题演示独立复测。看过提示或选错后再答对，原题仍显示「待独立过」。换一道题，第一次就独立答对，原题才会标为「独立过」。
+
+网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。工具页展示白板、字幕、互动实验、原页和草稿。
 
 ## 本地开发
 
