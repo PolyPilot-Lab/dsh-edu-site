@@ -38,3 +38,10 @@ test('discard invalid dates and incomplete counts from the published cache', () 
   assert.equal(readSnapshot({ ...prior, [grind]: undefined }, today), undefined);
   assert.deepEqual(readSnapshot({ ...prior, extra: 'ignored' }, today), prior);
 });
+
+test('a double outage stops publication instead of rolling back to bundled counts', async () => {
+  const unavailable = async () => { throw new Error('GitHub unavailable'); };
+  for (const live of [undefined, { ...prior, [go]: null }]) {
+    await assert.rejects(refreshCredits(today, readSnapshot(live, today), unavailable), /GitHub unavailable/);
+  }
+});

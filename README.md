@@ -52,7 +52,7 @@ npm run dev
 
 ## 页尾致谢
 
-[开发与致谢](https://dsh-edu.com/#credits)区分 PolyPilot-Lab 的开发工作、DSH-Go 的客户端基础和 DSH-Grind 的设计启发。仓库链接与说明由本站维护。执行 `node tools/credits.mjs` 可从 GitHub 同步两个项目的 Star 和 Fork 数，统计日期采用北京时间。自动发布优先复用当天已发布的 `/credits.json`。任一仓库读取失败时保留最近的完整快照和原统计日期，页面无需访问 GitHub API。
+[开发与致谢](https://dsh-edu.com/#credits)区分 PolyPilot-Lab 的开发工作、DSH-Go 的客户端基础和 DSH-Grind 的设计启发。仓库链接与说明由本站维护。执行 `node tools/credits.mjs` 可从 GitHub 同步两个项目的 Star 和 Fork 数，统计日期采用北京时间。自动发布优先复用当天已发布的 `/credits.json`。任一仓库读取失败时保留线上快照和原统计日期。若线上快照也不可用，本次不发布，留待下次检查。访客浏览页面无需访问 GitHub API。
 
 ## 自动发布
 

@@ -38,7 +38,6 @@ export async function refreshCredits(today, previous, request) {
 
 if (import.meta.main) {
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format();
-  const bundled = readSnapshot(JSON.parse(await readFile(snapshot, 'utf8')), today);
   let live;
   if (process.argv[2]) {
     try {
@@ -47,8 +46,9 @@ if (import.meta.main) {
       // The site may not have published its first snapshot yet.
     }
   }
-  const previous = live && (!bundled || live.asOf >= bundled.asOf) ? live : bundled;
-  const data = await refreshCredits(today, previous, async (repo) => {
+  // The bundled copy is for offline builds only. If neither live source can
+  // be read, fail before publishing an older snapshot over a newer one.
+  const data = await refreshCredits(today, live, async (repo) => {
     const response = await fetch('https://api.github.com/repos/' + repo, {
       headers: process.env.GH_TOKEN ? { Authorization: 'Bearer ' + process.env.GH_TOKEN } : {},
       signal: AbortSignal.timeout(10000),
