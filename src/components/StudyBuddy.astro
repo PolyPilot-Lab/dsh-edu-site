@@ -1,5 +1,5 @@
 ---
-import '../styles/study-buddy.css';
+import BuddyBubble from './BuddyBubble.astro';
 
 const poses = {
   labs:    ['mint-growing',    412, 462, '#d4e4da', [[168, 230], [242, 230]]],
@@ -67,12 +67,6 @@ const base = import.meta.env.BASE_URL;
       <path d="M38 4Q39 13 46 14Q39 15 38 24Q37 15 30 14Q37 13 38 4Z"/>
       <path d="M151 72Q152 82 160 83Q152 84 151 94Q150 84 142 83Q150 82 151 72Z"/>
     </svg>
-    <span class="buddy-bubble" aria-hidden="true">
-      <svg viewBox="0 0 40 34">
-        <path d="M9 25C-3 15 6 3 21 3C32 3 38 8 38 16C38 23 29 29 18 27L8 32Z"/>
-        <path class="buddy-dots" d="M13 15h.1M21 15h.1M29 15h.1"/>
-        <path class="buddy-close" d="m17 11 8 8m0-8-8 8"/>
-      </svg>
-    </span>
+    <BuddyBubble />
   </button>
 </div>

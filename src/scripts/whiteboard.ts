@@ -5,7 +5,9 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (t: number) => 1 - (1 - clamp(t)) ** 3;
 const byId = <T extends Element = HTMLElement>(id: string) => document.querySelector<T>('#' + id)!;
 
-export function mountWhiteboard() {
+export type BoardStep = 'intro' | 'start' | 'moving' | 'double' | 'bars';
+
+export function mountWhiteboard(onStep: (step: BoardStep) => void) {
   const lesson = byId('lesson');
   const board = byId('board');
   const theater = byId<HTMLDialogElement>('theater');
@@ -83,6 +85,7 @@ export function mountWhiteboard() {
       range.setAttribute('aria-valuetext', `上限 ${value}`);
       return;
     }
+    onStep(b === 1 ? 'start' : b < 2 ? 'moving' : 'double');
     shade(b);
     equation.textContent = `${value}³ = ${exact}`;
     // The result can grow from a single digit to a three-place decimal.
@@ -98,6 +101,7 @@ export function mountWhiteboard() {
   }
 
   function drawBars(n: number) {
+    onStep('bars');
     const { bars: slices, estimate } = midpoint(upper, n);
     const fragment = document.createDocumentFragment();
     for (const [i, rect] of slices.entries()) {
@@ -255,6 +259,7 @@ export function mountWhiteboard() {
       if (lab) divide(2);
       else {
         lesson.dataset.intro = 'playing';
+        onStep('intro');
         follow.textContent = '看分段估算';
         title.textContent = '上限从 1 变到 2，观察曲线 3x² 下的面积。';
         setUpper(1, true);
