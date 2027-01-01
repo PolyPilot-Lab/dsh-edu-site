@@ -61,6 +61,7 @@
   handle.addEventListener('lostpointercapture', () => { drag = false; });
   box.addEventListener('click', (e) => { if (e.target === box || (e.target as HTMLElement).closest('.layer')) set(e.clientX); });
   slider.addEventListener('keydown', (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const cur = Number(slider.getAttribute('aria-valuenow'));
     const keys: Record<string, number> = {
       ArrowLeft: cur - 5, ArrowRight: cur + 5, ArrowDown: cur - 5, ArrowUp: cur + 5, Home: 4, End: 96,
