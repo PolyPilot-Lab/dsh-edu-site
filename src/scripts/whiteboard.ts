@@ -232,7 +232,7 @@ export function mountWhiteboard() {
     else run();
   });
 
-  let dragging: number | null = null;
+  let drag: { id: number; x: number; y: number; pending: boolean } | null = null;
   function slide(event: PointerEvent) {
     const transform = plot.getScreenCTM();
     if (!transform) return;
@@ -244,17 +244,30 @@ export function mountWhiteboard() {
     const matrix = plot.getScreenCTM();
     if (!matrix || new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()).x < X(1) - 22)
       return;
-    finish();
-    markup.reset();
-    dragging = event.pointerId;
-    plot.setPointerCapture(dragging);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pending: true };
+    plot.setPointerCapture(event.pointerId);
+    if (event.pointerType !== 'touch') takeOver(event);
+  });
+
+  // A vertical scroll also starts with pointerdown. Wait for horizontal intent
+  // or a completed tap before changing the lesson or clearing the student's ink.
+  function takeOver(event: PointerEvent) {
+    if (!drag || drag.id !== event.pointerId || lab || plot.classList.contains('marking')) return;
+    if (drag.pending) {
+      const dx = Math.abs(event.clientX - drag.x);
+      const dy = Math.abs(event.clientY - drag.y);
+      if (event.type === 'pointermove' && (dx < 6 || dx <= dy)) return;
+      if (event.type === 'pointerup' && dy >= 6 && dy >= dx) return;
+      drag.pending = false;
+      finish();
+      markup.reset();
+    }
     slide(event);
-  });
-  plot.addEventListener('pointermove', (event) => {
-    if (event.pointerId === dragging) slide(event);
-  });
-  plot.addEventListener('lostpointercapture', () => {
-    dragging = null;
+  }
+  plot.addEventListener('pointermove', takeOver);
+  plot.addEventListener('pointerup', takeOver);
+  plot.addEventListener('lostpointercapture', (event) => {
+    if (drag?.id === event.pointerId) drag = null;
   });
 
   // Move the same live SVG into the dialog. Values and playback survive resizing.
