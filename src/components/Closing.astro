@@ -1,63 +1,73 @@
 ---
-import '../styles/closing.css';
 import release from '../data/release.json';
-const mib = (bytes: number) => Math.round(bytes / 1024 ** 2);
+import '../styles/closing.css';
+
 const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
+const installers = [
+  {
+    name: 'macOS', type: 'ZIP', support: 'Apple 芯片 · arm64', file: release.macos,
+    icon: 'M4 16V5h16v11M2 16h20l-1 3H3z',
+  },
+  {
+    name: 'Android', type: 'APK', support: 'arm64 · 侧载安装', file: release.android,
+    icon: 'M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM10.5 19h3',
+  },
+];
 ---
 
-<section class="section closing" id="download">
-  <div class="container">
-    <svg class="emblem" viewBox="18 18 72 72" aria-hidden="true">
-      <defs>
-        <linearGradient id="emBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1F5E7A"></stop>
-          <stop offset="100%" stop-color="#2F8F83"></stop>
-        </linearGradient>
-      </defs>
-      <rect x="18" y="18" width="72" height="72" rx="16" fill="url(#emBg)"></rect>
-      <polygon points="25,44 51.5,50 51.5,79 25,72.5" fill="#FAFDFF"></polygon>
-      <polygon points="56.5,50 83,44 83,72.5 56.5,79" fill="#D6F4EE"></polygon>
-      <polygon points="49,50.5 59,50.5 59,78.5 49,78.5" fill="#FAFDFF" opacity="0.9"></polygon>
-      <polygon class="star" points="54,21.5 58,32 68.5,36 58,40 54,50.5 50,40 39.5,36 50,32" fill="#FFD97D"></polygon>
-    </svg>
-    <header class="sec-head center reveal" style="margin-bottom:0">
-      <p class="eyebrow">DSH-EDU · {release.tag} · AGPL-3.0</p>
-      <h2>从自己的第一道题开始。</h2>
-      <p class="sec-lead">客户端免费开源。AI 讲题和手写批改需联网，自备模型 API Key，费用按所选服务商的标准计算。默认朗读无需额外的语音密钥。</p>
+<section id="download" class="closing" aria-labelledby="download-title">
+  <div class="container download-grid">
+    <header>
+      <p class="download-edition">
+        <img class="emblem" src={import.meta.env.BASE_URL + 'favicon.svg'} width="36" height="36" alt="" />
+        下载客户端 <span>{release.tag}</span>{release.tag.includes('-') && <strong>预发布版</strong>}
+      </p>
+      <h2 id="download-title">拿自己的课件试一次。</h2>
+      <p class="download-terms">
+        客户端免费开源。AI 出题、讲题和手写批改需联网并自备模型 API Key，费用按所选服务商的标准计算。
+      </p>
     </header>
 
-    <div class="dl-grid">
-      <a class="dl card reveal" href={release.macos.url}>
-        <b>macOS</b><span>Apple 芯片（arm64）· 约 {mib(release.macos.bytes)} MiB</span><span class="go">下载 .zip →</span>
-      </a>
-      <a class="dl card reveal" href={release.android.url}>
-        <b>Android</b><span>arm64 侧载 APK · 约 {mib(release.android.bytes)} MiB</span><span class="go">下载 .apk →</span>
-      </a>
-      <a class="dl card reveal" href={`${GH}/releases`}>
-        <b>全部版本</b><span>发行说明与历史安装包</span><span class="go">查看 GitHub Releases →</span>
-      </a>
-    </div>
+    <div class="downloads">
+      {installers.map(({ name, type, support, file, icon }) => (
+        <a class="dl" href={file.url}>
+          <svg class="device" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+          <span>
+            <b>{name}</b>
+            <small>{support} · <span>约 {Math.round(file.bytes / 1024 ** 2)} MiB</span></small>
+          </span>
+          <span class="download-action">
+            下载 {type}
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+              <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+            </svg>
+          </span>
+        </a>
+      ))}
+      <div class="download-links">
+        <a href={release.checksums.url}>SHA-256 校验</a>
+        <a href={release.notes}>本版更新</a>
+        <a href={`${GH}/releases`}>全部版本</a>
+        <a href={GH}>GitHub 源码</a>
+      </div>
 
-    <p class="download-links">
-      <a href={release.checksums.url}>校验安装包</a>
-      · <a href={release.notes}>本版更新</a>
-      · <a href={GH}>查看源码</a>
-    </p>
-    <details class="honest card reveal">
-      <summary>使用前你应该知道的 4 件事</summary>
-      <ul>
-        <li>资料解析、数学核验和练习记录在本机完成。向 AI 提问时，问题和你附上的内容会发给所选的模型服务商。</li>
-        <li>Android 版为了在本机私有目录运行内置引擎，只能侧载安装，无法上架应用商店；iOS 需自签，鸿蒙需旁加载。</li>
-        <li>AI 解题和出题可能出错，考试与作业请以课程原文和老师要求为准。</li>
-        <li>DSH-EDU 是基于 DSH Go 与 DeepSeek Harness 的开源社区教育项目，与 DeepSeek 没有官方关联。</li>
-      </ul>
-    </details>
+      <details class="download-help">
+        <summary>安装、隐私与 AI 使用说明</summary>
+        <ul>
+          <li>安装包由 GitHub Releases 提供。Android 版在本机私有目录运行内置引擎，仅支持侧载安装。iOS 需自签，鸿蒙需旁加载。</li>
+          <li>资料解析、数学核验和练习记录在本机完成。向 AI 提问时，问题和你附上的内容会发送给所选模型服务商。</li>
+          <li>默认朗读无需额外的语音密钥。AI 解题和出题可能出错，考试与作业请以课程原文和老师要求为准。</li>
+        </ul>
+      </details>
+    </div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
-    <span>© 2027 DSH-EDU · <a href={`${GH}/blob/main/LICENSE`}>AGPL-3.0</a></span>
-    <span>基于 <a href="https://github.com/ccch1mneyyy/dsh-go">DSH Go</a> 与 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> · 字体：霞鹜文楷、Caveat、JetBrains Mono（SIL OFL 1.1）</span>
+    <span>© 2027 DSH-EDU · <a href={`${GH}/blob/main/LICENSE`}>AGPL-3.0</a> · <a href={import.meta.env.BASE_URL + 'fonts/OFL.txt'}>字体许可</a></span>
+    <span>基于 <a href="https://github.com/ccch1mneyyy/dsh-go">DSH Go</a> 与 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> 的开源社区项目，与 DeepSeek 没有官方关联。</span>
   </div>
 </footer>
