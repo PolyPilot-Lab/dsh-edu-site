@@ -80,7 +80,7 @@ export function mountPractice() {
       record(true);
       reason.textContent = '一次答对';
       status.textContent = '一次答对！例 03 已从待复习中划掉。';
-      next.textContent = '重新体验 ↻';
+      next.textContent = '重新体验';
     } else {
       reason.textContent = usedHint ? '借助提示答对' : '试错后答对';
       status.textContent = reason.textContent + '了。换道新题，再独立做一次。';
@@ -102,7 +102,7 @@ export function mountPractice() {
     reason.textContent = '尚未作答';
     document.getElementById('current')!.textContent = integral(variants[index]);
     count();
-    next.textContent = index === variants.length - 1 ? '重新体验 ↻' : '换一道 ↻';
+    next.textContent = index === variants.length - 1 ? '重新体验' : '换一道 →';
     status.textContent = restart ? '已重置示例 · 作答仅在本页有效' : '换了新题。这次试试不看提示，一次答对。';
     input.focus({ preventScroll: true });
   });

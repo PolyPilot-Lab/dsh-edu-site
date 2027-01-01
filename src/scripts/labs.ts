@@ -180,7 +180,7 @@ function mountMatrix() {
     box.innerHTML = cells.join('');
     op.textContent = `${k}/${STEPS.length - 1} · ${s.op}`;
     (document.getElementById('matrixPrev') as HTMLButtonElement).disabled = k === 0;
-    (document.getElementById('matrixNext') as HTMLButtonElement).textContent = k === STEPS.length - 1 ? '重来 ↺' : '下一步 →';
+    (document.getElementById('matrixNext') as HTMLButtonElement).textContent = k === STEPS.length - 1 ? '重来' : '下一步 →';
   };
   document.getElementById('matrixPrev')!.addEventListener('click', () => { k = Math.max(0, k - 1); render(); });
   document.getElementById('matrixNext')!.addEventListener('click', () => { k = k === STEPS.length - 1 ? 0 : k + 1; render(); });

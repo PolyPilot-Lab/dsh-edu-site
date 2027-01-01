@@ -122,7 +122,7 @@ export function mountHero() {
   slider.addEventListener('pointerdown', userMove);
 
   // Drag directly on the board too: horizontal position maps to b.
-  const svg = board.querySelector('svg')!;
+  const svg = board.querySelector<SVGSVGElement>('.board-svg')!;
   let dragging = false;
   const boardToB = (e: PointerEvent) => {
     const r = svg.getBoundingClientRect();

@@ -1,89 +1,56 @@
 #!/usr/bin/env python3
-"""Subset the site's self-hosted fonts to the glyphs the pages actually use.
+"""Build the site's shared LXGW WenKai Medium subset after editing site copy.
 
-Use the SIL OFL 1.1 fonts from the application's app/assets/fonts folder:
+Source (SIL OFL 1.1):
 https://github.com/PolyPilot-Lab/dsh-edu/tree/93026500cd1d09b8adc9e5345eaf8c6b8dcf949e/app/assets/fonts
-Run from this repository after changing headings or handwriting:
 
-  python3 tools/subset-fonts.py \
-    --lxgw ../dsh-edu/app/assets/fonts/LxgwWenKai-Medium-Subset.ttf \
-    --caveat ../dsh-edu/app/assets/fonts/Caveat-Bold.ttf \
-    --mono ../dsh-edu/app/assets/fonts/JetBrainsMono-Regular.ttf \
-    --serif NotoSerifSC-SemiBold.otf
-
-Heading font: https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/SimplifiedChinese
+  python3 tools/subset-fonts.py --lxgw ../dsh-edu/app/assets/fonts/LxgwWenKai-Medium-Subset.ttf
 
 Requires: pip install fonttools brotli
 """
 import argparse
-import glob
-import json
-import os
-import re
+from pathlib import Path
 
 from fontTools import subset
 
-SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(SITE, 'public', 'fonts')
-ASCII = ''.join(chr(c) for c in range(0x20, 0x7F))
-MATH = '²³¹⁰ⁿ₀₁₂₃ₐᵇˣ−×÷·≈→←↩↺⇆∫∑√πΔ∞≤≥≠±°…—–“”‘’'
+SITE = Path(__file__).resolve().parents[1]
+OUT = SITE / 'public' / 'fonts' / 'study-notes.woff2'
 
 
-def heading_text() -> str:
-    """Collect literal h1/h2 text from both routes, plus the dynamic slogan and example labels."""
-    with open(os.path.join(SITE, 'src', 'data', 'headline.json'), encoding='utf-8') as f:
-        slogan = json.load(f)
-    text = [slogan['lead'], slogan['emphasis'], '例 0123456789']
-    for path in glob.glob(os.path.join(SITE, 'src', '**', '*.astro'), recursive=True):
-        with open(path, encoding='utf-8') as f:
-            for title in re.findall(r'<h[12]\b[^>]*>(.*?)</h[12]>', f.read(), re.S):
-                text.append(re.sub(r'<[^>]*>|\{[^}]*\}|\s+', '', title))
-    return ''.join(text)
+def site_characters() -> set[str]:
+    """Include hidden, generated and interactive text, not just the first HTML frame."""
+    chars = {chr(code) for code in range(32, 127)}
+    chars.update('０１２３４５６７８９＋－．')
+    for path in (SITE / 'src').rglob('*'):
+        if path.suffix in {'.astro', '.css', '.ts', '.json'}:
+            chars.update(path.read_text(encoding='utf-8'))
+    # The spoken formula uses ˣ, while visible powers are typeset with <sup>x</sup>.
+    return chars.difference('ˣ\r\n\t')
 
 
-def hand_text() -> str:
-    """Only text drawn in the handwriting face: `hand-zh` elements and <!-- hand --> regions."""
-    text = []
-    for path in glob.glob(os.path.join(SITE, 'src', '**', '*.astro'), recursive=True):
-        with open(path, encoding='utf-8') as f:
-            src = f.read()
-        text += re.findall(r'<!-- hand -->(.*?)<!-- /hand -->', src, re.S)
-        text += re.findall(r'class="[^"]*hand-zh[^"]*"[^>]*>([^<]*)<', src)
-    return ''.join(text)
-
-
-def run(src: str, dst: str, chars: str, family: str = "") -> None:
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--lxgw', required=True)
+    args = parser.parse_args()
     opts = subset.Options()
     opts.flavor = 'woff2'
     opts.layout_features = ['kern', 'liga', 'calt']
     opts.name_IDs = ['*']
     opts.notdef_outline = True
-    font = subset.load_font(src, opts)
+    font = subset.load_font(args.lxgw, opts)
+    chars = site_characters()
+    missing = chars.difference(map(chr, font.getBestCmap()))
+    if missing:
+        raise ValueError(f"Missing source glyphs: {''.join(sorted(missing))}")
     sub = subset.Subsetter(opts)
-    sub.populate(text=chars)
+    sub.populate(text=''.join(sorted(chars)))
     sub.subset(font)
-    # Avoid carrying a reserved family name into a modified font.
-    if family:
-        for name in font['name'].names:
-            if name.nameID in (1, 3, 4, 6, 16, 18, 21, 25):
-                name.string = family.encode(name.getEncoding())
-    subset.save_font(font, dst, opts)
-    print(f'{os.path.basename(dst)}: {os.path.getsize(dst) / 1024:.1f} KiB')
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--lxgw', required=True)
-    ap.add_argument('--caveat', required=True)
-    ap.add_argument('--mono', required=True)
-    ap.add_argument('--serif', required=True)
-    a = ap.parse_args()
-    os.makedirs(OUT, exist_ok=True)
-    run(a.serif, os.path.join(OUT, 'study-serif.woff2'), heading_text(), 'StudySerif')
-    cjk = ''.join(sorted(set(re.findall(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', hand_text()))))
-    run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH + '′§①②③', 'StudyNotes')
-    run(a.caveat, os.path.join(OUT, 'caveat.woff2'), ASCII + MATH)
-    run(a.mono, os.path.join(OUT, 'jbmono.woff2'), ASCII + MATH)
+    # Do not use a reserved family name for a modified font.
+    for name in font['name'].names:
+        if name.nameID in (1, 3, 4, 6, 16, 18, 21, 25):
+            name.string = 'StudyNotes'.encode(name.getEncoding())
+    subset.save_font(font, str(OUT), opts)
+    print(f'{OUT.name}: {len(chars)} characters, {OUT.stat().st_size / 1024:.1f} KiB')
 
 
 if __name__ == '__main__':

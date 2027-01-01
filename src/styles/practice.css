@@ -197,7 +197,7 @@
 }
 .example {
   position: relative;
-  font: 600 1.13em var(--face);
+  font: 600 1.13em var(--site-font);
   letter-spacing: 0.03em;
 }
 .won .example::after {
@@ -245,17 +245,17 @@
 }
 .graph text {
   fill: currentColor;
-  font: 600 21px var(--face);
+  font: 600 21px var(--site-font);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .axes text {
-  font: italic 23px var(--math);
+  font: 500 23px var(--site-font);
 }
 .formula {
   color: var(--ink);
 }
 .graph .expression {
-  font: italic 36px var(--math);
+  font: 500 36px var(--site-font);
 }
 [data-theme='dark'] .ruling {
   opacity: 0.45;
@@ -325,7 +325,7 @@
   font-size: 24px;
 }
 .math {
-  font: italic 24px var(--math);
+  font: 500 24px var(--site-font);
 }
 dialog .math {
   font-size: 34px;

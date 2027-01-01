@@ -152,7 +152,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, clamp(44px, 13cqi, 64px)));
-  font: 500 21px/2 var(--sans);
+  font: 500 21px/2 var(--site-font);
   text-align: center;
   padding-inline: 5px;
   border-inline: 2px solid var(--accent);

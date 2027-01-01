@@ -54,7 +54,14 @@ export function mountReference(root: HTMLElement) {
     step = next;
     marks.forEach((m, i) => m.classList.toggle('lit', i === step));
     count.textContent = `${step + 1} / ${steps.length}`;
-    note.textContent = steps[step];
+    // WenKai has the letter x but no Unicode superscript x.
+    const [before, after] = steps[step].split('ˣ');
+    note.textContent = before;
+    if (after !== undefined) {
+      const power = document.createElement('sup');
+      power.textContent = 'x';
+      note.append(power, after);
+    }
     range.setAttribute('aria-valuetext', steps[step]);
     range.style.setProperty('--fill', (step / (steps.length - 1)) * 100 + '%');
   }
