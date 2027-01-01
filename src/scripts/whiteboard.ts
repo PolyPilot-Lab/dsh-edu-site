@@ -24,7 +24,7 @@ export function mountWhiteboard() {
   const guide = byId<SVGPathElement>('height');
   const equation = byId<SVGTextElement>('equation');
   const laser = byId<SVGPathElement>('laser');
-  const caption = byId('explain');
+  const caption = byId('answer');
   const title = byId<SVGTitleElement>('plot-title');
   const pointer = byId<SVGGElement>('pointer');
   const bars = byId<SVGGElement>('bars');
@@ -69,18 +69,22 @@ export function mountWhiteboard() {
   }
 
   // The red point, shaded area, expression and slider always share one bound.
-  function setUpper(b: number) {
+  function setUpper(b: number, sweeping = false) {
     upper = b;
     const exact = fmt(b ** 3);
     const value = fmt(b, 1);
+    range.value = readout.textContent = value;
+    range.style.setProperty('--progress', (b - 1) * 100 + '%');
+    if (sweeping) {
+      range.setAttribute('aria-valuetext', `上限 ${value}`);
+      return;
+    }
     shade(b);
     equation.textContent = `${value}³ = ${exact}`;
     // The result can grow from a single digit to a three-place decimal.
     const scale = Math.max(1, (value.length + exact.length + 3) / 7);
     underline.setAttribute('transform', `translate(86 0) scale(${scale} 1) translate(-86 0)`);
-    range.value = readout.textContent = value;
     range.setAttribute('aria-valuetext', `上限 ${value}，面积 ${exact}`);
-    range.style.setProperty('--progress', (b - 1) * 100 + '%');
     follow.textContent = b === 1 ? '试试分段估算' : `为什么是 ${exact}？`;
     title.textContent = `3x² 从 0 到 ${value} 的定积分是 ${exact}。`;
     caption.textContent =
@@ -123,7 +127,9 @@ export function mountWhiteboard() {
     });
   }
 
-  function render(t: number) {
+  // Only mutate active layers. Include the last frame of each interval even
+  // when the browser skipped past it (a busy main thread or a suspended tab).
+  function render(t: number, previous: number) {
     if (lab) {
       const n = Math.round(2 * 2 ** (4 * clamp(t / 2100)));
       if (count !== n) divide(n);
@@ -131,23 +137,33 @@ export function mountWhiteboard() {
     }
     // The opening sweep follows the exact parabola. Tick once per tenth, as
     // on the range control, and interpolate the laser tip between ticks.
-    const sweep = 1 + ease(t / 920);
-    const rounded = Math.round(sweep * 10) / 10;
-    if (upper !== rounded) setUpper(rounded);
-    if (t < 920) shade(sweep);
-    else if (laser.getAttribute('d')) shade(upper);
-    const wave = clamp((t - 680) / 620);
-    pulse.setAttribute('r', String(10 + 34 * ease(wave)));
-    pulse.setAttribute('opacity', String(Math.sin(wave * Math.PI) * 0.65));
-    const ring = clamp((t - 720) / 530);
-    loop.style.strokeDashoffset = String(1 - ring);
-    const writing = clamp((t - 1240) / 2060);
-    write(writing);
-    pen.setAttribute('visibility', t >= 1240 && t < 3460 ? 'visible' : 'hidden');
-    if (writing === 1) pen.setAttribute('transform', 'translate(384 67)');
-    underline.style.strokeDashoffset = String(1 - ease((t - 3360) / 320));
-    equation.style.opacity = String(ease((t - 3100) / 350));
-    laser.setAttribute('d', t < 920 ? arc(Math.max(1, sweep - 0.18), sweep) : '');
+    if (t < 920) {
+      const sweep = 1 + ease(t / 920);
+      const rounded = Math.round(sweep * 10) / 10;
+      if (upper !== rounded) setUpper(rounded, true);
+      shade(sweep);
+      laser.setAttribute('d', arc(Math.max(1, sweep - 0.18), sweep));
+    } else if (previous < 920) {
+      setUpper(2, true);
+      shade(2);
+      laser.setAttribute('d', '');
+    }
+    if (t >= 680 && previous < 1300) {
+      const wave = clamp((t - 680) / 620);
+      pulse.setAttribute('r', String(10 + 34 * ease(wave)));
+      pulse.setAttribute('opacity', wave === 1 ? '0' : String(Math.sin(wave * Math.PI) * 0.65));
+    }
+    if (t >= 720 && previous < 1250) loop.style.strokeDashoffset = String(1 - clamp((t - 720) / 530));
+    if (t >= 1240 && previous < 1240) pen.setAttribute('visibility', 'visible');
+    if (t >= 1240 && previous < 3300) write(clamp((t - 1240) / 2060));
+    if (t >= 3300 && previous < 3300) pen.setAttribute('transform', 'translate(384 67)');
+    if (t >= 3460 && previous < 3460) pen.setAttribute('visibility', 'hidden');
+    if (t >= 3100 && previous < 3100) {
+      delete lesson.dataset.intro;
+      setUpper(upper);
+    }
+    if (t >= 3100) equation.style.opacity = String(ease((t - 3100) / 350));
+    if (t >= 3360) underline.style.strokeDashoffset = String(1 - ease((t - 3360) / 320));
   }
 
   // A pointer gesture, navigation or a reduced-motion preference takes over
@@ -156,8 +172,11 @@ export function mountWhiteboard() {
     cancelAnimationFrame(frame);
     frame = 0;
     paused = false;
+    if (lesson.dataset.intro) {
+      delete lesson.dataset.intro;
+      setUpper(upper);
+    }
     write(1);
-    shade(upper);
     pulse.setAttribute('opacity', '0');
     laser.setAttribute('d', '');
     pen.setAttribute('visibility', 'hidden');
@@ -179,14 +198,23 @@ export function mountWhiteboard() {
       markup.reset();
       elapsed = 0;
       if (lab) divide(2);
-      else setUpper(1);
+      else {
+        lesson.dataset.intro = 'playing';
+        follow.textContent = '看分段估算';
+        title.textContent = '上限从 1 变到 2，观察曲线 3x² 下的面积。';
+        setUpper(1, true);
+        write(0);
+        loop.style.strokeDashoffset = underline.style.strokeDashoffset = '1';
+        equation.style.opacity = '0';
+      }
     }
     paused = false;
     playback('暂停');
     const start = performance.now() - elapsed;
     function tick(now: number) {
-      elapsed = Math.max(0, now - start);
-      render(elapsed);
+      const previous = elapsed;
+      elapsed = Math.max(previous, now - start);
+      render(elapsed, previous);
       if (elapsed >= duration()) finish();
       else frame = requestAnimationFrame(tick);
     }
@@ -202,10 +230,11 @@ export function mountWhiteboard() {
   });
   range.addEventListener('pointerdown', finish);
   range.addEventListener('input', () => {
+    const value = range.valueAsNumber;
     finish();
     markup.reset();
-    if (lab) divide(range.valueAsNumber);
-    else setUpper(range.valueAsNumber);
+    if (lab) divide(value);
+    else setUpper(value);
   });
 
   follow.addEventListener('click', () => {
@@ -307,8 +336,10 @@ export function mountWhiteboard() {
   });
   lesson.querySelector<HTMLElement>('.transport')!.hidden = false;
   lesson.querySelector<HTMLElement>('.lesson-controls')!.hidden = false;
-  setUpper(2);
-  if (!reduced.matches && Number(document.documentElement.dataset.motionTier) >= 2) run();
+  const autoplay = lesson.dataset.intro === 'pending' && !reduced.matches && !document.hidden;
+  delete lesson.dataset.intro;
+  if (autoplay) run();
+  else setUpper(2);
   return {
     leave: () => {
       finish();

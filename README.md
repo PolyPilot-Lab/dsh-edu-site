@@ -24,6 +24,8 @@ npm run dev
 
 `npm run build` 将页面生成到 `dist/`，可由静态服务器直接托管。提交前运行 `node tools/check-site.mjs` 检查构建产物。静态资源与字体同站提供，首页无需访问 GitHub API。脚本不可用时保留服务端生成的内容。
 
+在本机安装 Chrome 后，运行 `npm run build && npm run test:browser` 验证首页白板。测试直接读取 `dist/`，无需启动服务或访问线上站点。可用环境变量 `CHROME_PATH` 指定 Chromium 可执行文件。CI 会在站内资源检查后运行同一组浏览器测试。
+
 ## 维护
 
 - 在 `src/pages/` 组织页面，在 `src/components/` 修改文案和交互，在 `src/styles/` 修改样式。
