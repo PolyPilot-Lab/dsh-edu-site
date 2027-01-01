@@ -1,6 +1,7 @@
 import { checkAnswer, evaluate, integral, variants, type Attempt } from '../lib/practice';
 import { mountWhiteboard } from './whiteboard';
 import { mountSharedDesk } from './shared-desk';
+import { mountDemo } from './demo';
 
 export function mountPractice() {
   const quiz = document.getElementById('retest')!;
@@ -21,6 +22,7 @@ export function mountPractice() {
 
   const desk = mountSharedDesk();
   const lesson = mountWhiteboard(desk.board);
+  mountDemo(lesson.suspend);
   const count = () => {
     counter.textContent = `独立复测　0${index + 1} / 0${variants.length}`;
   };

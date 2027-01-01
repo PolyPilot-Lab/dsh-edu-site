@@ -434,9 +434,13 @@ export function mountWhiteboard(onStep: (step: BoardStep) => void) {
     theater.showModal();
     expand.focus();
   });
-  byId('source-question').addEventListener('click', () => {
+  // Opening a modal is a manual takeover. Keep this step until the user resumes.
+  function suspend() {
     idle.abort();
     pause();
+  }
+  byId('source-question').addEventListener('click', () => {
+    suspend();
     byId<HTMLDialogElement>('original').showModal();
   });
 
@@ -471,6 +475,7 @@ export function mountWhiteboard(onStep: (step: BoardStep) => void) {
   if (autoplay) run();
   else setUpper(2);
   return {
+    suspend,
     leave: () => {
       finish();
       collapse();

@@ -3,6 +3,32 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { home } from './home.mjs';
 
+for (const [phase, time, label] of [
+  ['intro', 1400, '继续'],
+  ['reading delay', 5000, '重播'],
+  ['midpoint preview', 12000, '继续'],
+]) {
+  test(`watching the film holds the board during the ${phase}`, async (t) => {
+    const page = await home(t, { reducedMotion: 'no-preference' });
+    const board = () => page.evaluate(() =>
+      ['#written', '#bars', '#equation', '#explain'].map((id) => document.querySelector(id).innerHTML),
+    );
+    await page.clock.runFor(time);
+    const before = await board();
+    await page.click('#watch-demo');
+    await page.clock.runFor(8600);
+    assert.equal(await page.locator('#client-demo').isVisible(), true);
+    assert.deepEqual(await board(), before);
+    await page.keyboard.press('Escape');
+    await page.clock.runFor(9000);
+    assert.deepEqual(await board(), before);
+    assert.equal(await page.innerText('#play span'), label);
+    await page.click('#play');
+    await page.clock.runFor(1800);
+    assert.notDeepEqual(await board(), before);
+  });
+}
+
 for (const [width, height, cut] of [[1280, 800, 'wide'], [320, 568, 'tall']]) {
   test(`client demo loads only the chosen ${cut} film on demand`, async (t) => {
     const page = await home(t, { width, height });

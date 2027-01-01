@@ -1,4 +1,4 @@
-export function mountDemo() {
+export function mountDemo(suspendBoard: () => void) {
   const watch = document.querySelector<HTMLAnchorElement>('#watch-demo')!;
   const dialog = document.querySelector<HTMLDialogElement>('#client-demo')!;
   const film = dialog.querySelector('video')!;
@@ -16,6 +16,7 @@ export function mountDemo() {
     const tall = matchMedia('(orientation: portrait)').matches;
     dialog.classList.toggle('tall', tall);
     dialog.showModal();
+    suspendBoard();
     film.src = tall ? watch.dataset.tall! : watch.href;
     play();
   });
