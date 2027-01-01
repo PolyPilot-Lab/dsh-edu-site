@@ -1,0 +1,305 @@
+import { arc, areaPath, fmt, midpoint, X, Y } from '../lib/lesson';
+import { mountMarkup } from './markup';
+
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const ease = (t: number) => 1 - (1 - clamp(t)) ** 3;
+const byId = <T extends Element = HTMLElement>(id: string) => document.querySelector<T>('#' + id)!;
+
+export function mountWhiteboard() {
+  const lesson = byId('lesson');
+  const board = byId('board');
+  const theater = byId<HTMLDialogElement>('theater');
+  const expand = byId<HTMLButtonElement>('expand');
+  const plot = byId<SVGSVGElement>('plot');
+  const play = byId<HTMLButtonElement>('play');
+  const follow = byId<HTMLButtonElement>('follow');
+  const range = byId<HTMLInputElement>('limit');
+  const parameter = byId('parameter');
+  const readout = byId('readout');
+  const proof = byId('proof');
+  const pulse = byId<SVGCircleElement>('pulse');
+  const gain = byId<SVGPathElement>('gain');
+  const stripes = byId<SVGPathElement>('stripes');
+  const trace = byId<SVGPathElement>('trace');
+  const guide = byId<SVGPathElement>('height');
+  const equation = byId<SVGTextElement>('equation');
+  const laser = byId<SVGPathElement>('laser');
+  const caption = byId('explain');
+  const title = byId<SVGTitleElement>('plot-title');
+  const pointer = byId<SVGGElement>('pointer');
+  const bars = byId<SVGGElement>('bars');
+  const loop = byId<SVGPathElement>('loop');
+  const pen = byId<SVGGElement>('pen');
+  const underline = byId<SVGPathElement>('underline');
+  const strokes = [...plot.querySelectorAll<SVGPathElement>('#written path')].map((path) => ({
+    path,
+    length: path.getTotalLength(),
+    // Every glyph has a local translation and scale relative to the plot.
+    transform: (path.parentNode as SVGGElement).transform.baseVal.consolidate()!.matrix,
+  }));
+  let upper = 2;
+  let count = 8;
+  let lab = false;
+  let frame = 0;
+  let elapsed = 0;
+  let paused = false;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = () => (lab ? 2250 : 3680);
+  const markup = mountMarkup(plot, finish);
+
+  function playback(label: '暂停' | '继续' | '重播') {
+    play.querySelector('span')!.textContent = label;
+    play.querySelector('path')!.setAttribute(
+      'd',
+      {
+        暂停: 'M7 3v14M13 3v14',
+        继续: 'M5 3l11 7-11 7Z',
+        重播: 'M4 7a7 7 0 1 1 .4 7M4 2v5h5',
+      }[label],
+    );
+  }
+
+  function shade(b: number) {
+    const area = areaPath(1, b);
+    gain.setAttribute('d', area);
+    stripes.setAttribute('d', area);
+    trace.setAttribute('d', arc(0, b));
+    pointer.setAttribute('transform', `translate(${X(b)} ${Y(b)})`);
+    guide.setAttribute('d', `M0 0V${251 - Y(b)}`);
+  }
+
+  // The red point, shaded area, expression and slider always share one bound.
+  function setUpper(b: number) {
+    upper = b;
+    const exact = fmt(b ** 3);
+    const value = fmt(b, 1);
+    shade(b);
+    equation.textContent = `${value}³ = ${exact}`;
+    // The result can grow from a single digit to a three-place decimal.
+    const scale = Math.max(1, (value.length + exact.length + 3) / 7);
+    underline.setAttribute('transform', `translate(86 0) scale(${scale} 1) translate(-86 0)`);
+    range.value = readout.textContent = value;
+    range.setAttribute('aria-valuetext', `上限 ${value}，面积 ${exact}`);
+    range.style.setProperty('--progress', (b - 1) * 100 + '%');
+    follow.textContent = b === 1 ? '试试分段估算' : `为什么是 ${exact}？`;
+    title.textContent = `3x² 从 0 到 ${value} 的定积分是 ${exact}。`;
+    caption.textContent =
+      b === 1
+        ? '课件原题的面积是 1。向右拖红点，看看多出多少。'
+        : `上限从 1 变到 ${value}，面积从 1 增至 ${exact}，多出 ${fmt(b ** 3 - 1)}。`;
+  }
+
+  function divide(n: number) {
+    count = n;
+    const { bars: slices, estimate } = midpoint(upper, n);
+    const measured = fmt(estimate, 4);
+    const exact = fmt(upper ** 3);
+    const fragment = document.createDocumentFragment();
+    for (const [i, rect] of slices.entries()) {
+      const bar = document.createElementNS(plot.namespaceURI, 'rect');
+      for (const [key, value] of Object.entries(rect)) bar.setAttribute(key, String(value));
+      if (i === Math.floor(n / 2)) bar.setAttribute('class', 'selected');
+      fragment.append(bar);
+    }
+    bars.replaceChildren(fragment);
+    range.value = String(n);
+    range.style.setProperty('--progress', ((n - 1) / 31) * 100 + '%');
+    range.setAttribute('aria-valuetext', `${n} 段，中点估计 ${measured}`);
+    readout.textContent = n + ' 段';
+    caption.textContent = `每段取中点的高度。矩形面积之和约 ${measured}，精确值 ${exact}。`;
+    title.textContent = `从 0 到 ${upper}，用 ${n} 个中点矩形估计的面积为 ${measured}，精确面积为 ${exact}。`;
+  }
+
+  // Reveal individual strokes, never a horizontal mask over a whole line.
+  function write(progress: number) {
+    const position = progress * strokes.length;
+    strokes.forEach(({ path, length, transform }, i) => {
+      const t = clamp(position - i);
+      path.style.strokeDashoffset = String(1 - t);
+      if (position >= i && position < i + 1) {
+        const p = path.getPointAtLength(t * length).matrixTransform(transform);
+        pen.setAttribute('transform', `translate(${p.x} ${p.y})`);
+      }
+    });
+  }
+
+  function render(t: number) {
+    if (lab) {
+      const n = Math.round(2 * 2 ** (4 * clamp(t / 2100)));
+      if (count !== n) divide(n);
+      return;
+    }
+    // The opening sweep follows the exact parabola. Tick once per tenth, as
+    // on the range control, and interpolate the laser tip between ticks.
+    const sweep = 1 + ease(t / 920);
+    const rounded = Math.round(sweep * 10) / 10;
+    if (upper !== rounded) setUpper(rounded);
+    if (t < 920) shade(sweep);
+    else if (laser.getAttribute('d')) shade(upper);
+    const wave = clamp((t - 680) / 620);
+    pulse.setAttribute('r', String(10 + 34 * ease(wave)));
+    pulse.setAttribute('opacity', String(Math.sin(wave * Math.PI) * 0.65));
+    const ring = clamp((t - 720) / 530);
+    loop.style.strokeDashoffset = String(1 - ring);
+    const writing = clamp((t - 1240) / 2060);
+    write(writing);
+    pen.setAttribute('visibility', t >= 1240 && t < 3460 ? 'visible' : 'hidden');
+    if (writing === 1) pen.setAttribute('transform', 'translate(384 67)');
+    underline.style.strokeDashoffset = String(1 - ease((t - 3360) / 320));
+    equation.style.opacity = String(ease((t - 3100) / 350));
+    laser.setAttribute('d', t < 920 ? arc(Math.max(1, sweep - 0.18), sweep) : '');
+  }
+
+  // A pointer gesture, navigation or a reduced-motion preference takes over
+  // immediately. Finishing never advances the student's chosen b or n.
+  function finish() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    paused = false;
+    write(1);
+    shade(upper);
+    pulse.setAttribute('opacity', '0');
+    laser.setAttribute('d', '');
+    pen.setAttribute('visibility', 'hidden');
+    equation.style.opacity = '1';
+    loop.style.strokeDashoffset = underline.style.strokeDashoffset = '0';
+    playback('重播');
+  }
+  function pause() {
+    if (!frame) return;
+    shade(upper);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    paused = true;
+    playback('继续');
+  }
+  function run() {
+    if (!paused) {
+      finish();
+      markup.reset();
+      elapsed = 0;
+      if (lab) divide(2);
+      else setUpper(1);
+    }
+    paused = false;
+    playback('暂停');
+    const start = performance.now() - elapsed;
+    function tick(now: number) {
+      elapsed = Math.max(0, now - start);
+      render(elapsed);
+      if (elapsed >= duration()) finish();
+      else frame = requestAnimationFrame(tick);
+    }
+    tick(performance.now());
+  }
+
+  play.addEventListener('click', () => (frame ? pause() : run()));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+  });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) finish();
+  });
+  range.addEventListener('pointerdown', finish);
+  range.addEventListener('input', () => {
+    finish();
+    markup.reset();
+    if (lab) divide(range.valueAsNumber);
+    else setUpper(range.valueAsNumber);
+  });
+
+  follow.addEventListener('click', () => {
+    finish();
+    markup.reset();
+    lab = !lab;
+    follow.setAttribute('aria-pressed', String(lab));
+    lesson.classList.toggle('lab', lab);
+    proof.hidden = !lab;
+    proof.textContent =
+      upper === 1
+        ? '先算原题。把 1 代入原函数 x³，再减去 0³，得到 1。'
+        : `和原题比，宽变为 ${upper} 倍，高变为 ${fmt(upper ** 2)} 倍，面积就是 ${fmt(upper ** 3)} 倍。`;
+    parameter.textContent = lab ? '分割矩形' : '拖动上限 b';
+    range.max = lab ? '32' : '2';
+    range.step = lab ? '1' : '0.1';
+    if (!lab) {
+      bars.replaceChildren();
+      setUpper(upper);
+      return;
+    }
+    follow.textContent = '← 回到上限';
+    if (reduced.matches) divide(8);
+    else run();
+  });
+
+  let dragging: number | null = null;
+  function slide(event: PointerEvent) {
+    const transform = plot.getScreenCTM();
+    if (!transform) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+    setUpper(Math.max(1, Math.min(2, Math.round((point.x - X(0)) / 22) / 10)));
+  }
+  plot.addEventListener('pointerdown', (event) => {
+    if (lab || plot.classList.contains('marking') || !event.isPrimary || event.button !== 0) return;
+    const matrix = plot.getScreenCTM();
+    if (!matrix || new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()).x < X(1) - 22)
+      return;
+    finish();
+    markup.reset();
+    dragging = event.pointerId;
+    plot.setPointerCapture(dragging);
+    slide(event);
+  });
+  plot.addEventListener('pointermove', (event) => {
+    if (event.pointerId === dragging) slide(event);
+  });
+  plot.addEventListener('lostpointercapture', () => {
+    dragging = null;
+  });
+
+  // Move the same live SVG into the dialog. Values and playback survive resizing.
+  function restore() {
+    if (lesson.parentElement === board) return;
+    markup.reset();
+    board.append(lesson);
+    board.style.height = '';
+    expand.setAttribute('aria-label', '展开白板，可用红笔批注');
+    expand.title = '展开白板';
+    expand.focus({ preventScroll: true });
+  }
+  function collapse() {
+    if (theater.open) theater.close();
+    restore();
+  }
+  theater.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    collapse();
+  });
+  expand.addEventListener('click', () => {
+    if (theater.open) return collapse();
+    board.style.height = board.getBoundingClientRect().height + 'px';
+    theater.querySelector('.exercise')!.append(lesson);
+    expand.setAttribute('aria-label', '收起白板');
+    expand.title = '收起白板';
+    theater.showModal();
+    expand.focus();
+  });
+  byId('source-question').addEventListener('click', () => {
+    pause();
+    byId<HTMLDialogElement>('original').showModal();
+  });
+
+  theater.addEventListener('close', () => {
+    if (!theater.open) restore();
+  });
+  lesson.querySelector<HTMLElement>('.transport')!.hidden = false;
+  lesson.querySelector<HTMLElement>('.lesson-controls')!.hidden = false;
+  setUpper(2);
+  if (!reduced.matches && Number(document.documentElement.dataset.motionTier) >= 2) run();
+  return {
+    leave: () => {
+      finish();
+      collapse();
+    },
+  };
+}

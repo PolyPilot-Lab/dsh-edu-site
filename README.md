@@ -6,7 +6,9 @@ DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题�
 
 [![打开 DSH-EDU 官网，试做一道来自课件的定积分练习](public/og.jpg)](https://polypilot-lab.github.io/dsh-edu-site/)
 
-这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。首页用三道预设选择题演示独立复测。看过提示或选错后再答对，原题仍显示「待独立过」。换一道题，第一次就独立答对，原题才会标为「独立过」。
+这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。在首页白板上拖动红点，观察定积分上限与面积的关系。点击「为什么是 8？」可用 1 到 32 个中点矩形估算面积。展开白板可用红笔批注。演示取材于[客户端的积分实验](https://github.com/PolyPilot-Lab/dsh-edu/blob/91780b8833f3a411daddc79dd32ddb3bbb5ee1ec/app/test/board/edu_board_archive_export_test.dart#L43-L55)，在浏览器本地计算。
+
+点击「换题自己算」，输入整数或小数即可核对新题。看过提示或答错后再答对，原题仍显示「待独立过」。换一道新题，第一次就独立答对，原题才会标为「独立过」。
 
 网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。[工具示例](https://polypilot-lab.github.io/dsh-edu-site/tools/)展示白板、字幕、互动实验、原页和草稿。
 

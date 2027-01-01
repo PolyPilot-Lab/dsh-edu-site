@@ -1,0 +1,116 @@
+---
+import { ink } from '../lib/ink';
+import { arc, areaPath } from '../lib/lesson';
+import '../styles/whiteboard.css';
+
+// Coordinates are in the board's viewBox. Each pen stroke keeps its own lift.
+const line: [string, number, number, number][] = [
+  ['∫', 88, 40, .77], ['0', 69, 95, .30], ['b', 121, 28, .30],
+  ['3', 130, 51, .55], ['x', 161, 51, .55], ['²', 190, 48, .53],
+  ['d', 214, 51, .55], ['x', 246, 51, .55], ['=', 285, 52, .54],
+  ['b', 322, 51, .55], ['³', 352, 48, .53],
+];
+---
+
+<div id="board">
+  <div id="lesson">
+    <div class="ledger">
+      <span><span class="example">例 03</span><i></i>白板讲解</span>
+      <div class="transport" hidden>
+        <button id="source-question" type="button" aria-haspopup="dialog">原题</button>
+        <button id="play" type="button">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 7a7 7 0 1 1 .4 7M4 2v5h5"/>
+          </svg>
+          <span>重播</span>
+        </button>
+        <button id="expand" type="button" aria-label="展开白板，可用红笔批注" aria-haspopup="dialog" title="展开白板">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <svg id="plot" class="graph" viewBox="0 0 560 300" role="img" aria-labelledby="plot-title">
+      <title id="plot-title">从 0 到 2，曲线 3x² 下的面积为 8。上限为 1 时面积为 1。</title>
+      <defs>
+        <pattern id="squares" width="22" height="22" patternUnits="userSpaceOnUse" x="48" y="9">
+          <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".14"/>
+        </pattern>
+        <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-opacity=".76"/><stop offset="1" stop-opacity=".16"/>
+        </linearGradient>
+        <pattern id="chalk" width="6" height="6" patternTransform="rotate(27)" patternUnits="userSpaceOnUse">
+          <path d="M1 0V6" class="hatch" stroke-width="1.3"/>
+        </pattern>
+        <radialGradient id="beam"><stop stop-opacity=".6"/><stop offset="1" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="48" y="9" width="473" height="242" fill="url(#squares)"/>
+      <g id="wash">
+        <path class="base-area" d={areaPath(0, 1)}/>
+        <path id="gain" d={areaPath(1, 2)} fill="url(#water)"/>
+        <path id="stripes" d={areaPath(1, 2)} fill="url(#chalk)"/>
+      </g>
+      <g id="bars"></g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <path d="M28 251H540l-8-4m8 4-8 4M48 261V12l-4 8m4-8 4 8"/>
+        <path d="M48 200H268V251 M48 47H71 M390 47H488V251" stroke-dasharray="3 5" opacity=".47"/>
+        <path d={arc(0, 2.09)} opacity=".27" stroke-width="3"/>
+        <path id="trace" d={arc(0, 2)} stroke-width="4.2"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="48" y="280">0</text><text x="268" y="280">1</text>
+        <text x="488" y="280">2</text><text x="28" y="207">3</text><text x="25" y="54">12</text>
+        <g class="axes"><text x="533" y="275">x</text><text x="30" y="24">y</text></g>
+      </g>
+      <g id="written" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        {line.map(([letter, x, y, scale]) => (
+          <g transform={`translate(${x} ${y}) scale(${scale})`}>
+            {ink[letter].map(d => <path d={d} pathLength="1" stroke-width={scale < .4 ? 8 : 5.7}/>)}
+          </g>
+        ))}
+      </g>
+      <text id="equation" x="88" y="152">2³ = 8</text>
+      <path id="underline" d="M86 164 Q139 156 196 160 Q171 160 145 165" pathLength="1" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path id="laser" d="" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g id="pointer" transform="translate(488 47)">
+        <path id="height" d="M0 0V204" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="2"/>
+        <circle r="25" fill="url(#beam)" class="spot"/>
+        <circle class="endpoint" r="7.4" stroke-width="2.5"/>
+        <path id="loop" d="M14 -13C2 -23 -22 -10 -18 6C-15 22 13 20 18 5C23 -9 10 -18 -3 -16" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2.4" pathLength="1"/>
+        <circle id="pulse" r="20" fill="none" opacity="0" stroke="currentColor" stroke-width="1.6"/>
+        <circle r="22" fill="transparent"/>
+      </g>
+      <g id="pen" visibility="hidden" pointer-events="none">
+        <circle r="16" fill="url(#beam)"/>
+        <g transform="rotate(35)">
+          <path d="M-4 -12V-45Q0 -50 4 -45V-12L0 0Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M-4 -12V-43H4V-12Z" fill="currentColor"/>
+          <path d="M-4 -14H4M-4 -39H4" class="pen-ring" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="mark-layer"></g>
+    </svg>
+
+    <div class="pen-tools">
+      <button type="button" id="mark-toggle" aria-pressed="false">✎ 红笔批注</button>
+      <button type="button" id="mark-undo" disabled>撤销</button>
+      <span>改动图形时清除笔迹</span>
+    </div>
+    <p id="proof" hidden></p>
+    <p class="narration" id="explain">上限从 1 变到 2，曲线下的面积从 1 变到 8。</p>
+    <div class="lesson-controls" hidden>
+      <div class="adjust">
+        <label id="parameter" for="limit">拖动上限 b</label>
+        <input id="limit" type="range" aria-describedby="explain" min="1" max="2" value="2" step="0.1"/>
+        <span id="readout">2</span>
+      </div>
+      <div class="lesson-actions">
+        <button type="button" id="follow" aria-pressed="false">为什么是 8？</button>
+        <button type="button" class="primary" id="try-it">换题自己算 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <noscript>因为 3x² 的原函数是 x³，所以从 0 到 2 的定积分是 2³ − 0³ = 8。启用 JavaScript 后可拖动上限、查看分段实验并换题。</noscript>
+  </div>
+</div>
+<dialog id="theater" aria-label="展开的互动白板"><div class="exercise"></div></dialog>
