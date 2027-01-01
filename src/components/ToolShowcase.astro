@@ -1,4 +1,5 @@
 ---
+import FilmPreview from './FilmPreview.astro';
 import HomeLab from './HomeLab.astro';
 import HomeVoice from './HomeVoice.astro';
 import HomeScratch from './HomeScratch.astro';
@@ -70,30 +71,35 @@ const examples = [
 ] as const;
 ---
 
-<section id="tools" aria-labelledby="tools-title">
-  <header class="container demo-heading">
-    <div>
-      <p class="eyeline">五种工具 · 七个示例</p>
-      <h2 id="tools-title">卡在哪一步？</h2>
-      <p class="buddy-guide">跟溟月学，点皮皮看提示。</p>
-      <button class="guide-switch" type="button" role="switch" aria-checked="true" aria-label="滚动与自动演示">
-        <span aria-hidden="true"></span>
-        <span class="on">滚动看变化，停下接着播</span>
-        <span class="off">已关闭滚动与自动演示</span>
-      </button>
-    </div>
-    <nav class="demo-index" aria-label="跳到工具示例">
-      {examples.map(({ id, label, icon }) => (
-        <a href={'#demo-' + id} id={'choose-' + id}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d={icon} />
-          </svg>
-          {label}
-        </a>
-      ))}
-    </nav>
-  </header>
+<section id="tools" data-guided aria-labelledby="tools-title">
+  <div class="demo-cover">
+    <img class="paper-shadow" src={base + 'art/bamboo-paper.webp'} width="1600" height="640" loading="lazy" alt="" />
+    <header class="container demo-heading">
+      <div>
+        <p class="eyeline">客户端实录 · 傅里叶级数</p>
+        <h2 id="tools-title">一页课件，怎么练？</h2>
+        <p class="film-intro">跟着板书看例题，拖动滑杆，把正弦波叠成方波。再换道题，试试自己能不能做对。</p>
+        <p class="buddy-guide">下方有五组互动示例，点皮皮看提示。</p>
+        <button class="guide-switch" type="button" role="switch" aria-checked="true" aria-label="滚动与自动演示">
+          <span aria-hidden="true"></span>
+          <span class="on">滚动看变化，停下接着播</span>
+          <span class="off">已关闭滚动与自动演示</span>
+        </button>
+      </div>
+      <FilmPreview />
+      <nav class="demo-index" aria-label="跳到工具示例">
+        {examples.map(({ id, label, icon }) => (
+          <a href={'#demo-' + id} id={'choose-' + id}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+  </div>
   <Bamboo />
   {examples.map(({ id, label, headline, hint, tips, Demo }, i) => (
     <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
@@ -135,8 +141,8 @@ const examples = [
           <div class="chapter-meter" aria-hidden="true">
             {examples.map((_, j) => <i class:list={{ seen: j < i, current: j === i }} />)}
           </div>
-          <a href={i === examples.length - 1 ? '#download' : '#demo-' + examples[i + 1].id}>
-            {i === examples.length - 1 ? '下载客户端' : examples[i + 1].label} ↓
+          <a href={i === examples.length - 1 ? '#records' : '#demo-' + examples[i + 1].id}>
+            {i === examples.length - 1 ? '练习记录' : examples[i + 1].label} ↓
           </a>
         </nav>
       </div>

@@ -1,0 +1,60 @@
+---
+const { cover = false } = Astro.props;
+const art = import.meta.env.BASE_URL + 'art/';
+---
+
+<picture class:list={['moonlight', { cover }]} aria-hidden="true">
+  <source media="(max-width: 760px)" srcset={art + 'bamboo-tall.webp'} />
+  <img src={art + 'bamboo-wide.webp'} alt="" width="1672" height="941"
+    loading={cover ? 'eager' : 'lazy'} fetchpriority={cover ? 'high' : 'auto'} />
+</picture>
+
+<style>
+  .moonlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 18%;
+    opacity: .46;
+  }
+  .cover img {
+    opacity: 1;
+    object-position: 60% top;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 32% 28% at 76% 23%, #03182dd1, transparent),
+      linear-gradient(115deg, #02152b61, #03163029 80%),
+      linear-gradient(transparent 66%, #04152994);
+  }
+  @media (max-width: 760px) {
+    .cover img { object-position: 80% top; }
+    .cover::after {
+      background: linear-gradient(transparent, #04173394 14%, #03172c88 39%, transparent 63%, #04152980);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :root:is([data-motion-tier='2'],[data-motion-tier='3']) .cover {
+        view-timeline-name: --moonlight;
+      }
+      :root:is([data-motion-tier='2'],[data-motion-tier='3']) .cover img {
+        animation: moonrise linear both;
+        animation-timeline: --moonlight;
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @keyframes moonrise {
+    to { transform: translateY(14%) scale(1.08); }
+  }
+</style>
