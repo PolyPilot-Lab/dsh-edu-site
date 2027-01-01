@@ -1,0 +1,107 @@
+---
+import { variants, sketch } from '../lib/practice';
+import '../styles/practice.css';
+---
+
+<section class="practice" id="top" aria-labelledby="practice-title">
+  <div class="container study-grid">
+    <div class="study-copy">
+      <p class="study-kicker"><i aria-hidden="true"></i>大学生的个人练习册</p>
+      <h1 id="practice-title">合上答案，<br /><em>换一道<svg viewBox="0 0 222 22" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M5 16 Q95 0 216 10 Q163 10 78 18" />
+      </svg></em>试试。</h1>
+      <p class="study-intro">看过提示的题，DSH-EDU 会留在「待独立过」。换一道新题，独立答对，再把原题划掉。</p>
+    </div>
+    <div class="study-actions">
+      <a class="btn btn-primary" href="#download">下载客户端 <span aria-hidden="true">↓</span></a>
+      <a class="record-link" href="#records">看练习记录 <span aria-hidden="true">↘</span></a>
+      <p>macOS · Android　/　免费开源</p>
+    </div>
+    <article class="exercise" aria-label="独立复测网页示例" id="practice">
+      <div class="notebook">
+        <div class="exercise-head">
+          <span><i aria-hidden="true"></i>高等数学　/　定积分</span>
+          <span id="sheet-number">变式 01 / {String(variants.length).padStart(2, '0')}</span>
+        </div>
+        {variants.map((v, i) => {
+          const graph = sketch(v);
+          return (
+            <div class="problem" hidden={i !== 0}>
+              <div class="ink">
+                <p class="equation" role="img" aria-label={`求 ${v.formula} 从 ${v.start} 到 ${v.end} 的定积分`}>
+                  <span class="integral">∫<sup>{v.end}</sup><sub>{v.start}</sub></span>
+                  <span>{v.formula} dx</span>
+                </p>
+                <svg class="plot" viewBox="0 0 260 202" aria-hidden="true">
+                  <defs>
+                    <linearGradient id={`wash${i}`} x2="0" y2="1">
+                      <stop stop-color="#7bffce" stop-opacity=".62" />
+                      <stop offset="1" stop-color="#5eedb3" stop-opacity=".08" />
+                    </linearGradient>
+                    <pattern id={`lines${i}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                      <path d="M1 0V9" stroke="#99ffde" opacity=".32" stroke-width="2"/>
+                    </pattern>
+                  </defs>
+                  <path d="M9 163H248l-6 -4m6 4l-6 4M26 177V21l-4 7m4 -7l4 7" fill="none" stroke="#c0e3d9" opacity=".8" stroke-width="1.6"/>
+                  <g class="wash">
+                    <path d={graph.area} fill={`url(#wash${i})`} />
+                    <path d={graph.area} fill={`url(#lines${i})`} />
+                  </g>
+                  <path class="trace" pathLength="1" d={graph.curve} fill="none" stroke="#89ffd1" stroke-width="4" stroke-linecap="round" />
+                  <path d={`M226 163V${graph.rightY}`} stroke="#ffe2a1" stroke-width="2" stroke-dasharray="4 5" />
+                  <circle class="tip" cx="226" cy={graph.rightY} r="5" fill="#ffdb86"/>
+                  <text x={graph.left} y="188">{v.start}</text><text x="226" y="188">{v.end}</text>
+                </svg>
+              </div>
+              <fieldset class="answers" disabled>
+                <legend class="sr-only">第 {i + 1} 题，选择积分值</legend>
+                {v.choices.map((value, j) => <button type="button" value={value}>
+                  <span>{'ABC'[j]}</span>{value}<i aria-hidden="true"></i>
+                </button>)}
+              </fieldset>
+            </div>
+          );
+        })}
+        <div class="exercise-foot">
+          <span id="attempt" role="status">选出积分值，试试独立复测。</span>
+          <div class="question-actions" hidden>
+            <button type="button" id="hint">看提示</button>
+            <button type="button" id="another">换一道 ↻</button>
+          </div>
+        </div>
+        <noscript>启用 JavaScript 后可以试答。看过提示的练习需要另做一道新题来验证。</noscript>
+      </div>
+      <div class="receipt">
+        <span>原题 · 例 03</span>
+        <b data-record>待独立过</b>
+        <span class="reason" id="reason">原题看过提示</span>
+      </div>
+      <p class="demo-note">网页示例 · 预设题目，作答只在本页生效</p>
+    </article>
+  </div>
+</section>
+
+<section class="section journal" id="records" aria-labelledby="records-title">
+  <div class="container journal-grid">
+    <header class="sec-head">
+      <p class="eyebrow">本机练习记录</p>
+      <h2 id="records-title">复习时，先找出<br />借过提示的题。</h2>
+      <p class="sec-lead">在客户端打开「待独立过」，就能接着练上次卡住的题。计算题可以在本机核验，论述题对照要点自查，单独记为「已自核」。</p>
+      <a class="record-link" href="/tools/">看看做题时能用的工具 →</a>
+    </header>
+    <div class="records card">
+      <div class="records-top"><strong>我的练习册</strong><span>示例记录</span></div>
+      <ul>
+        <li><span>高等数学<small>例 03 · 定积分</small></span><b data-record>待独立过</b></li>
+        <li><span>线性代数<small>练习 07 · 矩阵的秩</small></span><b class="passed">独立过</b></li>
+        <li><span>认知心理学<small>简答 02 · 工作记忆</small></span><b class="checked">已自核</b></li>
+      </ul>
+      <a href="#practice">回到例 03 的复测 ↑</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountPractice } from '../scripts/practice';
+  mountPractice();
+</script>

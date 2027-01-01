@@ -1,35 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Branch from '../components/Branch.astro';
-import Voice from '../components/Voice.astro';
-import Guards from '../components/Guards.astro';
-import Labs from '../components/Labs.astro';
-import Source from '../components/Source.astro';
-import Scratch from '../components/Scratch.astro';
+import Practice from '../components/Practice.astro';
 import Closing from '../components/Closing.astro';
 ---
 
 <Base>
   <Nav />
   <main>
-    <Hero />
-    <Branch />
-    <Voice />
-    <Guards />
-    <Labs />
-    <Source />
-    <Scratch />
+    <Practice />
   </main>
   <Closing />
 </Base>
-
-<script>
-  import { mountThemeToggles } from '../scripts/theme';
-  mountThemeToggles();
-  // Scroll choreography is not needed for the first frame; load it once the page is idle.
-  const start = () => import('../scripts/scroll').then((m) => m.mountScroll());
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
-  else setTimeout(start, 300);
-</script>

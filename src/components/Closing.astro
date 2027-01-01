@@ -1,6 +1,7 @@
 ---
 const REL = 'https://github.com/PolyPilot-Lab/dsh-edu/releases';
-const V = 'v2.1.0';
+const version = '2.1.0';
+const V = 'v' + version;
 const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
 ---
 
@@ -20,27 +21,31 @@ const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
       <polygon class="star" points="54,21.5 58,32 68.5,36 58,40 54,50.5 50,40 39.5,36 50,32" fill="#FFD97D"></polygon>
     </svg>
     <header class="sec-head center reveal" style="margin-bottom:0">
-      <p class="eyebrow">AGPL-3.0 开源 · 无广告 · 无虚假指标</p>
-      <h2>把安静还给书桌，<br />把代码交给社区。</h2>
-      <p class="sec-lead">免费下载，源码全部公开。欢迎提 Issue 一起把它做好。</p>
+      <p class="eyebrow">DSH-EDU · {V} · AGPL-3.0</p>
+      <h2>从自己的第一道题开始。</h2>
+      <p class="sec-lead">客户端免费开源。AI 讲题和手写批改需联网，自备模型 API Key，费用按所选服务商的标准计算。默认朗读无需额外的语音密钥。</p>
     </header>
 
     <div class="dl-grid">
-      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-2.1.0-macos-arm64.zip`}>
+      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-${version}-macos-arm64.zip`}>
         <b>macOS</b><span>Apple 芯片（arm64）· 约 146 MB</span><span class="go">下载 .zip →</span>
       </a>
-      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-2.1.0-android-arm64.apk`}>
+      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-${version}-android-arm64.apk`}>
         <b>Android</b><span>arm64 侧载 APK · 约 271 MB</span><span class="go">下载 .apk →</span>
       </a>
-      <a class="dl card reveal" href={GH}>
-        <b>源码 & 全部版本</b><span>GitHub · 校验和 SHA256SUMS</span><span class="go">前往 GitHub →</span>
+      <a class="dl card reveal" href={REL}>
+        <b>全部版本</b><span>发行说明与历史安装包</span><span class="go">查看 GitHub Releases →</span>
       </a>
     </div>
 
+    <p class="download-links">
+      <a href={`${REL}/download/${V}/SHA256SUMS.txt`}>校验安装包</a>
+      · <a href={GH}>查看源码</a>
+    </p>
     <details class="honest card reveal">
       <summary>使用前你应该知道的 4 件事</summary>
       <ul>
-        <li>本机运行不等于模型离线：引擎、资料解析、代数校验和学习账本在本机，但讲题、手写批改和语音讲读需要联网，并使用你自己配置的模型 API Key（按所选服务商计费）。</li>
+        <li>资料解析、数学核验和练习记录在本机完成。向 AI 提问时，问题和你附上的内容会发给所选的模型服务商。</li>
         <li>Android 版为了在本机私有目录运行内置引擎，只能侧载安装，无法上架应用商店；iOS 需自签，鸿蒙需旁加载。</li>
         <li>AI 解题和出题可能出错，考试与作业请以课程原文和老师要求为准。</li>
         <li>DSH-EDU 是基于 DSH Go 与 DeepSeek Harness 的开源社区教育项目，与 DeepSeek 没有官方关联。</li>

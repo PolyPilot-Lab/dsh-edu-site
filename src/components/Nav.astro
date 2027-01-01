@@ -1,22 +1,23 @@
 ---
+const { tools = false } = Astro.props;
 const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
 ---
 
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="brand" href="#top" aria-label="DSH-EDU 首页">
+    <a class="brand" href="/" aria-label="DSH-EDU 首页">
       <img src="/favicon.svg" alt="" width="34" height="34" />
       DSH-EDU
     </a>
     <div class="nav-links">
-      <a href="#branch">互动白板</a>
-      <a href="#guards">教学守护</a>
-      <a href="#labs">可动实验</a>
-      <a href="#download">下载</a>
+      <a href="/#practice">独立复测</a>
+      <a href="/#records">练习记录</a>
+      <a href="/tools/" aria-current={tools ? 'page' : undefined}>工具示例</a>
     </div>
     <div class="nav-actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换暖白板或深黑板">
-        <span class="theme-light-only">☾ 黑板</span><span class="theme-dark-only">☀ 白板</span>
+      <a class="icon-btn nav-download" href={tools ? '/' : '#download'}>{tools ? '回到复测' : '下载 ↓'}</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换网页深浅色">
+        <span class="theme-light-only">☾ 深色</span><span class="theme-dark-only">☀ 浅色</span>
       </button>
       <a class="icon-btn" href={GH} aria-label="GitHub 源码">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"

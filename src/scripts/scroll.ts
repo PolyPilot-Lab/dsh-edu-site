@@ -133,6 +133,7 @@ export function mountScroll() {
     return;
   }
   if (tier() === 3 && matchMedia('(pointer: fine)').matches) void smoothScroll();
+  root.classList.add('motion');
   reveals();
   branch();
   voice();

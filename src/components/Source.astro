@@ -15,10 +15,10 @@ const SPINES = [
   <div class="container source">
     <div class="reveal">
       <header class="sec-head" style="margin-bottom:36px">
-        <p class="eyebrow">05 / 离线进卷 · 原页溯源</p>
-        <h2>整本讲义离线拆题，<br />每一问都能回到原页。</h2>
+        <p class="eyebrow">04 / 讲义原页</p>
+        <h2>查公式，先不看答案。</h2>
         <p class="sec-lead">
-          TXT、Markdown、CSV、Word、PPT、Excel、PDF 都能在本机解析，不上传。拆题时参考答案默认遮住，按科目放上书架。
+          点「讲义 P.42」展开示例原文。算完再揭开答案，这里的「已看答案」只在当前页面显示。
         </p>
       </header>
       <div class="shelf" id="shelf" aria-label="科目书架">
@@ -32,29 +32,32 @@ const SPINES = [
       <span class="tag blue">高等数学 · 第 5 章</span>
       <div class="qtitle">例 3　求 <span class="mono">∫₀¹ x·eˣ dx</span></div>
       <!-- hand -->
-<div class="mask" id="answerMask">
-        <span class="hand-zh">分部积分：∫ x·eˣ dx = x·eˣ − eˣ + C，代入上下限得 1</span>
-        <button class="cover" type="button" id="answerCover">答案已遮住 · 先自己做（点开会记为「已看答案」）</button>
+      <div class="mask" id="answerMask">
+        <span class="hand-zh" id="sourceAnswer" aria-hidden="true">分部积分得 ∫ x·eˣ dx = x·eˣ − eˣ + C，代入上下限得 1</span>
+        <button class="cover" type="button" id="answerCover" aria-controls="sourceAnswer">揭开答案</button>
       </div>
       <div class="qcard-row">
         <button class="src-btn" type="button" id="srcBtn" aria-expanded="false" aria-controls="srcDrawer">📄 讲义 P.42</button>
         <span class="tag amber" id="viewedTag" hidden>◐ 已看答案</span>
       </div>
-      <div class="drawer" id="srcDrawer">
+      <div class="drawer" id="srcDrawer" aria-hidden="true">
         <div>
           <div class="page">高数讲义.pdf · 第 42 页</div>
           §5.3 分部积分法　若 u、v 可导，则 <mark>∫ u dv = uv − ∫ v du</mark>。例 3 中取 u = x，dv = eˣ dx，则 du = dx，v = eˣ……
         </div>
       </div>
     </article>
-<!-- /hand -->
+    <!-- /hand -->
   </div>
 </section>
 
 <script>
   const mask = document.getElementById('answerMask')!;
-  document.getElementById('answerCover')!.addEventListener('click', () => {
+  const cover = document.getElementById('answerCover') as HTMLButtonElement;
+  cover.addEventListener('click', () => {
     mask.classList.add('open');
+    cover.disabled = true;
+    document.getElementById('sourceAnswer')!.removeAttribute('aria-hidden');
     document.getElementById('viewedTag')!.hidden = false;
   });
   const btn = document.getElementById('srcBtn')!;
@@ -62,5 +65,6 @@ const SPINES = [
   btn.addEventListener('click', () => {
     const open = drawer.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
   });
 </script>
