@@ -175,8 +175,8 @@
   border-radius: 35%;
 }
 #pet .buddy-bubble {
-  bottom: 82%;
-  right: 8%;
+  bottom: 91%;
+  right: 4%;
   width: clamp(25px, 36%, 36px);
 }
 .desk-line {
