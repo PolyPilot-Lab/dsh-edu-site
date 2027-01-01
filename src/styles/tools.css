@@ -733,6 +733,8 @@
   transition: background 0.3s var(--ease-glide), color 0.3s;
 }
 .matrix .row-hot {
+  text-decoration: underline 2px;
+  text-underline-offset: .22em;
   background: var(--accent-soft);
   color: var(--accent);
 }
