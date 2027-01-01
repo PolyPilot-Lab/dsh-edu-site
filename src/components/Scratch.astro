@@ -1,15 +1,15 @@
 <section class="section alt" id="scratch">
   <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow">05 / 草稿批改示例</p>
+    <header class="sec-head">
+      <p class="eyebrow">05 / 草稿批改示例 <a class="tool-back" href="#top">工具目录 ↑</a></p>
       <h2>哪一步丢了负号？</h2>
-      <p class="sec-lead">
-        把分隔线拖到左边读原稿，再向右拖看批注。也可以选中圆形按钮，用左右键对照。
+      <p class="sec-lead interactive-hint">
+        把分隔线拖到左边读原稿，再向右拖看批注。也可以选中分隔线，用左右键对照。
       </p>
     </header>
 
     <!-- hand -->
-    <div class="compare reveal" id="compare">
+    <div class="compare" id="compare">
       <div class="layer chalk" aria-hidden="true"><div class="sheet">
         <div class="ln">解方程 −2(x − 3) = 4</div>
         <div class="ln">① −2x + 6 = 4</div>
@@ -29,39 +29,29 @@
         </div>
         <p class="diag">前两步都对。第 ③ 步两边同除以 −2，得到 x = (−2) ÷ (−2) = 1。</p>
       </div></div>
-      <div class="handle" id="compareHandle">
+      <div class="handle" id="compareHandle" hidden>
         <!-- /hand -->
-        <button type="button" aria-label="拖动对比手写草稿与批改结果">⇆</button>
+        <span role="slider" tabindex="0" aria-label="批注显示比例" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">⇆</span>
       </div>
     </div>
-    <div class="compare-labels"><span>← 批注</span><span>原稿 →</span></div>
+    <div class="compare-labels" hidden><span>← 批注</span><span>原稿 →</span></div>
   </div>
 </section>
-
-<style>
-  #scratchRing {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-  :global(html.motion) #scratchRing {
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.6s var(--ease-ink);
-  }
-  :global(html.motion) #scratchRing.shown {
-    stroke-dashoffset: 0;
-  }
-</style>
 
 <script>
   const box = document.getElementById('compare')!;
   const handle = document.getElementById('compareHandle')!;
-  const ring = document.getElementById('scratchRing')!;
+  const slider = handle.querySelector('span')!;
   let drag = false;
   const split = (percent: number) => {
-    box.style.setProperty('--split', `${Math.min(96, Math.max(4, percent))}%`);
-    box.dataset.user = '1';
-    ring.classList.add('shown');
+    const value = Math.min(96, Math.max(4, Math.round(percent)));
+    box.style.setProperty('--split', value + '%');
+    slider.setAttribute('aria-valuenow', String(value));
+    slider.setAttribute('aria-valuetext', value + '% 批注');
   };
+  split(50);
+  handle.hidden = false;
+  document.querySelector<HTMLElement>('.compare-labels')!.hidden = false;
   const set = (clientX: number) => {
     const r = box.getBoundingClientRect();
     split(((clientX - r.left) / r.width) * 100);
@@ -70,11 +60,14 @@
   handle.addEventListener('pointermove', (e) => { if (drag) set(e.clientX); });
   handle.addEventListener('lostpointercapture', () => { drag = false; });
   box.addEventListener('click', (e) => { if (e.target === box || (e.target as HTMLElement).closest('.layer')) set(e.clientX); });
-  handle.querySelector('button')!.addEventListener('keydown', (e) => {
-    const cur = parseFloat(getComputedStyle(box).getPropertyValue('--split')) || 50;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      split(cur + (e.key === 'ArrowLeft' ? -5 : 5));
-    }
+  slider.addEventListener('keydown', (event) => {
+    const cur = Number(slider.getAttribute('aria-valuenow'));
+    const keys: Record<string, number> = {
+      ArrowLeft: cur - 5, ArrowRight: cur + 5, ArrowDown: cur - 5, ArrowUp: cur + 5, Home: 4, End: 96,
+    };
+    const next = keys[event.key];
+    if (next == null) return;
+    event.preventDefault();
+    split(next);
   });
 </script>

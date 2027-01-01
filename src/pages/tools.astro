@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import '../styles/tools.css';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Branch from '../components/Branch.astro';
@@ -9,11 +8,36 @@ import Labs from '../components/Labs.astro';
 import Source from '../components/Source.astro';
 import Scratch from '../components/Scratch.astro';
 import Closing from '../components/Closing.astro';
+import '../styles/tools.css';
+import '../styles/tool-guide.css';
+
+const tasks = [
+  ['integral', '想验证猜测', '拖动图形'],
+  ['branch', '看不懂这一步', '分支追问'],
+  ['voice', '没跟上板书', '逐句重看'],
+  ['labs', '想换个参数', '互动实验'],
+  ['source', '要核对原文', '讲义原页'],
+  ['scratch', '想看哪里错了', '草稿批注'],
+];
 ---
 
 <Base title="做题工具示例 · DSH-EDU" description="用预设题目试用定积分、板书分支、实验和草稿批改示例，随时返回独立复测。">
   <Nav tools />
-  <main>
+  <main class="tool-page" id="top">
+    <nav class="container tool-guide" aria-label="按学习问题选工具">
+      <div class="guide-title">
+        <strong>按问题找工具</strong>
+        <a href="#download">跳过示例，直接下载 ↓</a>
+      </div>
+      <div class="guide-links">
+        {tasks.map(([id, question, tool]) => (
+          <a href={'#' + id}>
+            <strong>{question}</strong>
+            <span>{tool} <span aria-hidden="true">↘</span></span>
+          </a>
+        ))}
+      </div>
+    </nav>
     <Hero />
     <Branch />
     <Voice />
@@ -23,10 +47,3 @@ import Closing from '../components/Closing.astro';
   </main>
   <Closing />
 </Base>
-
-<script>
-  // Scroll choreography is not needed for the first frame; load it once the page is idle.
-  const start = () => import('../scripts/scroll').then((m) => m.mountScroll());
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
-  else setTimeout(start, 300);
-</script>

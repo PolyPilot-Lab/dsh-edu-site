@@ -1,7 +1,6 @@
 import gsap from 'gsap';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { A, B0, BMAX, BMIN, INTRO_WORDS, area, areaPath, fmt, fx, lassoPath, narrate, notePosition, sx, sy } from '../lib/curve';
-import { ripple } from './dots';
 
 gsap.registerPlugin(DrawSVGPlugin);
 
@@ -137,7 +136,6 @@ export function mountHero() {
     dragging = true;
     svg.setPointerCapture(e.pointerId);
     setB(boardToB(e), true);
-    ripple(e.clientX, e.clientY);
   });
   svg.addEventListener('pointermove', (e) => { if (dragging) setB(boardToB(e), true); });
   const stop = () => { dragging = false; };
@@ -172,13 +170,6 @@ export function mountHero() {
     const bb = el.formula.getBBox();
     return bb.x + bb.width;
   };
-  const ptOnScreen = () => {
-    const m = el.pt.getScreenCTM();
-    const p = svg.createSVGPoint();
-    p.x = Number(el.pt.getAttribute('cx'));
-    p.y = Number(el.pt.getAttribute('cy'));
-    return m ? p.matrixTransform(m) : { x: 0, y: 0 };
-  };
 
   // A burst of red ink flecks where the teacher's circle snaps shut.
   function burst() {
@@ -195,8 +186,6 @@ export function mountHero() {
       const d = 44 + Math.random() * 46;
       gsap.fromTo(c, { x: 0, y: 0, opacity: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 0, duration: 0.7 + Math.random() * 0.3, ease: 'expo.out' });
     }
-    const s = ptOnScreen();
-    ripple(s.x, s.y);
   }
 
   function build() {
