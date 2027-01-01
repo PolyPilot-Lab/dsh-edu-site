@@ -1,0 +1,146 @@
+<div class="scratch-work">
+  <h3>哪一步丢了负号？</h3>
+  <div class="notebook">
+    <div class="lines">
+      <div><small>题</small>−2(x − 3) = 4</div>
+      <div><small>①</small>−2x + 6 = 4</div>
+      <div><small>②</small>−2x = −2</div>
+      <div><small>③</small>x = −1</div>
+    </div>
+    <div class="corrections" aria-hidden="true">
+      <div class="lines">
+        <div></div>
+        <div><span>✓ 展开正确</span></div>
+        <div><span>✓ 移项正确</span></div>
+        <div>
+          <svg viewBox="0 0 155 59" preserveAspectRatio="none">
+            <path d="M86 10C55 -2 6 6 3 28S43 60 78 48C109 36 98 3 62 7M101 32Q125 15 148 27L139 19M148 27L138 32"/>
+          </svg>
+          <b>x = 1</b>
+        </div>
+      </div>
+    </div>
+    <div class="seam" aria-hidden="true" hidden>
+      <svg viewBox="0 0 40 40">
+        <path d="M15 15L10 20L15 25M25 15L30 20L25 25M20 12V28"/>
+      </svg>
+    </div>
+    <input id="home-scratch-split" type="range" min="0" max="100" value="0" aria-label="批注显示比例" hidden/>
+  </div>
+  <div class="ends" aria-hidden="true"><span>批注</span><span>原稿</span></div>
+  <div class="diagnosis">
+    <span data-line hidden>向右拖动分隔线，逐步核对草稿。</span>
+    <span data-line hidden>前两步都对。最后一步，两边同时除以几？</span>
+    <span data-line>第 ③ 步两边同除以 −2，所以 x = (−2) ÷ (−2) = 1。</span>
+  </div>
+</div>
+
+<style>
+  .scratch-work {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: auto 230px 32px minmax(3.3em, auto);
+    gap: 8px;
+    font-size: clamp(14px, 1.1vw, 16px);
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(16px, 3.3cqi, 21px);
+    line-height: 1.55;
+  }
+  .notebook {
+    position: relative;
+    user-select: none;
+    --cut: calc(22px + (100% - 44px) * var(--portion, 1));
+    background: repeating-linear-gradient(transparent 0 calc(25% - 1px), var(--hairline) calc(25% - 1px) 25%),
+      linear-gradient(to right, var(--area-b) var(--cut), transparent var(--cut));
+    border-top: 1px solid var(--hairline);
+  }
+  .lines {
+    width: min(100% - 48px, 480px);
+    margin-inline: auto;
+    font: 700 clamp(20px, 6.6cqi, 33px)/1 var(--hand);
+    height: 100%;
+  }
+  .lines > div {
+    height: 25%;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  small {
+    font: 500 clamp(13px, 3cqi, 16px)/1 var(--sans);
+    width: 12%;
+    color: var(--ink-2);
+  }
+  .corrections,
+  #home-scratch-split {
+    position: absolute;
+    inset: 0;
+  }
+  .corrections {
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+  .corrections span,
+  .corrections b {
+    margin-left: 66%;
+    color: var(--success);
+    font: 600 clamp(12px, 3cqi, 16px)/1.4 var(--sans);
+    white-space: nowrap;
+  }
+  .corrections b { color: var(--red); font: inherit; }
+  .corrections svg {
+    position: absolute;
+    left: 9%;
+    width: 54%;
+    height: 1.7em;
+    stroke: var(--red);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+  .seam {
+    position: absolute;
+    inset: 0 auto 0 var(--cut);
+    border-left: 2px solid var(--accent);
+  }
+  .seam svg {
+    position: absolute;
+    left: -2px;
+    top: 50%;
+    width: 40px;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    stroke: var(--on-accent);
+    border-radius: 50%;
+    border: 2px solid var(--canvas);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #home-scratch-split {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    appearance: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  #home-scratch-split::-webkit-slider-thumb { width: 44px; height: 100%; appearance: none; }
+  #home-scratch-split::-moz-range-thumb { width: 44px; height: 100%; border: 0; }
+  .notebook:has(:focus-visible) .seam svg {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .diagnosis { align-self: start; }
+</style>

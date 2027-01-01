@@ -1,0 +1,133 @@
+<div class="query">
+  <h3>上限刚过 1，面积增长有多快？</h3>
+  <p>沿用例 03 的曲线 3x²。把新增的窄条越切越细，观察它的平均高度。</p>
+  <svg
+    viewBox="0 0 560 244"
+    role="img"
+    aria-label="宽度从 1 缩至 0.01 时，窄条的平均高度趋近曲线在 1 处的高度 3。"
+  >
+    <defs>
+      <pattern id="query-grid" width="24" height="22" patternUnits="userSpaceOnUse" x="40" y="12">
+        <path d="M24 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".12" />
+      </pattern>
+    </defs>
+    <rect x="40" y="12" width="480" height="198" fill="url(#query-grid)" />
+    <path d="M40 210Q160 210 280 166V210Z" fill="var(--accent)" opacity=".12" />
+    <path id="query-strip" d="M280 166Q400 122 520 34V210H280Z" fill="var(--gold)" fill-opacity=".63" />
+    <path
+      d="M28 210H540l-8-4m8 4-8 4M40 220V9l-4 8m4-8 4 8"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+    <path d="M40 166H280V210" stroke="var(--ink-2)" stroke-dasharray="4 4" fill="none" />
+    <path d="M40 210Q280 210 520 34" stroke="var(--accent)" stroke-width="3.5" fill="none" />
+    <path
+      id="query-average"
+      d="M280 107.333H520V210H280Z"
+      stroke="var(--mark)"
+      stroke-dasharray="6 3"
+      stroke-width="2"
+      fill="none"
+    />
+    <circle cx="280" cy="166" r="5.5" fill="var(--mark)" stroke="var(--canvas)" stroke-width="2" />
+    <circle id="query-point" cx="520" cy="34" r="5" fill="var(--accent)" />
+    <g text-anchor="middle">
+      <text x="40" y="236">
+        0
+      </text>
+      <text x="280" y="236">
+        1
+      </text>
+      <text x="520" y="236">
+        2
+      </text>
+      <text x="24" y="172">
+        3
+      </text>
+    </g>
+    <text class="math" x="65" y="70">
+      ΔS / Δx ={' '}
+      <tspan id="query-rate" fill="var(--mark)">
+        7
+      </tspan>
+    </text>
+    <text class="note" x="68" y="112">
+      平均高度 → 3
+    </text>
+  </svg>
+  <div class="control">
+    <label for="home-delta">窄条宽度 Δx</label>
+    <input
+      type="range"
+      class="demo-range"
+      id="home-delta"
+      min="0.01"
+      max="1"
+      step="0.01"
+      value="1"
+      style="--fill:100%"
+    />
+    <span id="query-width">1.00</span>
+  </div>
+  <p>虚线框与金色窄条面积相等。宽度趋近 0 时，平均高度就趋近 f(1) = 3。</p>
+</div>
+<style>
+  .query {
+    color: var(--ink);
+  }
+  h3 {
+    margin: 0 0 5px;
+    font-size: clamp(17px, 1.54vw, 21px);
+  }
+  p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: clamp(13px, 1.15vw, 15px);
+    line-height: 1.7;
+  }
+  svg {
+    display: block;
+    margin: 12px auto 6px;
+    width: 100%;
+    max-height: 233px;
+    color: var(--accent);
+  }
+  text {
+    fill: currentColor;
+    font: 20px var(--num);
+  }
+  text.math {
+    font:
+      700 36px Caveat,
+      serif;
+  }
+  text.note {
+    font: 18px var(--sans);
+  }
+  .control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 4px 0;
+    white-space: nowrap;
+  }
+  .control span {
+    color: var(--mark);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    text {
+      font-size: 24px;
+    }
+    text.note {
+      font-size: 22px;
+    }
+    .control {
+      font-size: 13px;
+    }
+  }
+</style>

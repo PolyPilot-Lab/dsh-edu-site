@@ -4,7 +4,7 @@ import { variants, integral } from '../lib/practice';
 import Whiteboard from './Whiteboard.astro';
 import PracticeGraph from './PracticeGraph.astro';
 import '../styles/practice.css';
-const tools = import.meta.env.BASE_URL + 'tools/';
+import ToolShowcase from './ToolShowcase.astro';
 ---
 
 <section id="top" class="practice" aria-labelledby="practice-title">
@@ -73,13 +73,15 @@ const tools = import.meta.env.BASE_URL + 'tools/';
   </div>
 </section>
 
+<ToolShowcase />
+
 <section id="records" class="container journal" aria-labelledby="records-title">
   <div class="study-grid">
     <header>
       <p class="eyeline">练习记录　/　网页示例</p>
       <h2 id="records-title">上次卡住的题，<br/>还在这里。</h2>
       <p class="deck">看过提示或算错过，答对后原题仍在「待独立过」里。换一道同类题，第一次就答对，才能划掉它。</p>
-      <a class="more-tools" href={tools}>看看做题时能用的工具 →</a>
+      <a class="more-tools" href="#tools">回到工具示例 ↑</a>
     </header>
     <div class="log">
       <div class="ledger">

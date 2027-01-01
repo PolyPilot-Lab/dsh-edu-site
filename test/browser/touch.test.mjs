@@ -110,3 +110,25 @@ test('a deliberate tap during playback takes over', async (t) => {
   assert.equal(await p.textContent('#equation'), '1.5³ = 3.375');
   assert.equal(await p.innerText('#play span'), '重播');
 });
+
+test('the homepage tools distinguish vertical page scrolling from a deliberate touch adjustment', async (t) => {
+  const p = await home(t, { ...phone, reducedMotion: 'no-preference' });
+  const swipe = await touchscreen(p);
+  const center = async () => {
+    await p.evaluate(() => document.getElementById('demo-stage').scrollIntoView({ block: 'center' }));
+    const { x, y, width, height } = await p.locator('#home-fourier').boundingBox();
+    return { middle: x + width / 2, y: y + height / 2 };
+  };
+  const first = await center();
+  const before = await p.evaluate(() => scrollY);
+  await swipe(first.middle, first.y, 0, -125);
+  assert.ok((await p.evaluate(() => scrollY)) > before);
+  assert.equal(await p.inputValue('#home-fourier'), '3');
+  const second = await center();
+  await swipe(second.middle, second.y, 38, 0);
+  const chosen = await p.inputValue('#home-fourier');
+  assert.ok(+chosen > 8);
+  await p.clock.runFor(18000);
+  assert.equal(await p.inputValue('#home-fourier'), chosen);
+  assert.equal(await p.getAttribute('#tools', 'data-playback'), 'paused');
+});

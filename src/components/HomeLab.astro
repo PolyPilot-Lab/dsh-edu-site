@@ -1,0 +1,72 @@
+---
+import { elimination, positives, wavePath } from '../lib/home-lab';
+import '../styles/home-lab.css';
+
+const labs = [
+  { id: 'fourier', name: '傅里叶合成', label: '谐波项数', min: 1, max: 15, step: 1, value: 3, unit: ' 项' },
+  { id: 'bayes', name: '贝叶斯面积', label: '患病率', min: 0.5, max: 50, step: 0.5, value: 1, unit: '%' },
+  { id: 'matrix', name: '高斯消元', label: '消元进度', min: 0, max: 6, step: 1, value: 0, unit: ' / 6' },
+];
+const { trueCount, falseCount, percent } = positives(1);
+---
+
+<div class="home-lab">
+  <div class="home-tabs" role="tablist" aria-label="选择互动实验">
+    {labs.map(({ id, name }, i) => (
+      <button id={'home-tab-' + id} type="button" role="tab" aria-controls={'home-panel-' + id}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{name}</button>
+    ))}
+  </div>
+  {labs.map(({ id, label, min, max, step, value, unit }, i) => (
+    <div class="home-experiment" id={'home-panel-' + id} role="tabpanel" aria-labelledby={'home-tab-' + id} hidden={i !== 0}>
+      {id === 'fourier' && (
+        <>
+          <h3>叠加正弦波，能拼出方波吗？</h3>
+          <div class="home-grid">
+            <svg viewBox="0 0 640 200" preserveAspectRatio="none" role="img" aria-label="奇次谐波叠加形成的曲线与目标方波">
+              <path class="home-zero" d="M0 100H640" />
+              <path class="home-target" d="M0 164H80V36H240V164H400V36H560V164H640" />
+              <path id="home-wave" d={wavePath(value)} />
+            </svg>
+            <span class="home-trace" aria-hidden="true"></span>
+          </div>
+          <p class="home-caption home-key"><span>合成波</span><span>目标方波</span></p>
+        </>
+      )}
+      {id === 'bayes' && (
+        <>
+          <h3>检测呈阳性，患病概率有多大？</h3>
+          <div class="home-grid home-probability">
+            <div class="home-percent" id="home-posterior">{percent.toFixed(1)}%</div>
+            <div class="home-ratio" aria-hidden="true">
+              <div id="home-positive" style={`width:${percent}%`}></div>
+            </div>
+            <div class="home-counts">
+              <span>真阳性 <b id="home-true">{trueCount}</b> 人</span>
+              <span>假阳性 <b id="home-false">{falseCount}</b> 人</span>
+            </div>
+          </div>
+          <p class="home-caption">假设检测 4,000 人，灵敏度和特异度均为 95%。</p>
+        </>
+      )}
+      {id === 'matrix' && (
+        <>
+          <h3>每一步，哪一行变了？</h3>
+          <div class="home-grid home-row-op">
+            <div class="home-matrix">
+              {elimination[0].values.map((n) => <span>{n}</span>)}
+            </div>
+            <strong id="home-operation">{elimination[0].op}</strong>
+          </div>
+          <p class="home-caption" id="home-matrix-note">竖线左边是三个未知数的系数，右边是常数项。</p>
+        </>
+      )}
+      <div class="home-adjust">
+        <label for={'home-' + id}>{label}</label>
+        <input type="range" id={'home-' + id} class="demo-range" min={min} max={max} step={step} value={value}
+          style={`--fill:${100 * (value - min) / (max - min)}%`} />
+        <span class="home-reading" aria-hidden="true">{value}{unit}</span>
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,309 @@
+#tools {
+  /* Offset the 80px document scroll padding by the space below the fixed nav. */
+  scroll-margin-top: -16px;
+  background: color-mix(in srgb, var(--accent) 3.5%, var(--canvas));
+  border-block: 1px solid var(--hairline);
+  padding: clamp(44px, 6.2vw, 88px) 0;
+}
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 31fr) minmax(0, 69fr);
+  gap: clamp(20px, 2vw, 32px) clamp(36px, 6.5vw, 104px);
+  grid-template-areas: 'head stage' 'menu stage';
+  align-items: center;
+}
+.demo-heading {
+  grid-area: head;
+  align-self: end;
+}
+.demo-heading .eyeline {
+  margin: 0 0 12px;
+  gap: 12px;
+}
+.demo-heading .eyeline::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+.demo-heading h2 {
+  margin: 0;
+  font: 600 clamp(32px, 3.5vw, 47px)/1.34 var(--face);
+  letter-spacing: -0.015em;
+}
+[data-theme='dark'] .demo-heading h2 {
+  font-weight: 500;
+}
+.demo-picker {
+  grid-area: menu;
+  align-self: start;
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+.demo-choice {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'icon title arrow' 'icon hint arrow';
+  column-gap: clamp(12px, 1.5vw, 20px);
+  position: relative;
+  min-height: 68px;
+  padding: 11px clamp(10px, 1.1vw, 18px);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.demo-choice strong {
+  grid-area: title;
+  font-weight: 600;
+  font-size: 16px;
+}
+.demo-choice span {
+  grid-area: hint;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.demo-choice svg {
+  grid-area: icon;
+  color: var(--accent);
+}
+.demo-choice svg.demo-chevron {
+  grid-area: arrow;
+  opacity: 0;
+}
+.demo-choice:hover,
+.demo-choice:focus-visible {
+  background: var(--canvas);
+}
+.demo-choice.chosen {
+  background: color-mix(in srgb, var(--accent) 8%, var(--canvas));
+  color: var(--accent);
+}
+.demo-choice.chosen::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent);
+}
+.demo-choice.chosen .demo-chevron {
+  opacity: 1;
+}
+#demo-stage {
+  grid-area: stage;
+  min-width: 0;
+  align-self: start;
+  color: var(--ink);
+}
+.demo-bar,
+.demo-bar > div,
+.demo-bar button,
+.demo-caption {
+  display: flex;
+  align-items: center;
+}
+.demo-bar {
+  position: relative;
+  justify-content: space-between;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--rule);
+  min-height: 54px;
+  color: var(--accent);
+}
+.demo-bar > div {
+  gap: 14px;
+}
+.demo-bar i {
+  height: 1em;
+  width: 1px;
+  background: var(--rule);
+}
+.demo-bar strong {
+  font-weight: 500;
+  font-size: 16px;
+}
+#demo-number {
+  font: 600 19px var(--num);
+  font-variant-numeric: tabular-nums;
+}
+#demo-transport {
+  visibility: hidden;
+}
+#tools[data-ready] #demo-transport {
+  visibility: visible;
+}
+.demo-bar button {
+  gap: 8px;
+  min-height: 44px;
+  font: 600 14px var(--sans);
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+#demo-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--gold);
+}
+.demo-panel {
+  padding: 22px 0 18px;
+  min-height: 415px;
+  scroll-margin-top: 70px;
+}
+.demo-caption {
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.demo-caption a {
+  color: var(--accent);
+  padding: 12px 0;
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 600;
+}
+.demo-caption a:hover,
+.demo-bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.demo-panel input[type='range'] {
+  touch-action: pan-y pinch-zoom;
+}
+.demo-range {
+  --fill: 0%;
+  appearance: none;
+  display: block;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: var(--mark);
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--rule) var(--fill)) left center/100%
+    3px no-repeat;
+}
+.demo-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  border: 3px solid var(--canvas);
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--mark);
+}
+.demo-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--canvas);
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--mark);
+}
+@media (max-width: 930px) {
+  .demo-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'menu' 'stage';
+    row-gap: 18px;
+  }
+  .demo-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .demo-heading .eyeline {
+    margin: 0;
+  }
+  .demo-picker {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .demo-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .demo-choice.chosen::before {
+    inset: auto 0 0;
+    height: 2px;
+    width: 100%;
+  }
+  .demo-choice span,
+  .demo-chevron {
+    display: none;
+  }
+  .demo-choice strong {
+    font-size: clamp(12px, 3.1vw, 15px);
+  }
+  .demo-panel {
+    min-height: 0;
+  }
+}
+@media (max-width: 560px) {
+  #tools {
+    padding-block: 38px;
+  }
+  .demo-layout {
+    row-gap: 14px;
+  }
+  .demo-heading h2 {
+    font-size: clamp(23px, 6vw, 28px);
+  }
+  .demo-heading .eyeline {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .demo-heading .eyeline::before {
+    width: 16px;
+  }
+  .demo-bar {
+    min-height: 46px;
+  }
+  .demo-bar > div {
+    gap: 10px;
+  }
+  .demo-bar strong,
+  #demo-number {
+    font-size: 14px;
+  }
+  .demo-bar button {
+    font-size: 13px;
+  }
+  .demo-panel {
+    padding-block: 16px;
+  }
+  .demo-caption {
+    font-size: 12px;
+  }
+}
+@media (scripting: none) {
+  #demo-transport,
+  .home-adjust,
+  .home-tabs {
+    display: none;
+  }
+  .demo-caption {
+    justify-content: flex-end;
+  }
+  #demo-state {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  #tools {
+    scroll-margin-top: -26px;
+  }
+}
