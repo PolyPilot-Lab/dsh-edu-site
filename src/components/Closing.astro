@@ -1,5 +1,6 @@
 ---
 import release from '../data/release.json';
+import StarLink from './StarLink.astro';
 import '../styles/closing.css';
 
 const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
@@ -27,6 +28,7 @@ const installers = [
         客户端免费开源。AI 出题、讲题和手写批改需联网并自备模型 API Key，费用按所选服务商的标准计算。
       </p>
     </header>
+    <div class="support"><StarLink closing /></div>
 
     <div class="downloads">
       {installers.map(({ name, type, support, file, icon }) => (
