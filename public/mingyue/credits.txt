@@ -11,7 +11,10 @@ https://github.com/SenmuuuuW/dsh-Grind/tree/4e26ece2a77202276609892e1c3075913eb8
 
 DSH-EDU 以 cheer-read.webp 和 PolyPilot 的 pipi-blue-pencil.webp 为参考，
 使用内置图像生成工具二次创作了溟月与皮皮一起读书的插画 study-pair.webp。
-网站版本已缩小并转为透明 WebP。以上三张插画采用 CC BY-NC-SA 4.0
+本站另以 cheer-read.webp 和 tutor.webp 为参考，用同一工具二次创作了
+lab-wave.webp（互动实验）、square-tiles.webp（逐句板书）和
+red-pencil.webp（草稿批注）。实验中的小黑板叠加了页面绘制的图表。
+四幅新增插画均已缩小并转为透明 WebP。以上六张插画采用 CC BY-NC-SA 4.0
 （署名－非商业性使用－相同方式共享 4.0 国际）。许可全文见同目录
 CC-BY-NC-SA-4.0.txt 或 https://creativecommons.org/licenses/by-nc-sa/4.0/
 本项目与深度求索公司没有隶属关系，插画为非官方二次创作。

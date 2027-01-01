@@ -1,6 +1,7 @@
 import { mountHomeLab } from './home-lab';
 import { mountBranch, mountReference } from './home-notes';
 import { mountHomeVoice, mountHomeScratch } from './home-steps';
+import { tutorLine } from './tutor-line';
 
 const lessons = {
   'demo-labs': mountHomeLab,
@@ -31,7 +32,9 @@ export function mountHomeTools() {
   function mountPlayer(row: HTMLElement) {
     const stage = row.querySelector<HTMLElement>('.demo-stage')!;
     const buddy = row.querySelector<HTMLButtonElement>('.demo-buddy')!;
-    const hints = [...row.querySelectorAll<HTMLElement>('.demo-hint > span')];
+    const teacher = row.querySelector<HTMLElement>('.tutor-speech')!;
+    const line = teacher.querySelector<HTMLElement>('.tutor-line')!;
+    const hints = [...row.querySelectorAll<HTMLElement>('.buddy-replies > span')];
     const sliders = [...stage.querySelectorAll('input')];
     const play = row.querySelector<HTMLButtonElement>('.demo-play')!;
     const status = row.querySelector<HTMLElement>('.demo-state')!;
@@ -79,8 +82,10 @@ export function mountHomeTools() {
       cancelAnimationFrame(frame);
       timer = frame = 0;
     }
-    function updateBar() {
+    function updateProgress() {
       bar.style.transform = 'scaleX(' + progress + ')';
+      const cue = tutorLine(slider.id, slider.valueAsNumber);
+      if (cue && line.textContent !== cue) line.textContent = cue;
     }
     function available() {
       return active?.stage === stage && !document.hidden && !document.querySelector('dialog[open]');
@@ -89,7 +94,7 @@ export function mountHomeTools() {
       if (pending) pending.resume = false;
       stop();
       progress = lesson.sync();
-      updateBar();
+      updateProgress();
       if (!available()) return display('offscreen');
       if (held.has(slider) || !automatic || reduced.matches || pending) return display('paused');
       display('waiting');
@@ -117,7 +122,7 @@ export function mountHomeTools() {
         progress = Math.min(1, progress + Math.max(0, Math.min(100, now - last)) / lesson.duration());
         last = now;
         lesson.frame(progress);
-        updateBar();
+        updateProgress();
         if (progress >= 1) schedule();
         else frame = requestAnimationFrame(tick);
       }
@@ -129,7 +134,8 @@ export function mountHomeTools() {
       schedule();
     }
     function showHint(open: boolean) {
-      const index = open ? sliders.indexOf(slider) + 1 : 0;
+      teacher.hidden = open;
+      const index = open ? sliders.indexOf(slider) : -1;
       hints.forEach((hint, i) => { hint.hidden = i !== index; });
       buddy.setAttribute('aria-pressed', String(open));
     }

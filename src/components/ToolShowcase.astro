@@ -71,7 +71,7 @@ const examples = [
       <div>
         <p class="eyeline">工具示例</p>
         <h2 id="tools-title">卡在哪一步？</h2>
-        <p class="buddy-guide">点题旁的皮皮，看提示。</p>
+        <p class="buddy-guide">跟溟月学，点皮皮看提示。</p>
       </div>
       <img class="study-pair" src={base + 'mingyue/study-pair.webp'}
         alt="溟月和抱着铅笔的皮皮翻开同一本练习册" width="680" height="453"
@@ -97,9 +97,12 @@ const examples = [
             <p class="demo-title" id={'title-' + id}>
               <span aria-hidden="true">0{i + 1}</span>{label}
             </p>
-            <p class="demo-hint" id={'hint-' + id} aria-live="polite" aria-atomic="true">
-              <span>{hint}</span>
-              {tips.map((text) => <span hidden>{text}</span>)}
+            <p class="demo-hint" id={'hint-' + id}>
+              <span class="demo-summary">{hint}</span>
+              <span class="tutor-speech"><b>溟月</b><span class="tutor-line"></span></span>
+              <span class="buddy-replies" aria-live="polite" aria-atomic="true">
+                {tips.map((text) => <span hidden><b>皮皮</b>{text}</span>)}
+              </span>
             </p>
           </div>
         </header>

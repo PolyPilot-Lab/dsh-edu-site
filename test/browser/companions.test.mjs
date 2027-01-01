@@ -5,7 +5,14 @@ import { home } from './home.mjs';
 
 test('the illustrations, credits and lesson copy survive disabled scripting', async (t) => {
   const p = await home(t, { javaScriptEnabled: false });
-  assert.equal(await p.locator('#tools img[src*="/mingyue/"]:visible').count(), 3);
+  assert.equal(await p.locator('#tools img[src*="/mingyue/"]:visible').count(), 6);
+  const portraits = await p.locator('.demo-row').evaluateAll((rows) =>
+    rows.map((row) => [...row.querySelectorAll('img.demo-tutor')].map((img) => img.src)),
+  );
+  assert.deepEqual(portraits.map((images) => images.length), [1, 1, 1, 1, 1]);
+  assert.equal(new Set(portraits.flat()).size, 5);
+  assert.equal(await p.locator('.demo-tutor[alt*="溟月"]:visible').count(), 5);
+  assert.equal(await p.locator('.tutor-slate').isVisible(), false);
   assert.equal(await p.locator('.buddy-guide').isVisible(), false);
   assert.equal(await p.locator('.demo-buddy:disabled img:visible').count(), 5);
   assert.equal(await p.locator('.demo-hint:visible').count(), 5);
@@ -14,6 +21,64 @@ test('the illustrations, credits and lesson copy survive disabled scripting', as
   for (const name of ['上善无形', 'ZipZipPipe', 'DSH-Grind', 'CC BY-NC-SA 4.0']) {
     assert.ok(credits.includes(name), name);
   }
+});
+
+test('Mingyue follows all seven sliders in both directions without shifting the lesson', async (t) => {
+  const p = await home(t, { width: 320 });
+  const lines = p.locator('.demo-row .tutor-line:visible');
+  assert.equal(await lines.count(), 5);
+  assert.ok(await lines.evaluateAll((nodes) => nodes.every((node) =>
+    !['polite', 'assertive'].includes(node.closest('[aria-live]')?.getAttribute('aria-live')),
+  )));
+  const labStarts = new Set();
+  for (const [id, slider] of [
+    ['labs', 'fourier'], ['labs', 'bayes'], ['labs', 'matrix'], ['voice', 'voice-step'],
+    ['branch', 'delta'], ['scratch', 'scratch-split'], ['source', 'reference'],
+  ]) {
+    if (id === 'labs') await p.click('#home-tab-' + slider);
+    const row = p.locator('#demo-' + id);
+    const cue = row.locator('.tutor-line:visible');
+    const top = () => row.locator('.demo-stage').evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const initial = await top();
+    await p.press('#home-' + slider, 'Home');
+    const start = await cue.innerText();
+    assert.ok(start.trim(), slider);
+    if (id === 'labs') labStarts.add(start);
+    await p.press('#home-' + slider, 'End');
+    assert.notEqual(await cue.innerText(), start, slider);
+    assert.equal(await top(), initial, slider);
+    await p.press('#home-' + slider, 'Home');
+    assert.equal(await cue.innerText(), start, slider);
+    assert.equal(await top(), initial, slider);
+  }
+  assert.equal(labStarts.size, 3);
+});
+
+test('the slate mirrors the selected chart and restores it when switching experiments', async (t) => {
+  const p = await home(t);
+  const slate = p.locator('.tutor-slate');
+  const wave = slate.locator('.slate-wave');
+  const bar = slate.locator('.slate-positive');
+  const dots = slate.locator('circle:visible');
+  const start = await wave.getAttribute('d');
+  await p.press('#home-fourier', 'End');
+  assert.notEqual(await wave.getAttribute('d'), start);
+  assert.equal(await wave.getAttribute('d'), await p.getAttribute('#home-wave', 'd'));
+  await p.click('#home-tab-bayes');
+  await p.press('#home-bayes', 'End');
+  assert.equal(await wave.isVisible(), false);
+  assert.equal(await bar.isVisible(), true);
+  assert.equal(await bar.evaluate((rect) => rect.getBBox().width / rect.previousElementSibling.getBBox().width), 0.95);
+  await p.click('#home-tab-matrix');
+  await p.press('#home-matrix', 'End');
+  assert.equal(await bar.isVisible(), false);
+  assert.equal(await dots.count(), 12);
+  assert.deepEqual(await dots.evaluateAll((nodes) => nodes.map((n) => n.classList.contains('zero'))),
+    (await p.locator('.home-matrix span').allTextContents()).map((value) => value === '0'));
+  await p.click('#home-tab-fourier');
+  assert.equal(await dots.count(), 0);
+  assert.equal(await wave.isVisible(), true);
+  assert.equal(await wave.getAttribute('d'), await p.getAttribute('#home-wave', 'd'));
 });
 
 test('each companion changes only its own hint without shifting the exercises', async (t) => {
@@ -55,14 +120,18 @@ test('requesting and dismissing a hint during playback keeps the current value p
   assert.equal(await row.getAttribute('data-playback'), 'playing');
   const value = await p.inputValue('#home-fourier');
   assert.ok(+value > 3 && +value < 15);
+  const cue = row.locator('.tutor-line:visible');
+  const pausedLine = await cue.innerText();
   for (const pressed of ['true', 'false']) {
     await row.locator('.demo-buddy').click();
     await p.clock.runFor(18000);
     assert.equal(await row.locator('.demo-buddy').getAttribute('aria-pressed'), pressed);
+    assert.equal(await cue.isVisible(), pressed === 'false');
     assert.equal(await row.getAttribute('data-playback'), 'paused');
     assert.equal(await p.inputValue('#home-fourier'), value);
     assert.equal(await p.getAttribute('#home-tab-fourier', 'aria-selected'), 'true');
   }
+  assert.equal(await cue.innerText(), pausedLine);
 });
 
 test('keyboard lab changes dismiss the previous experiment’s hint', async (t) => {
@@ -93,9 +162,12 @@ test('Pipi reacts to the active example, completion and a hint request', async (
   await row.evaluate((node) => node.scrollIntoView({ block: 'center' }));
   await p.locator('#demo-labs[data-playback="waiting"]').waitFor();
   await p.clock.runFor(1600);
+  const cue = row.locator('.tutor-line:visible');
+  const opening = await cue.innerText();
   assert.equal(await motion('.buddy-eye'), 'buddy-blink');
   assert.equal(await motion('.buddy-body'), 'buddy-peek');
   await p.clock.runFor(10000);
+  assert.notEqual(await cue.innerText(), opening);
   assert.equal(await motion('.buddy-body'), 'buddy-hop');
   assert.equal(await motion('.buddy-stars'), 'buddy-spark');
   await row.locator('.demo-buddy').click();
@@ -104,9 +176,9 @@ test('Pipi reacts to the active example, completion and a hint request', async (
   await p.locator('#demo-source').evaluate((node) => node.scrollIntoView({ block: 'center' }));
   await p.locator('#demo-labs[data-playback="offscreen"]').waitFor();
   assert.equal(await row.getAttribute('data-finished'), null);
-  assert.equal(await p.locator('.demo-tutor').first().evaluate((node) =>
-    getComputedStyle(node).animationName,
-  ), 'none');
+  assert.ok(await p.locator('.demo-tutor').evaluateAll((nodes) =>
+    nodes.every((node) => getComputedStyle(node).animationName === 'none'),
+  ));
 });
 
 test('a reduced-motion touch hint never reveals the source answer', async (t) => {
