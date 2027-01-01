@@ -26,6 +26,7 @@ jobs:
           node-version: 22.24.0
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: npm test
       - run: npm run build
       - name: Check public assets
         run: node tools/check-site.mjs

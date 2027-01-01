@@ -6,9 +6,10 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'DSH-EDU · 在白板上边画边讲，直到你真懂',
-  description = 'DSH-EDU 是开源个人学伴：120fps 互动白板手写讲题、词级声画同步、全学科可动实验与闭卷复测，拒绝假懂。',
+  title = 'DSH-EDU · 合上答案，换一道试试',
+  description = '大学生的开源个人练习册。按科目记录哪些题借过提示，换一道新题独立作答，在本机核验。支持 macOS 与 Android。',
 } = Astro.props;
+const tools = Astro.url.pathname.startsWith('/tools/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -30,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/lxgw-hand.woff2" as="font" type="font/woff2" crossorigin />
+    {tools && <link rel="preload" href="/fonts/lxgw-hand.woff2" as="font" type="font/woff2" crossorigin />}
     <script is:inline>
       // Runs before first paint: pick theme and motion tier so nothing flashes.
       (() => {
@@ -46,15 +47,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         const coarse = matchMedia('(pointer: coarse)').matches || /MicroMessenger/i.test(navigator.userAgent);
         const tier = reduced ? 0 : saveData || lowEnd ? 1 : coarse ? 2 : 3;
         root.dataset.motionTier = String(tier);
-        if (tier > 0) {
-          root.classList.add('motion');
-          // If the hero script never starts (blocked, offline), show the finished board.
-          setTimeout(() => { if (!root.dataset.heroReady) root.classList.remove('motion'); }, 3500);
-        }
       })();
     </script>
   </head>
   <body>
     <slot />
+    <script>
+      import { mountThemeToggles } from '../scripts/theme';
+      mountThemeToggles();
+    </script>
   </body>
 </html>

@@ -19,7 +19,7 @@ export function mountHero() {
   const slider = $<HTMLInputElement>('bSlider');
   const controls = $<HTMLElement>('heroControls');
   const words = $<HTMLElement>('heroWords');
-  const speaker = words.querySelector('.speaker')!;
+  const replay = $<HTMLButtonElement>('heroReplay');
   const el = {
     area: $<SVGPathElement>('areaPath'),
     areaRect: $<SVGRectElement>('areaRect'),
@@ -38,17 +38,16 @@ export function mountHero() {
     formula: $<SVGTextElement>('formulaText'),
     sparks: $<SVGGElement>('sparks'),
     bloom: $<HTMLElement>('heroBloom'),
+    bOut: $<HTMLElement>('bReadout'),
     areaOut: $<HTMLElement>('areaReadout'),
     fbOut: $<HTMLElement>('fbReadout'),
   };
 
-  let b = B0;
   let segment = '';
-  let touched = false;
-  let tease: gsap.core.Tween | null = null;
+  let tl: gsap.core.Timeline | null = null;
 
   function setWords(list: string[], lit: number) {
-    words.replaceChildren(speaker, ...list.map((w, i) => {
+    words.replaceChildren(...list.map((w, i) => {
       const s = document.createElement('span');
       s.className = 'w' + (i < lit ? ' on' : '');
       s.textContent = w;
@@ -74,7 +73,9 @@ export function mountHero() {
   }
 
   function setB(next: number, fromUser = false) {
-    b = Math.min(BMAX, Math.max(BMIN, next));
+    // Let the range input clamp and round board drags to the same step as keyboard input.
+    slider.value = String(next);
+    const b = slider.valueAsNumber;
     const px = sx(b);
     const py = sy(fx(b));
     const v = area(A, b);
@@ -89,29 +90,37 @@ export function mountHero() {
     el.note.setAttribute('transform', `translate(${n.x} ${n.y})`);
     el.bLabel.setAttribute('x', String(px - 5));
     el.val.textContent = fmt(v);
+    el.bOut.textContent = fmt(b);
     el.areaOut.textContent = `面积 ${fmt(v)}`;
     el.fbOut.textContent = `f(b) ${fmt(fx(b))}`;
-    slider.value = String(b);
     slider.style.setProperty('--p', `${((b - BMIN) / (BMAX - BMIN)) * 100}%`);
     if (fromUser) {
       const list = narrate(b);
       const key = list.join('');
       if (key !== segment) {
         segment = key;
-        setWords(list, 0);
-        sweepWords();
+        const animate = tier() > 0;
+        setWords(list, animate ? 0 : list.length);
+        if (animate) sweepWords();
       }
     }
   }
 
-  const userMove = () => {
-    touched = true;
-    tease?.kill();
+  function takeOver() {
+    if (!tl) return;
+    // Settle transforms without firing the intro's value, caption or particle callbacks.
+    tl.progress(1, true).kill();
+    tl = null;
     controls.classList.remove('pulse');
-    setB(Number(slider.value), true);
+    finish();
+  }
+  const userMove = () => {
+    const next = slider.valueAsNumber;
+    takeOver();
+    setB(next, true);
   };
   slider.addEventListener('input', userMove);
-  slider.addEventListener('pointerdown', () => { touched = true; tease?.kill(); });
+  slider.addEventListener('pointerdown', userMove);
 
   // Drag directly on the board too: horizontal position maps to b.
   const svg = board.querySelector('svg')!;
@@ -123,10 +132,9 @@ export function mountHero() {
   };
   svg.addEventListener('pointerdown', (e) => {
     const y = ((e.clientY - svg.getBoundingClientRect().top) / svg.getBoundingClientRect().height) * 440;
-    if (y < 150) return;
+    if (y < 130 || !e.isPrimary || e.button !== 0) return;
+    takeOver();
     dragging = true;
-    touched = true;
-    tease?.kill();
     svg.setPointerCapture(e.pointerId);
     setB(boardToB(e), true);
     ripple(e.clientX, e.clientY);
@@ -143,7 +151,6 @@ export function mountHero() {
     gsap.set([el.limA, el.limB, el.pt, el.note, el.guideB, el.area], { opacity: 1 });
     gsap.set(el.nib, { opacity: 0 });
     setWords(INTRO_WORDS, INTRO_WORDS.length);
-    root.dataset.heroReady = '1';
   }
 
   if (tier() === 0) {
@@ -195,7 +202,6 @@ export function mountHero() {
   function build() {
     const tl = gsap.timeline({
       defaults: { ease: easeInk },
-      onStart: () => { root.dataset.heroReady = '1'; },
     });
     tl.call(() => { setB(B0); setWords(INTRO_WORDS, 0); segment = ''; }, [], 0)
       .set([el.curve, el.integral, el.lasso], { drawSVG: '0%' }, 0)
@@ -262,24 +268,23 @@ export function mountHero() {
       .to(el.nib, { opacity: 0, duration: 0.3 }, 0.98)
       .to(nibPos, { x: '+=10', y: '-=12', duration: 0.3, onUpdate: () => nibAt(nibPos.x, nibPos.y) }, 0.98)
       .call(() => { el.areaRect.setAttribute('x', '0'); el.areaRect.setAttribute('width', '640'); }, [], 1.0)
-      .call(() => { if (!touched) controls.classList.add('pulse'); }, [], 1.0)
-      .call(() => {
-        if (touched || light) return;
-        const p = { v: B0 };
-        tease = gsap.to(p, {
-          v: B0 + 0.35, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1,
-          onUpdate: () => setB(p.v),
-        });
-      }, [], 1.5);
+      .call(() => controls.classList.add('pulse'), [], 1.0);
+    if (!light) {
+      const p = { v: B0 };
+      tl.to(p, {
+        v: B0 + 0.35, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1,
+        onUpdate: () => setB(p.v),
+      }, 1.5);
+    }
     return tl;
   }
 
-  let tl = build();
+  tl = build();
 
-  $<HTMLButtonElement>('heroReplay').addEventListener('click', () => {
-    tease?.kill();
-    touched = false;
-    tl.kill();
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    controls.classList.remove('pulse');
+    tl?.kill();
     tl = build();
   });
 
@@ -289,7 +294,7 @@ export function mountHero() {
     const ry = gsap.quickTo(board, 'rotationY', { duration: 0.8, ease: 'power3.out' });
     const hero = board.closest('.hero') as HTMLElement;
     hero.addEventListener('pointermove', (e) => {
-      if (tl.isActive() || dragging) return;
+      if (tl?.isActive() || dragging) return;
       const r = board.getBoundingClientRect();
       const nx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
       const ny = (e.clientY - (r.top + r.height / 2)) / innerHeight;

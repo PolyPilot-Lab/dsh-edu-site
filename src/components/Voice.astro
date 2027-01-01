@@ -1,5 +1,5 @@
 ---
-const WORDS = ['把', '(a+b)²', '展开：', '先写', 'a²，', '中间是', '两个 ab', '——', '这一项最容易漏，', '最后', '加上', 'b²。'];
+const WORDS = ['把', '(a+b)²', '展开，', '先写', 'a²，', '中间是', '两个 ab', '，', '合起来是 2ab，', '最后', '加上', 'b²。'];
 const TERMS = [
   { t: '(a+b)²', x: 16, at: 1 },
   { t: '=', x: 236, at: 2 },
@@ -14,10 +14,10 @@ const TERMS = [
 <section class="section alt" id="voice">
   <div class="container">
     <header class="sec-head reveal">
-      <p class="eyebrow">02 / WordBoundary 词级声画同步</p>
-      <h2>念到哪个词，<br />笔尖就画到哪里。</h2>
+      <p class="eyebrow">02 / 语音与板书 · 静音示意</p>
+      <h2>展开平方，为什么有两个 ab？</h2>
       <p class="sec-lead">
-        语音的每个词都带着毫秒时间戳。念到「两个 ab」的那一刻，红圈刚好圈上去；念到「b²」，波浪线刚好划到。
+        上下滚动，观察红圈和波浪线分别对应哪几个词。这里用字幕模拟客户端的朗读进度，不播放声音。
       </p>
     </header>
 
@@ -38,17 +38,12 @@ const TERMS = [
           {Array.from({ length: 40 }, () => <i></i>)}
         </div>
         <div class="stack" id="voiceStack">
-          <span class="stack-chip red" data-show="7">✋ 你打断了：为什么是两个 ab？</span>
-          <span class="stack-chip green" data-show="9">↩ 答完接着讲，不丢进度</span>
+          <span class="stack-chip red" data-show="7">把它写成 (a+b)(a+b)</span>
+          <span class="stack-chip green" data-show="9">交叉相乘得到 ab + ba = 2ab</span>
         </div>
       </div>
     </div>
 
-    <div class="facts">
-      <div class="fact card reveal"><b>默认零 Key 语音</b><span>内置微软 Edge 神经语音，5 组中英音色直选，不用填 API Key。</span></div>
-      <div class="fact card reveal"><b>念到就画</b><span>激光指引、手绘红圈、波浪线、划除错处，都跟着词级时间戳出现。</span></div>
-      <div class="fact card reveal"><b>断网也能讲</b><span>在线语音不可用时自动平滑回退到系统 TTS。</span></div>
-    </div>
   </div>
 </section>
 

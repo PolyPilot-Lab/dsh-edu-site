@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Branch from '../components/Branch.astro';
+import Voice from '../components/Voice.astro';
+import Labs from '../components/Labs.astro';
+import Source from '../components/Source.astro';
+import Scratch from '../components/Scratch.astro';
+import Closing from '../components/Closing.astro';
+---
+
+<Base title="做题工具示例 · DSH-EDU" description="用预设题目试用定积分、板书分支、实验和草稿批改示例，随时返回独立复测。">
+  <Nav tools />
+  <main>
+    <Hero />
+    <Branch />
+    <Voice />
+    <Labs />
+    <Source />
+    <Scratch />
+  </main>
+  <Closing />
+</Base>
+
+<script>
+  // Scroll choreography is not needed for the first frame; load it once the page is idle.
+  const start = () => import('../scripts/scroll').then((m) => m.mountScroll());
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
+  else setTimeout(start, 300);
+</script>

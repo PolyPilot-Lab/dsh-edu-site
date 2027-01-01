@@ -67,7 +67,7 @@ export const INTRO_WORDS = ['把上限', ' b ', '往右拉，', '面积的', '�
 export function narrate(b: number): string[] {
   if (b < INFLECTION - 0.12) return ['拐点之前：', '高度', ' f(b) ', '还在涨，', '但涨得', '越来越慢。'];
   if (b > INFLECTION + 0.12) return ['拐点之后：', '高度', '涨得', '越来越快，', '面积', '加速累积。'];
-  return ['正好在', '拐点：', '曲线', '由缓', '转陡，', '弯曲方向', '在这里改变。'];
+  return [b === INFLECTION ? '正好在' : '接近', '拐点：', '曲线', '由缓', '转陡，', '弯曲方向', '在这里改变。'];
 }
 
 export const fmt = (v: number) => v.toFixed(2);
