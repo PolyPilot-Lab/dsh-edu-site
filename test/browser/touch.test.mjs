@@ -110,3 +110,47 @@ test('a deliberate tap during playback takes over', async (t) => {
   assert.equal(await p.textContent('#equation'), '1.5³ = 3.375');
   assert.equal(await p.innerText('#play span'), '重播');
 });
+
+// Start each gesture on a settled page. Momentum from a previous fling can
+// consume a subsequent pointer-down, especially on a slower CI compositor.
+async function showTools(t) {
+  const p = await home(t, { ...phone, reducedMotion: 'no-preference' });
+  await p.evaluate(() => document.getElementById('demo-stage').scrollIntoView({ block: 'center' }));
+  await p.locator('#tools[data-playback="waiting"]').waitFor();
+  return p;
+}
+
+test('dragging a tool slider by touch holds the chosen value until explicit play', async (t) => {
+  const p = await showTools(t);
+  const swipe = await touchscreen(p);
+  const { x, y, width, height } = await p.locator('#home-fourier').boundingBox();
+  const track = width - 19;
+  const start = x + 9.5 + (track * (3 - 1)) / (15 - 1);
+  await swipe(start, y + height / 2, (track * 8) / 14, 0);
+  assert.equal(await p.inputValue('#home-fourier'), '11');
+  await p.clock.runFor(18000);
+  assert.equal(await p.inputValue('#home-fourier'), '11');
+  assert.equal(await p.getAttribute('#tools', 'data-playback'), 'paused');
+});
+
+for (const gesture of ['scroll', 'two fingers on the slider', 'zoom on the plot']) {
+  test(`${gesture} preserves explicit playback and the current parameter`, async (t) => {
+    const p = await showTools(t);
+    await p.tap('#demo-play');
+    await p.clock.runFor(1000);
+    const terms = await p.inputValue('#home-fourier');
+    const swipe = await touchscreen(p);
+    const before = await p.evaluate(() => scrollY);
+    const target = gesture === 'zoom on the plot' ? '#home-panel-fourier .home-grid' : '#home-fourier';
+    const { x, y, width, height } = await p.locator(target).boundingBox();
+    const pinch = gesture !== 'scroll';
+    await swipe(x + width / 2, y + height / 2, pinch ? 60 : 0, pinch ? 0 : -96, pinch);
+    // Chromium handles gestures on native ranges itself. Page zoom is tested on the plot.
+    if (gesture === 'zoom on the plot') await p.waitForFunction(() => visualViewport.scale > 1);
+    if (gesture === 'scroll') await p.waitForFunction((start) => scrollY > start, before);
+    assert.equal(await p.inputValue('#home-fourier'), terms);
+    assert.equal(await p.getAttribute('#tools', 'data-playback'), 'playing');
+    await p.clock.runFor(1500);
+    assert.ok(+(await p.inputValue('#home-fourier')) > +terms);
+  });
+}

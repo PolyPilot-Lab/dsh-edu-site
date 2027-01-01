@@ -1,0 +1,146 @@
+<article class="page">
+  <header>
+    <span>高等数学　/　第五章</span>
+    <span>讲义示例　42</span>
+  </header>
+  <h3>分部积分法</h3>
+  <p>
+    例 7　求定积分 <span class="math">∫₀¹ x eˣ dx</span>
+  </p>
+  <div class="rule">
+    <span>
+      ∫ <mark>u</mark> <mark>dv</mark>
+    </span>
+    <span>=</span>
+    <span>
+      u <mark>v</mark>
+    </span>
+    <span>−</span>
+    <span>
+      ∫ v <mark>du</mark>
+    </span>
+  </div>
+  <p id="lecture-tip">先选容易求导的部分，令 u = x。</p>
+  <details>
+    <summary>
+      <span>揭开本题答案</span>
+      <span>收起本题答案</span>
+    </summary>
+    <p>代入公式，得 [x eˣ − eˣ]₀¹ = 0 − (−1) = 1。</p>
+  </details>
+</article>
+<div class="control">
+  <label for="home-reference">核对公式</label>
+  <input id="home-reference" type="range" min="1" max="4" value="1" step="1" class="demo-range" />
+  <span id="lecture-step">1 / 4</span>
+</div>
+<style>
+  .page {
+    margin: 0 auto;
+    position: relative;
+    background: var(--canvas);
+    padding: 18px clamp(15px, 4vw, 42px);
+    border: 1px solid var(--rule);
+    box-shadow:
+      4px 4px 0 var(--canvas),
+      5px 5px 0 var(--rule);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-2);
+    font-size: 13px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    margin: 20px 0 8px;
+    font: 600 clamp(21px, 2vw, 26px) var(--face);
+  }
+  p {
+    font-size: clamp(14px, 1.18vw, 16px);
+    line-height: 1.8;
+    margin: 0;
+  }
+  .math {
+    font:
+      italic 1.3em 'Times New Roman',
+      serif;
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.26em;
+    font:
+      italic clamp(25px, 3.3vw, 38px)/1.5 'Times New Roman',
+      serif;
+    color: var(--accent);
+    padding: 14px 0;
+  }
+  mark {
+    color: inherit;
+    background: transparent;
+    position: relative;
+    isolation: isolate;
+  }
+  mark::before {
+    content: '';
+    position: absolute;
+    inset: 42% -3px 0;
+    z-index: -1;
+    transform: scaleX(0) rotate(-4deg);
+    transform-origin: left;
+    background: var(--gold);
+    opacity: 0.68;
+  }
+  mark.lit::before {
+    transform: scaleX(1) rotate(-4deg);
+  }
+  #lecture-tip {
+    margin: 4px 0 8px;
+    color: var(--ink-2);
+  }
+  details {
+    border-top: 1px dashed var(--rule);
+  }
+  summary {
+    font-size: 14px;
+    line-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  details:not([open]) summary span:last-child,
+  details[open] summary span:first-child {
+    display: none;
+  }
+  .control {
+    margin-top: 17px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    color: var(--ink-2);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #lecture-step {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    mark.lit::before {
+      transition: transform 0.28s var(--ease-ink);
+    }
+  }
+  @media (max-width: 480px) {
+    .page {
+      padding: 14px;
+    }
+    #lecture-tip {
+      min-height: 3.6em;
+    }
+    .rule {
+      font-size: clamp(21px, 6.5vw, 28px);
+    }
+  }
+</style>

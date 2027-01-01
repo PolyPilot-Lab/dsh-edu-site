@@ -86,3 +86,8 @@
     display: none;
   }
 }
+
+@media (max-width: 415px) {
+  .nav-inner { gap: 10px; }
+  .nav-tools span { display: none; }
+}

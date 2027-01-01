@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { home, mount } from './home.mjs';
+
+const motion = { reducedMotion: 'no-preference' };
+const state = (page, value) =>
+  page.locator(`#tools[data-playback="${value}"]`).waitFor({ state: 'attached' });
+async function show(page, status = 'waiting') {
+  await page.evaluate(() => document.getElementById('demo-stage').scrollIntoView({ block: 'center' }));
+  await state(page, status);
+}
+
+test('only the visible example plays after a dwell and offscreen time never advances it', async (t) => {
+  const p = await home(t, motion);
+  await p.clock.runFor(4500);
+  assert.equal(await p.inputValue('#home-fourier'), '3');
+  await show(p);
+  await p.clock.runFor(2700);
+  assert.equal(await p.inputValue('#home-fourier'), '3');
+  await p.clock.runFor(1500);
+  await state(p, 'playing');
+  const terms = await p.inputValue('#home-fourier');
+  assert.ok(+terms > 3);
+  assert.equal(await p.inputValue('#home-voice-step'), '1');
+  await p.evaluate(() => scrollTo(0, 0));
+  await state(p, 'offscreen');
+  await p.clock.runFor(15000);
+  await show(p);
+  assert.equal(await p.inputValue('#home-fourier'), terms);
+  await p.clock.runFor(4400);
+  assert.ok(+(await p.inputValue('#home-fourier')) > +terms);
+});
+
+test('dragging holds one experiment across idle time, tab changes and scrolling until explicit play', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(3700);
+  const box = await p.locator('#home-fourier').boundingBox();
+  await p.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 });
+  await p.mouse.up();
+  await state(p, 'paused');
+  assert.equal(await p.inputValue('#home-fourier'), '8');
+  await p.clock.runFor(19000);
+  assert.equal(await p.inputValue('#home-fourier'), '8');
+  await p.click('#home-tab-bayes');
+  await p.clock.runFor(4500);
+  assert.ok(+(await p.inputValue('#home-bayes')) > 1);
+  await p.click('#choose-voice');
+  await p.click('#choose-labs');
+  await p.click('#home-tab-fourier');
+  await p.evaluate(() => scrollTo(0, 0));
+  await state(p, 'offscreen');
+  await show(p, 'paused');
+  await p.clock.runFor(5500);
+  assert.equal(await p.inputValue('#home-fourier'), '8');
+  await p.click('#demo-play');
+  await p.clock.runFor(1700);
+  await p.click('#demo-play');
+  const resumed = await p.inputValue('#home-fourier');
+  assert.ok(+resumed > 8);
+  await p.clock.runFor(20000);
+  assert.equal(await p.inputValue('#home-fourier'), resumed);
+});
+
+test('source playback loops in place without revealing the solution, opening it pauses', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.click('#choose-source');
+  await p.clock.runFor(15000);
+  assert.equal(await p.textContent('#lecture-step'), '4 / 4');
+  assert.equal(await p.locator('#demo-source details').evaluate((node) => node.open), false);
+  await p.clock.runFor(5300);
+  assert.equal(await p.textContent('#lecture-step'), '1 / 4');
+  await p.click('#demo-source summary');
+  await p.clock.runFor(18000);
+  await state(p, 'paused');
+  assert.equal(await p.textContent('#lecture-step'), '1 / 4');
+  assert.equal(await p.locator('#demo-source details').evaluate((node) => node.open), true);
+});
+
+test('all five tools and three experiments can be explored by keyboard with motion reduced', async (t) => {
+  const p = await home(t);
+  await show(p, 'paused');
+  await p.press('#home-tab-fourier', 'ArrowRight');
+  assert.equal(await p.textContent('#home-posterior'), '16.1%');
+  await p.press('#home-bayes', 'End');
+  assert.equal(await p.textContent('#home-posterior'), '95.0%');
+  await p.press('#home-tab-bayes', 'ArrowRight');
+  await p.press('#home-matrix', 'End');
+  assert.match(await p.textContent('#home-matrix-note'), /x = 1，y = 2，z = 3/);
+  await p.press('#choose-labs', 'ArrowDown');
+  await p.press('#home-voice-step', 'End');
+  assert.equal(await p.locator('#demo-voice [data-pending]').count(), 0);
+  await p.press('#choose-voice', 'ArrowDown');
+  await p.press('#home-delta', 'Home');
+  assert.equal(await p.textContent('#query-rate'), '3.0301');
+  await p.press('#choose-branch', 'ArrowDown');
+  await p.press('#home-scratch-split', 'End');
+  assert.match(await p.innerText('#demo-scratch .diagnosis'), /÷ \(−2\) = 1/);
+  await p.press('#choose-scratch', 'End');
+  await p.press('#home-reference', 'ArrowRight');
+  assert.equal(await p.textContent('#demo-source mark.lit'), 'dv');
+  await p.press('#choose-source', 'Home');
+  assert.equal(await p.inputValue('#home-matrix'), '6');
+  await p.click('[data-demo-source]');
+  assert.ok(await p.isVisible('#home-reference'));
+  assert.equal(await p.inputValue('#home-reference'), '2');
+  await p.click('#choose-scratch');
+  await p.click('[data-demo-source]');
+  assert.ok(await p.isVisible('#home-reference'));
+});
+
+test('without JavaScript the tool links still lead to the complete examples', async (t) => {
+  const p = await home(t, { javaScriptEnabled: false });
+  for (const id of ['labs', 'voice', 'branch', 'scratch', 'source']) {
+    const href = await p.getAttribute('#choose-' + id, 'href');
+    assert.equal(href, new URL('tools/#' + id, p.url()).pathname + '#' + id);
+  }
+  assert.equal(await p.isVisible('#demo-play'), false);
+  assert.equal(await p.isVisible('#home-fourier'), false);
+});
+
+test('reduced motion interrupts autoplay and low-power devices can still play one pass on demand', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(4100);
+  await state(p, 'playing');
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await state(p, 'paused');
+  const chosen = await p.inputValue('#home-fourier');
+  await p.clock.runFor(12000);
+  assert.equal(await p.inputValue('#home-fourier'), chosen);
+
+  const low = await home(t, { ...motion, delayed: true });
+  await low.evaluate(() => (document.documentElement.dataset.motionTier = '1'));
+  await mount(low);
+  await show(low, 'paused');
+  await low.clock.runFor(6000);
+  assert.equal(await low.inputValue('#home-fourier'), '3');
+  await low.click('#demo-play');
+  await low.clock.runFor(16500);
+  assert.equal(await low.inputValue('#home-fourier'), '15');
+  await state(low, 'paused');
+});

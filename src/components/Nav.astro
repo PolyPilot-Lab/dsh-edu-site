@@ -11,8 +11,8 @@ const base = import.meta.env.BASE_URL;
         <img src={base + 'favicon.svg'} alt="" width="40" height="40" />DSH-EDU
       </a>
       {tools && <a href={base + '#practice'}>回到复测</a>}
+      {!tools && <a class="nav-tools" href="#tools">工具<span>示例</span></a>}
       <a class:list={['history', { secondary: tools }]} href={base + '#records'}>练习记录</a>
-      {!tools && <a class="secondary" href={base + 'tools/'}>工具示例</a>}
       <a class="secondary" href="https://github.com/PolyPilot-Lab/dsh-edu" aria-label="GitHub 源码">GitHub ↗</a>
       <a class="small-download" href="#download">下载 ↓</a>
       <button type="button" data-theme-toggle aria-label="切换网页深浅色" hidden>

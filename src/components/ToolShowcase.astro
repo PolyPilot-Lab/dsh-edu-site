@@ -1,0 +1,141 @@
+---
+import HomeLab from './HomeLab.astro';
+import HomeVoice from './HomeVoice.astro';
+import HomeScratch from './HomeScratch.astro';
+import HomeBranch from './HomeBranch.astro';
+import HomeSource from './HomeSource.astro';
+import '../styles/home-tools.css';
+
+const full = import.meta.env.BASE_URL + 'tools/';
+const examples = [
+  {
+    id: 'labs',
+    label: '互动实验',
+    hint: '改个参数，看看结果',
+    icon: 'M2 12h20M2 12C6 -7 10 31 14 12S21 12 22 12',
+  },
+  {
+    id: 'voice',
+    label: '逐句板书',
+    hint: '没跟上，往回拖一句',
+    icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
+  },
+  {
+    id: 'branch',
+    label: '分支追问',
+    hint: '从不懂的那一步问起',
+    icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
+  },
+  {
+    id: 'scratch',
+    label: '草稿批注',
+    hint: '对照原稿，找出第一处错',
+    icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
+  },
+  {
+    id: 'source',
+    label: '讲义原页',
+    hint: '查公式，先不看答案',
+    icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
+  },
+];
+---
+
+<section id="tools" aria-labelledby="tools-title">
+  <div class="container demo-layout">
+    <header class="demo-heading">
+      <p class="eyeline">工具示例</p>
+      <h2 id="tools-title">卡在哪一步？</h2>
+    </header>
+    <div class="demo-picker" aria-label="工具示例">
+      {examples.map(({ id, label, hint, icon }, i) => (
+        <a
+          href={full + '#' + id}
+          id={'choose-' + id}
+          data-demo={id}
+          class:list={['demo-choice', { chosen: i === 0 }]}
+        >
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d={icon} />
+          </svg>
+          <strong>{label}</strong>
+          <span>{hint}</span>
+          <svg
+            class="demo-chevron"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M2 8h12m-5-5 5 5-5 5" />
+          </svg>
+        </a>
+      ))}
+    </div>
+    <div id="demo-stage">
+      <div class="demo-bar">
+        <div>
+          <span id="demo-number">01</span>
+          <i></i>
+          <strong id="demo-name">互动实验</strong>
+        </div>
+        <div id="demo-transport">
+          <button id="demo-play" type="button">
+            <svg
+              viewBox="0 0 20 20"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M5 3l11 7-11 7Z" />
+            </svg>
+            <span>播放演示</span>
+          </button>
+        </div>
+        <div id="demo-progress" aria-hidden="true"></div>
+      </div>
+      <div id="demo-labs" class="demo-panel">
+        <HomeLab />
+      </div>
+      <div id="demo-voice" class="demo-panel" hidden>
+        <HomeVoice />
+      </div>
+      <div id="demo-branch" class="demo-panel" hidden>
+        <HomeBranch />
+      </div>
+      <div id="demo-scratch" class="demo-panel" hidden>
+        <HomeScratch />
+      </div>
+      <div id="demo-source" class="demo-panel" hidden>
+        <HomeSource />
+      </div>
+      <div class="demo-caption">
+        <span id="demo-state">选择工具，试试其他例题。</span>
+        <a href={full}>
+          全部工具 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountHomeTools } from '../scripts/home-tools';
+  mountHomeTools();
+</script>

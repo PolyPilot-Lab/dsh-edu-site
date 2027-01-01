@@ -1,0 +1,147 @@
+<div class="square-proof">
+  <h3>展开 (a + b)²，为什么有两个 ab？</h3>
+  <div class="construction">
+    <svg class="tiles" viewBox="0 0 234 234" role="img" aria-label="边长为 a 加 b 的正方形，切成两个小正方形和两个面积为 ab 的长方形。">
+      <defs>
+        <pattern id="home-hatching" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <path d="M0 0V8" stroke="var(--amber-text)" opacity=".55" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="var(--ink-2)" stroke-linecap="round">
+        <path d="M37 27H213 M37 22V32 M145 22V32 M213 22V32"/>
+        <path d="M27 37V213 M22 37H32 M22 145H32 M22 213H32"/>
+      </g>
+      <g class="dims">
+        <text x="91" y="19">a</text><text x="179" y="19">b</text>
+        <text x="11" y="97">a</text><text x="11" y="185">b</text>
+      </g>
+      <rect x="37" y="37" width="176" height="176" stroke="var(--accent)" stroke-width="2" fill="none"/>
+      <g data-build="2">
+        <rect x="37" y="37" width="108" height="108" fill="var(--accent)" opacity=".13"/>
+        <path d="M145 37V213 M37 145H213" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="91" y="100">a²</text>
+      </g>
+      <g data-build="3">
+        <rect x="145" y="37" width="68" height="108" fill="var(--gold)" opacity=".36"/>
+        <rect x="145" y="37" width="68" height="108" fill="url(#home-hatching)"/>
+        <text x="179" y="100">ab</text>
+      </g>
+      <g data-build="4">
+        <rect x="37" y="145" width="108" height="68" fill="var(--gold)" opacity=".36"/>
+        <rect x="37" y="145" width="108" height="68" fill="url(#home-hatching)"/>
+        <text x="91" y="188">ab</text>
+      </g>
+      <g data-build="5">
+        <rect x="145" y="145" width="68" height="68" fill="var(--teal)" opacity=".3"/>
+        <text x="179" y="188">b²</text>
+      </g>
+    </svg>
+
+    <div class="sum" aria-label="a 加 b 的平方等于 a 平方加两倍 ab 加 b 平方">
+      <div>(a + b)²</div>
+      <div>
+        <span data-build="2">= a²</span>
+        <span data-build="3">+ <i>ab</i></span>
+        <span data-build="4">+ <i>ab</i></span>
+        <span data-build="5">+ b²</span>
+      </div>
+      <div data-build="5">
+        = a² + <strong>2ab<svg viewBox="0 0 86 58" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M72 10C43 -3 5 8 4 29S28 56 53 52C78 48 89 30 78 17Q68 6 45 10"/>
+        </svg></strong> + b²
+      </div>
+    </div>
+  </div>
+
+  <div class="sentence">
+    <span data-line hidden>先画一个正方形，边长是 a + b。</span>
+    <span data-line hidden>沿虚线切成四块，左上角的面积是 a²。</span>
+    <span data-line hidden>右上角的长方形，一边是 a，一边是 b，面积是 ab。</span>
+    <span data-line hidden>左下角也有一个 ab。两块金色长方形的面积合起来是 2ab。</span>
+    <span data-line>最后补上右下角的 b²。四块面积相加，得到 a² + 2ab + b²。</span>
+  </div>
+  <div class="voice-control" hidden>
+    <label for="home-voice-step">板书进度</label>
+    <input class="demo-range" id="home-voice-step" type="range" min="1" max="5" value="1"/>
+    <span aria-hidden="true"><span data-count>1</span> / 5</span>
+  </div>
+</div>
+
+<style>
+  .square-proof {
+    container-type: inline-size;
+    display: grid;
+    gap: 6px;
+    grid-template-rows: auto 230px minmax(3.3em, auto) 44px;
+    font-size: clamp(14px, 1.1vw, 16px);
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(16px, 3.3cqi, 21px);
+    line-height: 1.55;
+  }
+  .construction {
+    display: grid;
+    grid-template-columns: 42% 54%;
+    gap: 4%;
+    align-items: center;
+    justify-self: center;
+    width: min(100%, 600px);
+    font: 700 clamp(23px, 5.35cqi, 34px)/1.58 var(--hand);
+    color: var(--ink);
+  }
+  .tiles {
+    width: 100%;
+    height: 220px;
+    font-size: 30px;
+    text-anchor: middle;
+    fill: currentColor;
+  }
+  .dims {
+    font-size: 23px;
+    fill: var(--ink-2);
+  }
+  .sum { white-space: nowrap; }
+  .sum i {
+    font-style: normal;
+    background: linear-gradient(transparent 65%, color-mix(in srgb, var(--gold) 55%, transparent) 65% 87%, transparent 87%);
+  }
+  strong { position: relative; font-weight: inherit; }
+  strong svg {
+    position: absolute;
+    inset: -2% -26%;
+    width: 152%;
+    max-width: none;
+    height: 112%;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  [data-build] { transition: opacity .3s var(--ease-glide); }
+  [data-build][data-pending] { opacity: 0; }
+  [data-pending] path { stroke-dashoffset: 1; }
+  strong path { transition: stroke-dashoffset .5s var(--ease-ink); }
+  .sentence { display: flex; align-items: center; }
+  .voice-control {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink-2);
+  }
+  .voice-control > span { font-variant-numeric: tabular-nums; color: var(--accent); }
+  @container (max-width: 445px) {
+    .construction {
+      grid-template-columns: 1fr;
+      grid-template-rows: 146px 84px;
+      gap: 0;
+      justify-items: center;
+      font-size: 22px;
+      line-height: 1.27;
+    }
+    .tiles { height: 146px; }
+    .voice-control { gap: 8px; }
+  }
+</style>
