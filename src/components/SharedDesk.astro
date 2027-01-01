@@ -1,0 +1,18 @@
+---
+import BuddyBubble from './BuddyBubble.astro';
+---
+
+<div class="shared-desk">
+  <div class="desk-art">
+    <img class="study-pair" src={import.meta.env.BASE_URL + 'mingyue/shared-desk.webp'}
+      alt="溟月指着练习册上的题，皮皮握着铅笔在旁边演算" width="680" height="453" />
+    <button id="pet" type="button" aria-pressed="false" aria-controls="cue" aria-label="问问皮皮" hidden>
+      <BuddyBubble />
+    </button>
+  </div>
+  <div class="desk-line">
+    <b id="whom">溟月</b>
+    <span id="cue">上限翻倍，面积也会翻倍吗？</span>
+  </div>
+  <span id="desk-reply" class="sr-only" role="status"></span>
+</div>

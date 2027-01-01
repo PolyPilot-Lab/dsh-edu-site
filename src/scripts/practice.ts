@@ -1,5 +1,6 @@
 import { checkAnswer, evaluate, integral, variants, type Attempt } from '../lib/practice';
 import { mountWhiteboard } from './whiteboard';
+import { mountSharedDesk } from './shared-desk';
 
 export function mountPractice() {
   const quiz = document.getElementById('retest')!;
@@ -18,7 +19,8 @@ export function mountPractice() {
   let index = 0;
   let attempt: Attempt = 'fresh';
 
-  const lesson = mountWhiteboard();
+  const desk = mountSharedDesk();
+  const lesson = mountWhiteboard(desk.board);
   const count = () => {
     counter.textContent = `独立复测　0${index + 1} / 0${variants.length}`;
   };
@@ -27,12 +29,14 @@ export function mountPractice() {
     lesson.leave();
     board.hidden = true;
     quiz.hidden = false;
+    desk.retest(input.disabled ? 'solved' : 'trying');
     count();
     (input.disabled ? next : input).focus({ preventScroll: true });
   });
   quiz.querySelector('#back-board')!.addEventListener('click', () => {
     quiz.hidden = true;
     board.hidden = false;
+    desk.retest();
     counter.textContent = title;
     start.focus({ preventScroll: true });
   });
@@ -75,6 +79,7 @@ export function mountPractice() {
     }
     input.removeAttribute('aria-invalid');
     input.disabled = submit.disabled = hint.hidden = true;
+    desk.retest('solved');
     submit.textContent = '✓ 答对了';
     if (attempt === 'independent') {
       record(true);
@@ -96,6 +101,7 @@ export function mountPractice() {
     record(false);
     problems[index].hidden = false;
     input.disabled = submit.disabled = hint.hidden = false;
+    desk.retest('trying');
     input.removeAttribute('aria-invalid');
     input.value = '';
     submit.textContent = '核对答案';

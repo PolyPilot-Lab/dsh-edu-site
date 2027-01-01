@@ -119,15 +119,15 @@
 .buddy-close {
   stroke-width: 2.5;
 }
-.demo-buddy:disabled .buddy-bubble,
-.demo-buddy[aria-pressed='false'] .buddy-close,
-.demo-buddy[aria-pressed='true'] .buddy-dots {
+button:disabled .buddy-bubble,
+button[aria-pressed='false'] .buddy-close,
+button[aria-pressed='true'] .buddy-dots {
   display: none;
 }
-.demo-buddy:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble {
+button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble {
   fill: var(--accent);
 }
-.demo-buddy:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + path {
+button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + path {
   stroke: var(--field);
 }
 @media (max-width: 840px) {

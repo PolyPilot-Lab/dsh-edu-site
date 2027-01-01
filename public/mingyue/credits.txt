@@ -10,7 +10,9 @@ tutor.webp 和 cheer-read.webp。原图与授权说明见
 https://github.com/SenmuuuuW/dsh-Grind/tree/4e26ece2a77202276609892e1c3075913eb8236d/src/client/ui/art
 
 DSH-EDU 以 cheer-read.webp 和 PolyPilot 的 pipi-blue-pencil.webp 为参考，
-使用内置图像生成工具二次创作了溟月与皮皮一起读书的插画 study-pair.webp。
+使用内置图像生成工具二次创作了溟月与皮皮一起读书的插画。首屏同桌图
+shared-desk.webp 在此基础上参考 PolyPilot 的 Pipi Studio 握笔造型，
+重新绘制了皮皮的轮廓、发簇和握笔姿势。
 本站另以 cheer-read.webp 和 tutor.webp 为参考，用同一工具二次创作了
 lab-wave.webp（互动实验）、square-tiles.webp（逐句板书）和
 red-pencil.webp（草稿批注）。实验中的小黑板叠加了页面绘制的图表。

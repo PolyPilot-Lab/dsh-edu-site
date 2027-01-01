@@ -15,9 +15,11 @@ test('idle subdivisions preserve the completed solution and give it time to be r
     );
   await page.clock.runFor(11500); // 3.68 seconds to write, then 8 seconds to read.
   const finished = await solution();
+  const question = await page.innerText('#cue');
   assert.equal(await bars(page), 0);
   await page.clock.runFor(500);
   assert.equal(await bars(page), 2);
+  assert.match(await page.innerText('#cue'), /矩形/);
   assert.equal(await page.innerText('#play span'), '暂停');
   assert.match(await page.innerText('#explain'), /约 7.5，精确值 8/);
   for (const count of [4, 8, 16, 32]) {
@@ -30,6 +32,7 @@ test('idle subdivisions preserve the completed solution and give it time to be r
   assert.match(await page.innerText('#explain'), /约 7.998，精确值 8/);
   await page.clock.runFor(1000);
   assert.equal(await bars(page), 0);
+  assert.equal(await page.innerText('#cue'), question);
   assert.match(await page.innerText('#explain'), /增至 8/);
   await page.clock.runFor(8000);
   assert.equal(await bars(page), 2);

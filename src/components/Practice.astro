@@ -2,6 +2,7 @@
 import headline from '../data/headline.json';
 import { variants, integral } from '../lib/practice';
 import Whiteboard from './Whiteboard.astro';
+import SharedDesk from './SharedDesk.astro';
 import PracticeGraph from './PracticeGraph.astro';
 import '../styles/practice.css';
 import ToolShowcase from './ToolShowcase.astro';
@@ -24,6 +25,7 @@ import ToolShowcase from './ToolShowcase.astro';
       </div>
 
       <article class="exercise" id="practice" aria-label="例 03 · 互动白板和独立复测">
+        <SharedDesk />
         <Whiteboard />
         <section id="retest" hidden aria-label="换一道自己算">
           <div class="ledger">

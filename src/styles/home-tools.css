@@ -18,13 +18,7 @@
   column-gap: clamp(36px, 6.2vw, 100px);
 }
 .demo-heading {
-  grid-template-columns: max-content clamp(180px, 20vw, 254px) minmax(0, 1fr);
-  column-gap: clamp(20px, 3vw, 48px);
   padding-bottom: clamp(18px, 2vw, 30px);
-}
-.study-pair {
-  width: 100%;
-  height: auto;
 }
 .buddy-guide {
   margin: 8px 0 0;
@@ -263,10 +257,6 @@
     gap: 18px;
     max-width: 640px;
     margin-inline: auto;
-  }
-  .demo-heading {
-    grid-template-columns: minmax(0, 1fr) min(43%, 210px);
-    column-gap: 8px;
   }
   .demo-heading .eyeline {
     margin-bottom: 5px;

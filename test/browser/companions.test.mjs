@@ -5,7 +5,10 @@ import { home } from './home.mjs';
 
 test('the illustrations, credits and lesson copy survive disabled scripting', async (t) => {
   const p = await home(t, { javaScriptEnabled: false });
-  assert.equal(await p.locator('#tools img[src*="/mingyue/"]:visible').count(), 6);
+  assert.equal(await p.locator('#practice img.study-pair:visible').count(), 1);
+  assert.equal(await p.isVisible('#cue'), true);
+  assert.equal(await p.isVisible('#pet'), false);
+  assert.equal(await p.locator('#tools img[src*="/mingyue/"]:visible').count(), 5);
   const portraits = await p.locator('.demo-row').evaluateAll((rows) =>
     rows.map((row) => [...row.querySelectorAll('img.demo-tutor')].map((img) => img.src)),
   );
@@ -21,6 +24,56 @@ test('the illustrations, credits and lesson copy survive disabled scripting', as
   for (const name of ['上善无形', 'ZipZipPipe', 'DSH-Grind', 'CC BY-NC-SA 4.0']) {
     assert.ok(credits.includes(name), name);
   }
+});
+
+test('the desk conversation follows the bound and switches speakers without moving the board', async (t) => {
+  for (const width of [320, 390, 1280]) {
+    const p = await home(t, { width });
+    const top = () => p.locator('#board').evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const before = await top();
+    const opening = await p.innerText('#cue');
+    const pet = await p.locator('#pet').boundingBox();
+    assert.ok(pet.width >= 44 && pet.height >= 44);
+    await p.press('#limit', 'Home');
+    assert.notEqual(await p.innerText('#cue'), opening);
+    await p.press('#limit', 'End');
+    assert.equal(await p.innerText('#cue'), opening);
+    await p.click('#pet');
+    assert.equal(await p.getAttribute('#pet', 'aria-pressed'), 'true');
+    assert.equal(await p.innerText('#whom'), '皮皮');
+    const reply = await p.innerText('#cue');
+    assert.ok(reply.trim() && reply !== opening);
+    assert.equal(await top(), before, `Pipi at ${width}px`);
+    await p.press('#pet', 'Enter');
+    assert.equal(await p.getAttribute('#pet', 'aria-pressed'), 'false');
+    assert.equal(await p.innerText('#whom'), '溟月');
+    assert.equal(await p.innerText('#cue'), opening);
+    assert.equal(await top(), before, `Mingyue at ${width}px`);
+  }
+});
+
+test('lesson changes restore Mingyue and Pipi’s encouragement preserves an independent attempt', async (t) => {
+  const p = await home(t);
+  for (const action of ['#follow', '#try-it', '#back-board']) {
+    await p.click('#pet');
+    assert.equal(await p.innerText('#whom'), '皮皮');
+    await p.click(action);
+    assert.equal(await p.getAttribute('#pet', 'aria-pressed'), 'false', action);
+    assert.equal(await p.innerText('#whom'), '溟月', action);
+  }
+  await p.click('#try-it');
+  const feedback = await p.innerText('#attempt');
+  await p.click('#pet');
+  assert.equal(await p.innerText('#attempt'), feedback);
+  await p.fill('#result', '27');
+  await p.press('#result', 'Enter');
+  assert.equal(await p.isVisible('#records.won'), true);
+  const solved = await p.innerText('#cue');
+  await p.click('#back-board');
+  await p.click('#try-it');
+  assert.equal(await p.innerText('#cue'), solved);
+  await p.click('#another');
+  assert.notEqual(await p.innerText('#cue'), solved);
 });
 
 test('Mingyue follows all seven sliders in both directions without shifting the lesson', async (t) => {

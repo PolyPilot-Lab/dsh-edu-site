@@ -43,7 +43,7 @@
 }
 .practice .study-grid {
   grid-template-areas: 'copy exercise' 'actions exercise';
-  padding: clamp(36px, 6.3vh, 80px) 0 clamp(28px, 5vh, 68px);
+  padding-block: clamp(18px, 2vw, 32px);
 }
 .study-copy {
   grid-area: copy;
@@ -149,6 +149,55 @@
   grid-area: exercise;
   align-self: center;
   min-width: 0;
+}
+.shared-desk {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+  padding-inline: 1.5% 3%;
+  margin-bottom: -2px;
+}
+.desk-art {
+  position: relative;
+  align-self: flex-end;
+  flex: none;
+  width: 36%;
+  z-index: 1;
+}
+.study-pair {
+  width: 100%;
+  height: auto;
+}
+#pet {
+  position: absolute;
+  inset: 20% 0 3% auto;
+  width: max(44px, 44%);
+  border-radius: 35%;
+}
+#pet .buddy-bubble {
+  bottom: 94%;
+  right: -4%;
+  width: clamp(25px, 36%, 36px);
+}
+.desk-line {
+  font-size: clamp(14px, 1.45vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#whom {
+  display: block;
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .86em;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  padding: 0 2px;
+  background: linear-gradient(-4deg, transparent 6%, var(--wash, var(--accent-soft)) 7% 47%, transparent 48%);
+}
+.shared-desk:has([aria-pressed='true']) #whom {
+  --wash: var(--amber-soft);
+  color: var(--amber-text);
 }
 .exercise button {
   color: var(--accent);
@@ -409,10 +458,13 @@ dialog small {
 
 @media (min-width: 1024px) and (max-height: 820px) {
   .practice .study-grid {
-    padding-block: clamp(24px, 4.6vh, 38px) 24px;
+    padding-block: 16px;
+  }
+  .desk-art {
+    max-width: 24svh;
   }
   .graph {
-    max-height: clamp(214px, calc(100svh - 430px), 320px);
+    max-height: clamp(214px, calc(84svh - 340px), 320px);
   }
   .study-copy h1 {
     font-size: clamp(50px, min(5.95vw, 9.9vh), 76px);
@@ -467,6 +519,17 @@ dialog small {
     font-size: clamp(14px, 3.85vw, 17px);
     line-height: 1.68;
     margin-top: 10px;
+  }
+  .shared-desk {
+    gap: 14px;
+    padding-inline: 1% 0;
+  }
+  .desk-art {
+    width: min(32%, 138px);
+  }
+  .desk-line {
+    font-size: clamp(13px, 3.8vw, 15px);
+    line-height: 1.45;
   }
   .exercise {
     margin-top: 12px;
