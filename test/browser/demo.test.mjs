@@ -79,6 +79,20 @@ for (const [width, height, cut] of [[1280, 800, 'wide'], [320, 568, 'tall']]) {
     await page.locator('#demo-lesson').click();
     await page.waitForFunction(() => document.querySelector('#client-demo video').currentTime >= 268 / 30 - 0.1);
     assert.ok(await video.evaluate((v) => v.currentTime < 10));
+    // Take over the visible value at the start, middle and tail of the drag.
+    // Simply inspecting the experiment must not overwrite the homepage value.
+    const slider = page.locator('#home-fourier');
+    const before = await slider.inputValue();
+    const toggle = page.locator('#demo-try');
+    for (const [frame, count] of [[403, 1], [457, 6], [458, 7], [500, 14], [522, 15]]) {
+      await video.evaluate((v, frame) => { v.pause(); v.currentTime = (frame + 0.5) / 30; }, frame);
+      await page.waitForFunction(() => !document.querySelector('#client-demo video').seeking);
+      await toggle.click();
+      assert.equal(await slider.inputValue(), String(count));
+      assert.equal(await page.innerText('#film-lab .home-reading'), count + ' 项');
+      await toggle.click();
+      assert.equal(await slider.inputValue(), before);
+    }
     await video.evaluate((v) => { v.currentTime = v.duration - 0.2; });
     await page.waitForFunction(() => document.querySelector('#client-demo video').ended);
     await page.getByRole('button', { name: '动手试试' }).click();

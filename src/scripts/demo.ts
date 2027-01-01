@@ -1,3 +1,9 @@
+// First frame of each measured harmonic count in both 30 fps cuts.
+// The drag eases in and out, so linear interpolation would miss the knob.
+const termFrames = [403, 412, 423, 434, 443, 451, 458, 464, 469, 474, 479, 484, 489, 495, 501];
+const dragEnd = 523;
+const fps = 30;
+
 export function mountDemo(suspendBoard: () => void) {
   const watch = document.querySelector<HTMLAnchorElement>('#watch-demo')!;
   const dialog = document.querySelector<HTMLDialogElement>('#client-demo')!;
@@ -14,6 +20,14 @@ export function mountDemo(suspendBoard: () => void) {
   const panel = document.getElementById('home-panel-fourier')!;
   const slider = panel.querySelector<HTMLInputElement>('#home-fourier')!;
   let previousValue = '';
+  let initialValue = '';
+
+  function setTerms(value: string) {
+    if (slider.value === value) return;
+    slider.value = value;
+    // Redraw the waveform without treating a preview as a manual homepage edit.
+    slider.dispatchEvent(new Event('input'));
+  }
 
   // Borrow the live controls, leaving the homepage's selected lab and ARIA tabs in place.
   function showLab(active: boolean) {
@@ -23,7 +37,13 @@ export function mountDemo(suspendBoard: () => void) {
       film.pause();
       previousValue = slider.value;
       lab.replaceChildren(...panel.childNodes);
+      const frame = Math.floor(film.currentTime * fps);
+      if (frame >= termFrames[0] && frame < dragEnd) {
+        setTerms(String(termFrames.filter((first) => first <= frame).length));
+      }
+      initialValue = slider.value;
     } else {
+      if (slider.value === initialValue) setTerms(previousValue);
       panel.replaceChildren(...lab.childNodes);
       // Let the homepage's own player keep a manual adjustment on return.
       if (slider.value !== previousValue) slider.dispatchEvent(new Event('input', { bubbles: true }));
@@ -57,14 +77,14 @@ export function mountDemo(suspendBoard: () => void) {
   });
 
   film.addEventListener('timeupdate', () => {
-    explore.classList.toggle('ready', film.currentTime >= 403 / 30);
+    explore.classList.toggle('ready', film.currentTime >= termFrames[0] / fps);
   });
   explore.addEventListener('click', () => {
     showLab(lab.hidden);
     if (lab.hidden) play();
   });
   lesson.addEventListener('click', () => {
-    film.currentTime = 268 / 30;
+    film.currentTime = 268 / fps;
     play();
   });
   dialog.addEventListener('click', (event) => {
