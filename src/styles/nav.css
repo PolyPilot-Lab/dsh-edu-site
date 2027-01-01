@@ -1,0 +1,115 @@
+/* ---------- nav ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s var(--ease-glide), box-shadow 0.3s var(--ease-glide);
+}
+.nav.scrolled {
+  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 var(--hairline);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  font-size: 16px;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  margin: -4px;
+}
+.nav-links {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.nav-links a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+}
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease-rise);
+}
+.nav-download {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: transparent;
+  padding: 0 16px;
+}
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--outline);
+}
+.nav-download:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.icon-btn:active {
+  transform: scale(0.96);
+}
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.theme-dark-only {
+  display: none;
+}
+[data-theme='dark'] .theme-dark-only {
+  display: inline;
+}
+[data-theme='dark'] .theme-light-only {
+  display: none;
+}
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .nav-actions a[aria-label="GitHub 源码"] { display: none; }
+  .nav-inner { gap: 6px; }
+  .nav-actions .icon-btn { height: 42px; padding: 0 10px; }
+}
