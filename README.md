@@ -2,13 +2,13 @@
 
 DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。练到不用提示也能做对。
 
-**[下载 macOS / Android 客户端](https://github.com/PolyPilot-Lab/dsh-edu/releases)** · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu)
+**[在线试做一道题](https://polypilot-lab.github.io/dsh-edu-site/#practice)** · [下载 macOS / Android 客户端](https://polypilot-lab.github.io/dsh-edu-site/#download) · [全部版本](https://github.com/PolyPilot-Lab/dsh-edu/releases) · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu)
 
-![官网首页展示一道来自课件的定积分练习，可以看提示或换一道题](public/og.jpg)
+[![打开 DSH-EDU 官网，试做一道来自课件的定积分练习](public/og.jpg)](https://polypilot-lab.github.io/dsh-edu-site/)
 
-这里是 `dsh-edu.com` 的 Astro 网站源码。首页用三道预设选择题演示独立复测。看过提示或选错后再答对，原题仍显示「待独立过」。换一道题，第一次就独立答对，原题才会标为「独立过」。
+这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。首页用三道预设选择题演示独立复测。看过提示或选错后再答对，原题仍显示「待独立过」。换一道题，第一次就独立答对，原题才会标为「独立过」。
 
-网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。工具页展示白板、字幕、互动实验、原页和草稿。
+网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。[工具示例](https://polypilot-lab.github.io/dsh-edu-site/tools/)展示白板、字幕、互动实验、原页和草稿。
 
 ## 本地开发
 
@@ -46,7 +46,7 @@ npm run dev
 - 需要立即刷新时，在 [Actions → Website](https://github.com/PolyPilot-Lab/dsh-edu-site/actions/workflows/site.yml) 选择 Run workflow 和 `main`。同步、测试或构建失败时保留现有部署。排除问题后再运行即可。
 - 自动更新只修改构建产物，不回写分支。同步的是已发布版本的下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
 
-默认 Pages 地址为 `https://polypilot-lab.github.io/dsh-edu-site/`。若以后在 Pages 绑定自定义域名，需把仓库变量 `SITE_URL` 一起改为完整的 HTTPS 站点地址并重新发布。自建服务器可以单独使用默认的根路径构建，工作流不会修改 DNS 或登录服务器。
+默认 Pages 地址为 `https://polypilot-lab.github.io/dsh-edu-site/`。若以后在 Pages 绑定 `dsh-edu.com`，需将仓库变量 `SITE_URL` 改为 `https://dsh-edu.com/`，同步更新本页和 GitHub 仓库的官网链接，再重新发布。自建服务器可以单独使用默认的根路径构建，工作流不会修改 DNS 或登录服务器。
 
 ```sh
 export SITE_URL=https://polypilot-lab.github.io/dsh-edu-site/
