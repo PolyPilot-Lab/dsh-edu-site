@@ -22,6 +22,7 @@ export function releaseManifest(release) {
   const prefix = 'DSH-EDU-' + tag.slice(1);
   return {
     tag,
+    prerelease,
     notes: `${releases}/tag/${tag}`,
     macos: file(prefix + '-macos-arm64.zip'),
     android: file(prefix + '-android-arm64.apk'),
