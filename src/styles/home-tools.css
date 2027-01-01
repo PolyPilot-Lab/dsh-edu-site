@@ -73,6 +73,12 @@
   color: var(--accent);
   text-decoration: none;
 }
+.index-subject {
+  color: var(--ink-2);
+  font-size: clamp(12px, 1.18vw, 14px);
+  font-weight: 400;
+  line-height: 1.25;
+}
 .demo-index a + a::before {
   content: '';
   position: absolute;
@@ -346,12 +352,6 @@
   display: block !important;
   visibility: hidden;
 }
-[data-theme='dark'] .demo-panel mark.lit::before {
-  opacity: .3;
-}
-.demo-panel #lecture-tip {
-  min-height: 3.6em;
-}
 #tools:not([data-ready]) :is(.demo-play, .home-tabs, .home-adjust, .control) {
   visibility: hidden;
 }
@@ -412,7 +412,7 @@
   }
   .demo-intro { align-self: end; }
   .chapter-links { align-self: start; font-size: 13px; }
-  .lesson-number { font-size: 13px; }
+  .lesson-number { font-size: 13px; letter-spacing: 0; }
   #tools .demo-scene { width: 100%; }
 
   .demo-intro {

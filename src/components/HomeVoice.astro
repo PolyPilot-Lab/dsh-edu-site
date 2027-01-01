@@ -1,145 +1,132 @@
-<div class="square-proof">
-  <h3>展开 (a + b)²，为什么有两个 ab？</h3>
-  <div class="construction">
-    <svg class="tiles" viewBox="0 0 234 234" role="img" aria-label="边长为 a 加 b 的正方形，切成两个小正方形和两个面积为 ab 的长方形。">
-      <defs>
-        <pattern id="home-hatching" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <path d="M0 0V8" stroke="var(--accent)" opacity=".55" stroke-width="2"/>
-        </pattern>
-      </defs>
-      <g fill="none" stroke="var(--ink-2)" stroke-linecap="round">
-        <path d="M37 27H213 M37 22V32 M145 22V32 M213 22V32"/>
-        <path d="M27 37V213 M22 37H32 M22 145H32 M22 213H32"/>
-      </g>
-      <g class="dims">
-        <text x="91" y="19">a</text><text x="179" y="19">b</text>
-        <text x="11" y="97">a</text><text x="11" y="185">b</text>
-      </g>
-      <rect x="37" y="37" width="176" height="176" stroke="var(--accent)" stroke-width="2" fill="none"/>
-      <g data-build="2">
-        <rect x="37" y="37" width="108" height="108" fill="var(--accent)" opacity=".13"/>
-        <path d="M145 37V213 M37 145H213" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="91" y="100">a²</text>
-      </g>
-      <g data-build="3">
-        <rect x="145" y="37" width="68" height="108" fill="var(--highlight)" opacity=".36"/>
-        <rect x="145" y="37" width="68" height="108" fill="url(#home-hatching)"/>
-        <text x="179" y="100">ab</text>
-      </g>
-      <g data-build="4">
-        <rect x="37" y="145" width="108" height="68" fill="var(--highlight)" opacity=".36"/>
-        <rect x="37" y="145" width="108" height="68" fill="url(#home-hatching)"/>
-        <text x="91" y="188">ab</text>
-      </g>
-      <g data-build="5">
-        <rect x="145" y="145" width="68" height="68" fill="var(--paint)" opacity=".3"/>
-        <text x="179" y="188">b²</text>
-      </g>
-    </svg>
+---
+// Queue contents after removing the current vertex and adding its new neighbours.
+const steps = [
+  { node: 'A', x: 192, y: 29, queue: ['B', 'C'], line: 'A 出队，发现 B 和 C。按字母顺序，B 先入队，C 紧随其后。' },
+  { node: 'B', x: 126, y: 92, queue: ['C', 'D'], line: 'B 出队，发现 D。C 先入队，所以 D 排在 C 后面。' },
+  { node: 'C', x: 258, y: 92, queue: ['D', 'E'], line: 'C 出队，把 E 排到队尾。第 1 层的节点都走完了。' },
+  { node: 'D', x: 80, y: 155, queue: ['E'], line: 'D 出队。它唯一的邻点 B 已经访问过，不再把 B 入队。' },
+  { node: 'E', x: 304, y: 155, queue: [], line: 'E 出队，队列空了。从 A 开始，一层一层走完了整张图。' },
+];
+---
 
-    <div class="sum" aria-label="a 加 b 的平方等于 a 平方加两倍 ab 加 b 平方">
-      <div>(a + b)²</div>
-      <div>
-        <span data-build="2">= a²</span>
-        <span data-build="3">+ <i>ab</i></span>
-        <span data-build="4">+ <i>ab</i></span>
-        <span data-build="5">+ b²</span>
+<div class="traversal">
+  <h3>从 A 出发，广度优先遍历的顺序是？</h3>
+  <p>新发现的邻点按字母顺序入队，队首在左。</p>
+  <svg class="bfs-graph" viewBox="0 0 350 184" role="img" aria-label="A 连接 B 和 C，B 还连接 D，C 还连接 E。实心节点表示已出队。">
+    {[29, 92, 155].map((y, level) => (
+      <g>
+        <text x="18" y={y + 6} class="level">{level} 层</text>
+        <path d={`M44 ${y}H348`} stroke="var(--rule)" stroke-dasharray="3 5" />
+      </g>
+    ))}
+    <g class="edges" fill="none" stroke-linecap="round">
+      <path data-build="1" d="M126 92C126 49 192 69 192 29C192 69 258 49 258 92" />
+      <path data-build="2" d="M126 92C126 127 80 119 80 155" />
+      <path data-build="3" d="M258 92C258 127 304 119 304 155" />
+    </g>
+    {steps.map(({ node, x, y }, i) => (
+      <g class="vertex" data-build={i + 1} transform={`translate(${x} ${y})`}>
+        <circle class="ring" r="27" fill="none" stroke="var(--mark)" stroke-width="2" />
+        <circle class="node-dot" r="21" stroke-width="2" />
+        <text y="8">{node}</text>
+      </g>
+    ))}
+  </svg>
+
+  {steps.map(({ queue, line }, i) => (
+    <div data-line hidden={i !== steps.length - 1}>
+      <div class="state">
+        <div class="queue">
+          队列
+          {queue.length ? queue.map(node => <b>{node}</b>) : <span>空</span>}
+        </div>
+        <div class="order">
+          出队顺序
+          <strong>{steps.slice(0, i + 1).map(step => step.node).join('→')}</strong>
+        </div>
       </div>
-      <div data-build="5">
-        = a² + <strong>2ab<svg viewBox="0 0 86 58" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength="1" d="M72 10C43 -3 5 8 4 29S28 56 53 52C78 48 89 30 78 17Q68 6 45 10"/>
-        </svg></strong> + b²
-      </div>
+      <div class="sentence">{line}</div>
     </div>
-  </div>
-
-  <div class="sentence">
-    <span data-line hidden>先画一个正方形，边长是 a + b。</span>
-    <span data-line hidden>沿虚线切成四块，左上角的面积是 a²。</span>
-    <span data-line hidden>右上角的长方形，一边是 a，一边是 b，面积是 ab。</span>
-    <span data-line hidden>左下角也有一个 ab。两块带斜线的长方形面积合起来是 2ab。</span>
-    <span data-line>最后补上右下角的 b²。四块面积相加，得到 a² + 2ab + b²。</span>
-  </div>
+  ))}
   <div class="voice-control" hidden>
     <label for="home-voice-step">板书进度</label>
-    <input class="demo-range" id="home-voice-step" type="range" min="1" max="5" value="1"/>
-    <span aria-hidden="true"><span data-count>1</span> / 5</span>
+    <input class="demo-range" id="home-voice-step" type="range" min="1" max={steps.length} value="1"/>
+    <span aria-hidden="true"><span data-count>1</span> / {steps.length}</span>
   </div>
 </div>
 
 <style>
-  .square-proof {
+  .traversal {
     container-type: inline-size;
     display: grid;
-    gap: 6px;
-    grid-template-rows: auto 230px minmax(3.3em, auto) 44px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
     font-size: clamp(14px, 1.1vw, 16px);
   }
-  h3 {
-    margin: 0;
-  }
-  .construction {
-    display: grid;
-    grid-template-columns: 42% 54%;
-    gap: 4%;
-    align-items: center;
-    justify-self: center;
-    width: min(100%, 600px);
-    font: 700 clamp(23px, 5.35cqi, 34px)/1.58 var(--site-font);
-    color: var(--ink);
-  }
-  .tiles {
+  h3, p { margin: 0; }
+  p, .state, .voice-control { color: var(--ink-2); }
+  p { font-size: clamp(13px, 3.2cqi, 15px); }
+  .bfs-graph {
     width: 100%;
-    height: 220px;
-    font-size: 30px;
+    height: clamp(140px, 52cqi, 166px);
+    font-size: 25px;
+    font-weight: 600;
     text-anchor: middle;
-    fill: currentColor;
   }
-  .dims {
-    font-size: 23px;
-    fill: var(--ink-2);
+  .level { fill: var(--ink-2); font-size: 19px; font-weight: 500; }
+  .edges path { stroke: var(--accent); stroke-width: 3; }
+  .edges [data-pending] { stroke: var(--outline); stroke-width: 2; stroke-dasharray: 4 6; }
+  .node-dot { fill: var(--accent); stroke: var(--accent); }
+  .vertex text { fill: var(--on-accent); }
+  .vertex[data-pending] .node-dot { fill: var(--card); stroke: var(--outline); }
+  .vertex[data-pending] text { fill: var(--ink); }
+  .ring { opacity: 0; }
+  .vertex:not([data-pending]):is(:last-child, :has(+ [data-pending])) .ring { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .node-dot, .vertex text, .ring { transition: fill .22s, opacity .22s; }
   }
-  .sum { white-space: nowrap; }
-  .sum i {
-    font-style: normal;
-    background: linear-gradient(transparent 65%, color-mix(in srgb, var(--highlight) 55%, transparent) 65% 87%, transparent 87%);
+  .state, .queue, .order {
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
-  strong { position: relative; font-weight: inherit; }
-  strong svg {
-    position: absolute;
-    inset: -2% -26%;
-    width: 152%;
-    max-width: none;
-    height: 112%;
-    fill: none;
-    stroke: var(--mark);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
+  .state {
+    margin: 2px auto;
+    padding: 6px clamp(8px, 3cqi, 18px);
+    background: var(--surface-low);
+    border-radius: var(--r-sm);
+    font-size: clamp(13px, 3cqi, 15px);
+    font-variant-numeric: tabular-nums;
   }
-  [data-build] { transition: opacity .3s var(--ease-glide); }
-  [data-build][data-pending] { opacity: 0; }
-  [data-pending] path { stroke-dashoffset: 1; }
-  strong path { transition: stroke-dashoffset .5s var(--ease-ink); }
-  .sentence { display: flex; align-items: center; }
+  .queue { width: 34%; white-space: nowrap; }
+  .queue b, .queue span {
+    display: grid;
+    place-items: center;
+    width: 1.65em;
+    height: 1.65em;
+    border-radius: 5px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    color: var(--accent);
+  }
+  .order { white-space: nowrap; }
+  .order strong {
+    color: var(--accent);
+    font-size: clamp(14px, 3.6cqi, 20px);
+    letter-spacing: clamp(0em, 1cqi - 3px, .14em);
+  }
+  @container (max-width: 350px) {
+    .state, .queue, .order { gap: 3px; }
+    .queue { width: 33%; }
+  }
+  .sentence { text-wrap: balance; display: flex; align-items: center; min-height: 3.2em; line-height: 1.6; }
   .voice-control {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 14px;
-    color: var(--ink-2);
+    gap: clamp(8px, 3cqi, 14px);
   }
+  /* Reserve the slider row while the server-rendered solution is visible. */
+  .voice-control[hidden] { display: grid !important; visibility: hidden; }
   .voice-control > span { font-variant-numeric: tabular-nums; color: var(--accent); }
-  @container (max-width: 445px) {
-    .construction {
-      grid-template-columns: 1fr;
-      grid-template-rows: 146px 84px;
-      gap: 0;
-      justify-items: center;
-      font-size: 22px;
-      line-height: 1.27;
-    }
-    .tiles { height: 146px; }
-    .voice-control { gap: 8px; }
-  }
 </style>

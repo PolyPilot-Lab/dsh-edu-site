@@ -29,7 +29,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
     const page = await home(t, { ...motion, width, height });
     for (const [id, slider] of [
       ['labs', 'fourier'], ['labs', 'bayes'], ['labs', 'matrix'], ['voice', 'voice-step'],
-      ['branch', 'delta'], ['scratch', 'scratch-split'], ['source', 'reference'],
+      ['branch', 'incidence'], ['scratch', 'scratch-split'], ['source', 'reference'],
     ]) {
       await seek(page, id, 0);
       if (id === 'labs' && slider !== 'fourier') await page.click('#home-tab-' + slider);
