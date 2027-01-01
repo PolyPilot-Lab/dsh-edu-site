@@ -5,6 +5,7 @@ import HomeScratch from './HomeScratch.astro';
 import HomeBranch from './HomeBranch.astro';
 import HomeSource from './HomeSource.astro';
 import Bamboo from './Bamboo.astro';
+import StudyBuddy from './StudyBuddy.astro';
 import '../styles/home-tools.css';
 
 const base = import.meta.env.BASE_URL;
@@ -14,7 +15,11 @@ const examples = [
     label: '互动实验',
     hint: '波形、概率、矩阵，挑一个实验。先猜结果，再拖动滑杆验证。',
     icon: 'M2 12h20M2 12C6 -7 10 31 14 12S21 12 22 12',
-    pipi: 'mint-growing',
+    tips: [
+      '盯住方波的拐角。叠加更多谐波，小尖峰会消失吗？',
+      '把患病率调低。阳性的人里，哪一类占得更多？',
+      '对比前后两步。高亮的那一行里，哪个数变成了零？',
+    ],
     Demo: HomeLab,
   },
   {
@@ -22,7 +27,9 @@ const examples = [
     label: '逐句板书',
     hint: '跟着讲解拼出一个正方形。没看清哪一块，就往回拖一句。',
     icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
-    pipi: 'blue-pencil',
+    tips: [
+      '把板书拖到第 4 步。两块金色长方形能重合吗？',
+    ],
     Demo: HomeVoice,
   },
   {
@@ -30,7 +37,9 @@ const examples = [
     label: '分支追问',
     hint: '例 03 已经算出了面积。如果上限再往右挪一点，面积会多出多少？',
     icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
-    pipi: 'white-thinking',
+    tips: [
+      '慢慢缩窄金色区域。虚线框的顶边离红点还有多远？',
+    ],
     Demo: HomeBranch,
   },
   {
@@ -38,7 +47,9 @@ const examples = [
     label: '草稿批注',
     hint: '先读一遍草稿，再拉开批注。看看你找到的错和红笔圈出的是不是同一处。',
     icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
-    pipi: 'purple-discovery',
+    tips: [
+      '看第②步。要让 x 的系数变成 1，两边都得除以几？',
+    ],
     Demo: HomeScratch,
   },
   {
@@ -46,10 +57,12 @@ const examples = [
     label: '讲义原页',
     hint: '跟着高亮逐项核对公式。答案先遮住，等你算完再揭开。',
     icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
-    pipi: 'white-reading',
+    tips: [
+      '先遮住答案。哪一项求导后会变简单？把它选作 u 试试看。',
+    ],
     Demo: HomeSource,
   },
-];
+] as const;
 ---
 
 <section id="tools" aria-labelledby="tools-title">
@@ -58,7 +71,11 @@ const examples = [
       <div>
         <p class="eyeline">工具示例</p>
         <h2 id="tools-title">卡在哪一步？</h2>
+        <p class="buddy-guide">点题旁的皮皮，看提示。</p>
       </div>
+      <img class="study-pair" src={base + 'mingyue/study-pair.webp'}
+        alt="溟月和抱着铅笔的皮皮翻开同一本练习册" width="680" height="453"
+        loading="lazy" decoding="async" fetchpriority="low" />
       <nav class="demo-index" aria-label="跳到工具示例">
         {examples.map(({ id, label, icon }) => (
           <a href={'#demo-' + id} id={'choose-' + id}>
@@ -72,19 +89,18 @@ const examples = [
       </nav>
     </header>
     <Bamboo />
-    {examples.map(({ id, label, hint, pipi, Demo }, i) => (
+    {examples.map(({ id, label, hint, tips, Demo }, i) => (
       <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
         <header class="demo-intro">
-          <div class="demo-scene" aria-hidden="true">
-            <svg viewBox="0 0 320 208"><use href={'#grove-' + (i % 2)} /></svg>
-            <img src={base + 'pipi/pipi-' + pipi + '.webp'} alt="" width="150" height="160"
-              loading="lazy" decoding="async" fetchpriority="low" />
-          </div>
+          <StudyBuddy id={id} label={label} flipped={i % 2 === 1} />
           <div>
             <p class="demo-title" id={'title-' + id}>
               <span aria-hidden="true">0{i + 1}</span>{label}
             </p>
-            <p class="demo-hint">{hint}</p>
+            <p class="demo-hint" id={'hint-' + id} aria-live="polite" aria-atomic="true">
+              <span>{hint}</span>
+              {tips.map((text) => <span hidden>{text}</span>)}
+            </p>
           </div>
         </header>
         <div class="demo-stage">

@@ -22,3 +22,11 @@ The five unmodified Pipi illustrations in public/pipi/ are from PolyPilot
 (polypilot-team/PolyPilot, commit 1c23715a325f45e638c6c8a2afdbd2bc6dbee629,
 ui/desktop/src/assets/study-buddy/characters/). They are distributed
 under Apache-2.0. See public/pipi/LICENSE.txt.
+
+Mingyue illustrations in public/mingyue/ are licensed separately under
+CC BY-NC-SA 4.0. Original character by 上善无形, whale character design by
+ZipZipPipe. DSH-Grind created the tutor and reading adaptations, reused
+unchanged here. DSH-EDU created study-pair.webp with image generation
+from the reading illustration and PolyPilot's blue-pencil Pipi.
+For source links, modifications and terms see public/mingyue/credits.txt
+and public/mingyue/CC-BY-NC-SA-4.0.txt.

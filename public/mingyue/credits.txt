@@ -1,0 +1,21 @@
+DSH-EDU 官网插画署名
+
+原角色「溟月」由上善无形创作。
+https://www.bilibili.com/opus/1231977657712771073
+DeepSeek 女仆鲸鱼娘造型由 ZipZipPipe 设计。
+https://space.bilibili.com/4168597
+
+DSH-Grind 使用 Codex 生图工具对上述形象进行二次创作。本站原样使用其中的
+tutor.webp 和 cheer-read.webp。原图与授权说明见
+https://github.com/SenmuuuuW/dsh-Grind/tree/4e26ece2a77202276609892e1c3075913eb8236d/src/client/ui/art
+
+DSH-EDU 以 cheer-read.webp 和 PolyPilot 的 pipi-blue-pencil.webp 为参考，
+使用内置图像生成工具二次创作了溟月与皮皮一起读书的插画 study-pair.webp。
+网站版本已缩小并转为透明 WebP。以上三张插画采用 CC BY-NC-SA 4.0
+（署名－非商业性使用－相同方式共享 4.0 国际）。许可全文见同目录
+CC-BY-NC-SA-4.0.txt 或 https://creativecommons.org/licenses/by-nc-sa/4.0/
+本项目与深度求索公司没有隶属关系，插画为非官方二次创作。
+
+五张独立的皮皮玩偶插画由 PolyPilot 提供，按 Apache-2.0 许可原样使用。
+许可全文见 ../pipi/LICENSE.txt，原始素材见
+https://github.com/polypilot-team/PolyPilot/tree/1c23715a325f45e638c6c8a2afdbd2bc6dbee629/ui/desktop/src/assets/study-buddy/characters
