@@ -16,7 +16,7 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
       <p class="eyebrow">定积分 · 网页示例</p>
       <h1 class="hero-title">
         <span class="line">拖动上限，</span>
-        <span class="line"><em class="brush"><span class="brush-bg"></span><span class="hand-zh">面积</span></em>怎么变？</span>
+        <span class="line"><em class="brush"><span class="brush-bg"></span><span class="brush-text">面积</span></em>怎么变？</span>
       </h1>
       <p class="lead">
         把 b 从 2 移到 3，再从 3 移到 4。两次都向右移了 1，哪次增加的面积更大？<span class="interactive-hint">拖动红圈或滑杆试一试。</span>
@@ -111,7 +111,7 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
         </svg>
 
         <div class="board-controls" id="heroControls">
-          <label for="bSlider">上限 b = <span class="mono" id="bReadout">{fmt(B0)}</span></label>
+          <label for="bSlider">上限 b = <span class="tabular" id="bReadout">{fmt(B0)}</span></label>
           <input
             class="range"
             id="bSlider"
@@ -124,8 +124,8 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
             aria-label="积分上限 b"
             aria-describedby="areaReadout fbReadout"
           />
-          <span class="readout mono" id="areaReadout">面积 {fmt(val)}</span>
-          <span class="readout red mono" id="fbReadout">f(b) {fmt(fx(B0))}</span>
+          <span class="readout tabular" id="areaReadout">面积 {fmt(val)}</span>
+          <span class="readout red tabular" id="fbReadout">f(b) {fmt(fx(B0))}</span>
         </div>
 
         <p class="words" id="heroWords" aria-live="polite">

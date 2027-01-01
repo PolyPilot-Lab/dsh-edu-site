@@ -3,7 +3,7 @@
 
 Use the SIL OFL 1.1 fonts from the application's app/assets/fonts folder:
 https://github.com/PolyPilot-Lab/dsh-edu/tree/93026500cd1d09b8adc9e5345eaf8c6b8dcf949e/app/assets/fonts
-Run from this repository after changing handwriting text:
+Run from this repository after changing headings or handwriting:
 
   python3 tools/subset-fonts.py \
     --lxgw ../dsh-edu/app/assets/fonts/LxgwWenKai-Medium-Subset.ttf \
@@ -27,6 +27,18 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(SITE, 'public', 'fonts')
 ASCII = ''.join(chr(c) for c in range(0x20, 0x7F))
 MATH = '²³¹⁰ⁿ₀₁₂₃ₐᵇˣ−×÷·≈→←↩↺⇆∫∑√πΔ∞≤≥≠±°…—–“”‘’'
+
+
+def heading_text() -> str:
+    """Collect literal h1/h2 text from both routes, plus the dynamic slogan and example labels."""
+    with open(os.path.join(SITE, 'src', 'data', 'headline.json'), encoding='utf-8') as f:
+        slogan = json.load(f)
+    text = [slogan['lead'], slogan['emphasis'], '例 0123456789']
+    for path in glob.glob(os.path.join(SITE, 'src', '**', '*.astro'), recursive=True):
+        with open(path, encoding='utf-8') as f:
+            for title in re.findall(r'<h[12]\b[^>]*>(.*?)</h[12]>', f.read(), re.S):
+                text.append(re.sub(r'<[^>]*>|\{[^}]*\}|\s+', '', title))
+    return ''.join(text)
 
 
 def hand_text() -> str:
@@ -67,13 +79,9 @@ def main() -> None:
     ap.add_argument('--serif', required=True)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(SITE, 'src', 'data', 'headline.json'), encoding='utf-8') as f:
-        slogan = json.load(f)
-    headline = slogan['lead'] + slogan['emphasis'] + '上次卡住的题，还在这里。例拿自己课件试一0123456789'
-    run(a.serif, os.path.join(OUT, 'study-serif.woff2'), headline, 'StudySerif')
-    run(a.lxgw, os.path.join(OUT, 'study-pen.woff2'), headline + '上限改为', 'StudyPen')
+    run(a.serif, os.path.join(OUT, 'study-serif.woff2'), heading_text(), 'StudySerif')
     cjk = ''.join(sorted(set(re.findall(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', hand_text()))))
-    run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH, 'StudyNotes')
+    run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH + '′§①②③', 'StudyNotes')
     run(a.caveat, os.path.join(OUT, 'caveat.woff2'), ASCII + MATH)
     run(a.mono, os.path.join(OUT, 'jbmono.woff2'), ASCII + MATH)
 

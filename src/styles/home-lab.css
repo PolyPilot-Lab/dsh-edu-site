@@ -24,7 +24,7 @@
   color: var(--accent);
 }
 .home-tabs button[aria-selected='true'] {
-  font-weight: 650;
+  font-weight: 600;
 }
 .home-tabs button[aria-selected='true']::after {
   content: '';
@@ -35,7 +35,6 @@
 }
 .home-experiment h3 {
   margin: 16px 0 12px;
-  font: 600 clamp(16px, 4cqi, 20px)/1.5 var(--sans);
 }
 .home-grid {
   height: 202px;

@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(base + 'og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={base + (tools ? 'fonts/caveat.woff2' : 'fonts/study-serif.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={base + 'fonts/study-serif.woff2'} as="font" type="font/woff2" crossorigin />
     {tools && <link rel="preload" href={base + 'fonts/lxgw-hand.woff2'} as="font" type="font/woff2" crossorigin />}
     <script is:inline>
       // Runs before first paint: pick theme and motion tier so nothing flashes.
