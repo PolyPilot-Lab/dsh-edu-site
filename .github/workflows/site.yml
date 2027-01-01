@@ -5,18 +5,24 @@ on:
     branches: [main, 'feat/**']
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
 
 permissions:
   contents: read
 
 concurrency:
   group: website-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://polypilot-lab.github.io/dsh-edu-site/' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,8 +31,45 @@ jobs:
         with:
           node-version: 22.24.0
           cache: npm
-      - run: npm ci --no-audit --no-fund
-      - run: npm test
-      - run: npm run build
-      - name: Check public assets
-        run: node tools/check-site.mjs
+      - name: Sync the latest complete application release
+        id: sync
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/release.mjs
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             curl --fail --silent --show-error --max-time 15 "${SITE_URL%/}/release.json" -o "$RUNNER_TEMP/live.json" &&
+             jq -es 'length == 2 and .[0] == .[1]' src/data/release.json "$RUNNER_TEMP/live.json" >/dev/null; then
+            echo 'The published manifest is current.'
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test and build
+        if: steps.sync.outputs.publish != 'false'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          node tools/check-site.mjs
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

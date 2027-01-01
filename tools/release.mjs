@@ -30,7 +30,10 @@ export function releaseManifest(release) {
 
 if (import.meta.main) {
   const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
-    headers: { Accept: 'application/vnd.github+json' },
+    headers: {
+      Accept: 'application/vnd.github+json',
+      ...(process.env.GH_TOKEN && { Authorization: `Bearer ${process.env.GH_TOKEN}` }),
+    },
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) throw new Error(`GitHub Releases returned HTTP ${response.status}`);

@@ -30,3 +30,20 @@ npm run dev
 `npm run sync:release` 从 [应用最新正式版](https://github.com/PolyPilot-Lab/dsh-edu/releases/latest) 读取版本号、发行说明、两个 ARM64 安装包与校验清单的 URL、大小和 SHA-256。随后执行 `npm test && npm run build && node tools/check-site.mjs`。页面与 `/release.json` 共用同一份数据，浏览器不必请求 GitHub API。
 
 开发时可直接使用 `src/data/release.json` 中的快照。同步只接受稳定的 `vX.Y.Z`、已上传的 `DSH-EDU-X.Y.Z-android-arm64.apk`、`DSH-EDU-X.Y.Z-macos-arm64.zip` 和 `SHA256SUMS.txt`。若更改应用打包名称，先同步 [匹配规则](tools/release.mjs) 和 [测试](test/release.test.mjs)。缺包或 API 出错时同步命令失败，不写入半套链接。
+
+## 自动发布
+
+[Website 工作流](.github/workflows/site.yml) 负责 GitHub Pages。Pages 的发布来源选 GitHub Actions，部署环境为 `github-pages`，仅允许 `main` 发布。
+
+- 向 `feat/**` 推送或提交 PR 时运行测试、构建和站内资源检查，不部署。
+- 网站改动合入 `main` 后，同步正式版并构建发布。应用仓库发版后，工作流计划在每小时第 17 和 47 分钟检查一次，实际执行可能延迟。线上清单没有变化时跳过重复构建和发布。
+- 需要立即刷新时，在 [Actions → Website](https://github.com/PolyPilot-Lab/dsh-edu-site/actions/workflows/site.yml) 选择 Run workflow 和 `main`。同步、测试或构建失败时保留现有部署。排除问题后再运行即可。
+- 自动更新只修改构建产物，不回写分支。同步的是正式版下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
+
+默认 Pages 地址为 `https://polypilot-lab.github.io/dsh-edu-site/`。若以后在 Pages 绑定自定义域名，需把仓库变量 `SITE_URL` 一起改为完整的 HTTPS 站点地址并重新发布。自建服务器可以单独使用默认的根路径构建，工作流不会修改 DNS 或登录服务器。
+
+```sh
+export SITE_URL=https://polypilot-lab.github.io/dsh-edu-site/
+npm run build
+node tools/check-site.mjs
+```

@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
 
+const site = new URL(process.env.SITE_URL ?? 'https://dsh-edu.com/');
+
 export default defineConfig({
-  site: 'https://dsh-edu.com',
-  trailingSlash: 'ignore',
+  site: site.origin,
+  base: site.pathname,
+  trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'zh',
