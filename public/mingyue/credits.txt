@@ -1,0 +1,31 @@
+DSH-EDU 官网插画署名
+
+原角色「溟月」由上善无形创作。
+https://www.bilibili.com/opus/1231977657712771073
+DeepSeek 女仆鲸鱼娘造型由 ZipZipPipe 设计。
+https://space.bilibili.com/4168597
+
+DSH-Grind 使用 Codex 生图工具对上述形象进行二次创作。原图与授权说明见
+https://github.com/SenmuuuuW/dsh-Grind/tree/4e26ece2a77202276609892e1c3075913eb8236d/src/client/ui/art
+
+DSH-EDU 以 cheer-read.webp 和 PolyPilot 的 pipi-blue-pencil.webp 为参考，
+使用内置图像生成工具二次创作了溟月与皮皮一起读书的插画。首屏同桌图
+shared-desk.webp 在此基础上参考 PolyPilot 的 Pipi Studio 握笔造型
+和毛绒版坐姿，重新绘制了皮皮的轮廓、发簇和握笔姿势。
+
+五个工具示例以首屏同桌图和 PolyPilot 的五种皮皮造型为参考，
+使用同一工具重新绘制两人的动作、表情和共同使用的教具。
+互动实验 lab-partners.webp 参考 pipi-mint-growing.webp，网页在黑板上实时绘制图表。
+逐句板书 tile-partners.webp 参考 pipi-blue-pencil.webp。
+分支追问 question-partners.webp 参考 pipi-white-thinking.webp。
+草稿批注 markup-partners.webp 参考 pipi-purple-discovery.webp。
+讲义原页 book-partners.webp 参考 pipi-white-reading.webp。
+
+六幅同桌插画均已缩小并转为透明 WebP，采用 CC BY-NC-SA 4.0
+（署名－非商业性使用－相同方式共享 4.0 国际）。许可全文见同目录
+CC-BY-NC-SA-4.0.txt 或 https://creativecommons.org/licenses/by-nc-sa/4.0/
+本项目与深度求索公司没有隶属关系，插画为非官方二次创作。
+
+皮皮玩偶参考图由 PolyPilot 提供，原素材采用 Apache-2.0 许可。
+许可全文见 ../pipi/LICENSE.txt，原始素材见
+https://github.com/polypilot-team/PolyPilot/tree/1c23715a325f45e638c6c8a2afdbd2bc6dbee629/ui/desktop/src/assets/study-buddy/characters

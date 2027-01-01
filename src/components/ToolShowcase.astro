@@ -4,137 +4,123 @@ import HomeVoice from './HomeVoice.astro';
 import HomeScratch from './HomeScratch.astro';
 import HomeBranch from './HomeBranch.astro';
 import HomeSource from './HomeSource.astro';
+import Bamboo from './Bamboo.astro';
+import StudyBuddy from './StudyBuddy.astro';
 import '../styles/home-tools.css';
 
-const full = import.meta.env.BASE_URL + 'tools/';
+const base = import.meta.env.BASE_URL;
 const examples = [
   {
     id: 'labs',
     label: '互动实验',
-    hint: '改个参数，看看结果',
+    hint: '波形、概率、矩阵，挑一个实验。先猜结果，再拖动滑杆验证。',
     icon: 'M2 12h20M2 12C6 -7 10 31 14 12S21 12 22 12',
+    tips: [
+      '盯住方波的拐角。叠加更多谐波，小尖峰会消失吗？',
+      '把患病率调低。阳性的人里，哪一类占得更多？',
+      '对比前后两步。高亮的那一行里，哪个数变成了零？',
+    ],
+    Demo: HomeLab,
   },
   {
     id: 'voice',
     label: '逐句板书',
-    hint: '没跟上，往回拖一句',
+    hint: '跟着讲解拼出一个正方形。没看清哪一块，就往回拖一句。',
     icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
+    tips: [
+      '把板书拖到第 4 步。两块金色长方形能重合吗？',
+    ],
+    Demo: HomeVoice,
   },
   {
     id: 'branch',
     label: '分支追问',
-    hint: '从不懂的那一步问起',
+    hint: '例 03 已经算出了面积。如果上限再往右挪一点，面积会多出多少？',
     icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
+    tips: [
+      '慢慢缩窄金色区域。虚线框的顶边离红点还有多远？',
+    ],
+    Demo: HomeBranch,
   },
   {
     id: 'scratch',
     label: '草稿批注',
-    hint: '对照原稿，找出第一处错',
+    hint: '先读一遍草稿，再拉开批注。看看你找到的错和红笔圈出的是不是同一处。',
     icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
+    tips: [
+      '看第②步。要让 x 的系数变成 1，两边都得除以几？',
+    ],
+    Demo: HomeScratch,
   },
   {
     id: 'source',
     label: '讲义原页',
-    hint: '查公式，先不看答案',
+    hint: '跟着高亮逐项核对公式。答案先遮住，等你算完再揭开。',
     icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
+    tips: [
+      '先遮住答案。哪一项求导后会变简单？把它选作 u 试试看。',
+    ],
+    Demo: HomeSource,
   },
-];
+] as const;
 ---
 
 <section id="tools" aria-labelledby="tools-title">
-  <div class="container demo-layout">
+  <div class="container">
     <header class="demo-heading">
-      <p class="eyeline">工具示例</p>
-      <h2 id="tools-title">卡在哪一步？</h2>
-    </header>
-    <div class="demo-picker" aria-label="工具示例">
-      {examples.map(({ id, label, hint, icon }, i) => (
-        <a
-          href={full + '#' + id}
-          id={'choose-' + id}
-          data-demo={id}
-          class:list={['demo-choice', { chosen: i === 0 }]}
-        >
-          <svg
-            width="23"
-            height="23"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d={icon} />
-          </svg>
-          <strong>{label}</strong>
-          <span>{hint}</span>
-          <svg
-            class="demo-chevron"
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="M2 8h12m-5-5 5 5-5 5" />
-          </svg>
-        </a>
-      ))}
-    </div>
-    <div id="demo-stage">
-      <div class="demo-bar">
-        <div>
-          <span id="demo-number">01</span>
-          <i></i>
-          <strong id="demo-name">互动实验</strong>
-        </div>
-        <div id="demo-transport">
-          <button id="demo-auto" role="switch" aria-checked="false" type="button" hidden>
-            <span aria-hidden="true"></span>自动翻页
-          </button>
-          <button id="demo-play" type="button">
-            <svg
-              viewBox="0 0 20 20"
-              width="17"
-              height="17"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              aria-hidden="true"
-            >
-              <path d="M5 3l11 7-11 7Z" />
+      <div>
+        <p class="eyeline">工具示例</p>
+        <h2 id="tools-title">卡在哪一步？</h2>
+        <p class="buddy-guide">跟溟月学，点皮皮看提示。</p>
+      </div>
+      <nav class="demo-index" aria-label="跳到工具示例">
+        {examples.map(({ id, label, icon }) => (
+          <a href={'#demo-' + id} id={'choose-' + id}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icon} />
             </svg>
-            <span>播放演示</span>
-          </button>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <Bamboo />
+    {examples.map(({ id, label, hint, tips, Demo }, i) => (
+      <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
+        <header class="demo-intro">
+          <StudyBuddy id={id} label={label} />
+          <div>
+            <p class="demo-title" id={'title-' + id}>
+              <span aria-hidden="true">0{i + 1}</span>{label}
+            </p>
+            <p class="demo-hint" id={'hint-' + id}>
+              <span class="demo-summary">{hint}</span>
+              <span class="tutor-speech"><b>溟月</b><span class="tutor-line"></span></span>
+              <span class="buddy-replies" aria-live="polite" aria-atomic="true">
+                {tips.map((text) => <span hidden><b>皮皮</b>{text}</span>)}
+              </span>
+            </p>
+          </div>
+        </header>
+        <div class="demo-stage">
+          <div class="demo-bar">
+            <button type="button" class="demo-play" aria-describedby={'title-' + id} aria-controls={'panel-' + id}>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M5 3v14l12-7Z" />
+              </svg>
+              <span>播放演示</span>
+            </button>
+            <span class="demo-state"></span>
+            <a href={base + 'tools/#' + id}>完整示例<span class="sr-only"> · {label}</span> <span aria-hidden="true">↗</span></a>
+            <div class="demo-progress" aria-hidden="true"></div>
+          </div>
+          <div class="demo-panel" id={'panel-' + id}>
+            <Demo />
+          </div>
         </div>
-        <div id="demo-progress" aria-hidden="true"></div>
-      </div>
-      <div id="demo-labs" class="demo-panel">
-        <HomeLab />
-      </div>
-      <div id="demo-voice" class="demo-panel" hidden>
-        <HomeVoice />
-      </div>
-      <div id="demo-branch" class="demo-panel" hidden>
-        <HomeBranch />
-      </div>
-      <div id="demo-scratch" class="demo-panel" hidden>
-        <HomeScratch />
-      </div>
-      <div id="demo-source" class="demo-panel" hidden>
-        <HomeSource />
-      </div>
-      <div class="demo-caption">
-        <span id="demo-state">选择工具，试试其他例题。</span>
-        <a href={full}>
-          全部工具 <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
+      </section>
+    ))}
   </div>
 </section>
 

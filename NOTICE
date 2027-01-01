@@ -12,8 +12,25 @@ The DSH-EDU emblem and cover artwork follow the same license.
 The DSH-EDU application is derived from DSH Go by ccch1mneyyy and uses
 DeepSeek Harness. This community project is not affiliated with DeepSeek.
 
-The bundled subsets of Noto Serif SC, LXGW WenKai, Caveat and JetBrains Mono retain their
-copyright notices and SIL Open Font License 1.1 in public/fonts/OFL.txt.
+The bundled LXGW WenKai subset (StudyNotes) retains its copyright notices
+and SIL Open Font License 1.1 in public/fonts/OFL.txt.
 Astro uses the MIT license. GSAP is distributed under its own
 Standard License (https://gsap.com/standard-license/). These dependencies
 are installed with npm and are not relicensed under the site license.
+
+The Pipi reference illustrations are from PolyPilot
+(polypilot-team/PolyPilot, commit 1c23715a325f45e638c6c8a2afdbd2bc6dbee629,
+ui/desktop/src/assets/study-buddy/characters/). The original illustrations
+are under Apache-2.0. See public/pipi/LICENSE.txt.
+
+The six Mingyue and Pipi illustrations in public/mingyue/ are licensed
+separately under CC BY-NC-SA 4.0. Original character by 上善无形, whale
+character design by ZipZipPipe. DSH-EDU generated the shared workbook
+scene from DSH-Grind's reading adaptation and PolyPilot's blue-pencil
+Pipi. The homepage version (shared-desk.webp) refines Pipi's silhouette
+using PolyPilot's Pipi Studio pencil and seated plush poses.
+For the five lesson scenes DSH-EDU used the homepage illustration and
+PolyPilot's corresponding plush poses as references for new joint poses
+and props. The page draws the interactive chart on lab-partners.webp.
+For source links, modifications and terms see public/mingyue/credits.txt
+and public/mingyue/CC-BY-NC-SA-4.0.txt.

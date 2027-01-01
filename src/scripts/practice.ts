@@ -1,5 +1,6 @@
 import { checkAnswer, evaluate, integral, variants, type Attempt } from '../lib/practice';
 import { mountWhiteboard } from './whiteboard';
+import { mountSharedDesk } from './shared-desk';
 
 export function mountPractice() {
   const quiz = document.getElementById('retest')!;
@@ -18,7 +19,8 @@ export function mountPractice() {
   let index = 0;
   let attempt: Attempt = 'fresh';
 
-  const lesson = mountWhiteboard();
+  const desk = mountSharedDesk();
+  const lesson = mountWhiteboard(desk.board);
   const count = () => {
     counter.textContent = `独立复测　0${index + 1} / 0${variants.length}`;
   };
@@ -27,12 +29,14 @@ export function mountPractice() {
     lesson.leave();
     board.hidden = true;
     quiz.hidden = false;
+    desk.retest(input.disabled ? 'solved' : 'trying');
     count();
     (input.disabled ? next : input).focus({ preventScroll: true });
   });
   quiz.querySelector('#back-board')!.addEventListener('click', () => {
     quiz.hidden = true;
     board.hidden = false;
+    desk.retest();
     counter.textContent = title;
     start.focus({ preventScroll: true });
   });
@@ -75,12 +79,13 @@ export function mountPractice() {
     }
     input.removeAttribute('aria-invalid');
     input.disabled = submit.disabled = hint.hidden = true;
+    desk.retest('solved');
     submit.textContent = '✓ 答对了';
     if (attempt === 'independent') {
       record(true);
       reason.textContent = '一次答对';
       status.textContent = '一次答对！例 03 已从待复习中划掉。';
-      next.textContent = '重新体验 ↻';
+      next.textContent = '重新体验';
     } else {
       reason.textContent = usedHint ? '借助提示答对' : '试错后答对';
       status.textContent = reason.textContent + '了。换道新题，再独立做一次。';
@@ -96,13 +101,14 @@ export function mountPractice() {
     record(false);
     problems[index].hidden = false;
     input.disabled = submit.disabled = hint.hidden = false;
+    desk.retest('trying');
     input.removeAttribute('aria-invalid');
     input.value = '';
     submit.textContent = '核对答案';
     reason.textContent = '尚未作答';
     document.getElementById('current')!.textContent = integral(variants[index]);
     count();
-    next.textContent = index === variants.length - 1 ? '重新体验 ↻' : '换一道 ↻';
+    next.textContent = index === variants.length - 1 ? '重新体验' : '换一道 →';
     status.textContent = restart ? '已重置示例 · 作答仅在本页有效' : '换了新题。这次试试不看提示，一次答对。';
     input.focus({ preventScroll: true });
   });

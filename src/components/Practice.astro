@@ -2,6 +2,7 @@
 import headline from '../data/headline.json';
 import { variants, integral } from '../lib/practice';
 import Whiteboard from './Whiteboard.astro';
+import SharedDesk from './SharedDesk.astro';
 import PracticeGraph from './PracticeGraph.astro';
 import '../styles/practice.css';
 import ToolShowcase from './ToolShowcase.astro';
@@ -42,6 +43,7 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
       </div>
 
       <article class="exercise" id="practice" aria-label="例 03 · 互动白板和独立复测">
+        <SharedDesk />
         <Whiteboard />
         <section id="retest" hidden aria-label="换一道自己算">
           <div class="ledger">
@@ -63,7 +65,7 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
           </form>
           <div class="feedback">
             <span id="attempt" role="status">第一次就答对，才能划掉原题。</span>
-            <button type="button" id="another">换一道 ↻</button>
+            <button type="button" id="another">换一道 →</button>
           </div>
         </section>
         <dialog id="original" aria-labelledby="original-title">

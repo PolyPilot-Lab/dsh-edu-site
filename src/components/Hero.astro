@@ -1,4 +1,5 @@
 ---
+import ThemeIcon from './ThemeIcon.astro';
 import { A, B0, BMIN, BMAX, INTRO_WORDS, area, curvePath, areaPath, fmt, fx, lassoPath, notePosition, sx, sy } from '../lib/curve';
 
 const val = area(A, B0);
@@ -36,9 +37,9 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
         <header class="board-bar">
           <span class="chip"><span class="dot live"></span><span class="theme-light-only">暖白板</span><span class="theme-dark-only">深黑板</span></span>
           <span class="board-title">固定下限 a = {A}</span>
-          <button class="icon-btn" type="button" id="heroReplay" aria-label="重播板书动画" hidden>↻ 重播</button>
+          <button class="icon-btn" type="button" id="heroReplay" aria-label="重播板书动画" hidden>重播</button>
           <button class="icon-btn" type="button" data-theme-toggle aria-label="切换板面" hidden>
-            <span class="theme-light-only">☾</span><span class="theme-dark-only">☀</span>
+            <ThemeIcon size={16} />
           </button>
         </header>
 
@@ -95,12 +96,10 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
 
           <circle class="pt" id="pt" cx={px} cy={py} r="6.5"></circle>
           <path class="lasso" id="lasso" d={lassoPath(px, py)}></path>
-          <!-- hand -->
           <g id="note" transform={`translate(${note.x} ${note.y})`}>
             <rect class="note-box" width="166" height="38" rx="12"></rect>
             <text class="note-text" x="14" y="26">高度 = 面积增速</text>
           </g>
-          <!-- /hand -->
 
           <g class="sparks" id="sparks" aria-hidden="true"></g>
           <g class="nib" id="nib" opacity="0" aria-hidden="true">

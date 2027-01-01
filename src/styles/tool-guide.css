@@ -14,7 +14,7 @@
 .tool-back {
   padding-block: 8px;
   color: var(--accent);
-  font: 600 0.85rem var(--sans);
+  font: 600 0.85rem var(--site-font);
   letter-spacing: normal;
   text-underline-offset: 4px;
 }

@@ -83,7 +83,7 @@
   color: var(--ink);
 }
 #plot #equation {
-  font: 700 36px var(--hand);
+  font: 700 36px var(--site-font);
   fill: var(--accent);
 }
 #underline,
@@ -178,7 +178,7 @@
   font-weight: 600;
 }
 #follow::before {
-  content: '↳';
+  content: '→';
   font-size: 1.3em;
 }
 .lab #follow::before {
@@ -207,7 +207,7 @@
   background: var(--field);
   color: var(--ink);
   border: 1px solid var(--rule);
-  font: 16px var(--sans);
+  font: 16px var(--site-font);
 }
 #result::placeholder {
   color: var(--ink-2);

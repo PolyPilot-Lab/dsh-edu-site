@@ -105,7 +105,12 @@ const line: [string, number, number, number][] = [
     </svg>
 
     <div class="pen-tools">
-      <button type="button" id="mark-toggle" aria-pressed="false">✎ 红笔批注</button>
+      <button type="button" id="mark-toggle" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 16 17 3l4 4L8 20l-5 1 1-5ZM14 6l4 4"/>
+        </svg>
+        红笔批注
+      </button>
       <button type="button" id="mark-undo" disabled>撤销</button>
       <span>改动图形时清除笔迹</span>
     </div>

@@ -31,7 +31,6 @@ const SPINES = [
     <article class="qcard card paper">
       <span class="tag blue">高等数学 · 第 5 章 · 分部积分</span>
       <div class="qtitle">例 7　求 <span class="formula">∫₀¹ x·e<sup>x</sup> dx</span></div>
-      <!-- hand -->
       <details class="mask" id="answerMask">
         <summary id="answerCover"><span>揭开答案</span><span>收起答案</span></summary>
         <span class="hand-zh" id="sourceAnswer">分部积分得 ∫ x·e<sup>x</sup> dx = x·e<sup>x</sup> − e<sup>x</sup> + C，代入上下限得 1。</span>
@@ -46,13 +45,12 @@ const SPINES = [
         </div>
       </details>
     </article>
-    <!-- /hand -->
   </div>
 </section>
 
 <style>
   .formula {
-    font: italic 1.3em var(--math);
+    font: 500 1.3em var(--site-font);
   }
   summary {
     color: var(--accent);

@@ -24,7 +24,7 @@
 }
 .download-edition .emblem { margin: -6px; }
 .download-edition span {
-  font: 13px var(--mono);
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 .download-edition strong { color: var(--amber-text); }
