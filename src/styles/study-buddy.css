@@ -63,15 +63,21 @@
   width: 5.2%;
   height: 10%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
   opacity: 0;
-  background: radial-gradient(closest-side, var(--fur) 87%, transparent);
+}
+/* Cover the last antialiased pixel on small screens without widening the smile. */
+.buddy-eye::before {
+  content: '';
+  position: absolute;
+  inset: -0.75px;
+  background: radial-gradient(closest-side, var(--fur) 77%, transparent);
 }
 .buddy-eye::after {
   content: '';
   position: absolute;
-  inset: 34% 10% 3%;
-  border-top: clamp(1px, 0.24vw, 3px) solid #392f44;
+  inset: 36% 13% 5%;
+  transform: rotate(var(--eye-tilt));
+  border-top: clamp(1px, 0.2vw, 2.5px) solid #392f44;
   border-radius: 50%;
 }
 .buddy-stars {
@@ -179,7 +185,7 @@ button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + pa
 }
 @keyframes buddy-smile {
   0%, 100% { opacity: 0; }
-  12%, 86% { opacity: 1; }
+  4%, 96% { opacity: 1; }
 }
 @keyframes buddy-spark {
   0% { opacity: 0; transform: translateY(5%); }
