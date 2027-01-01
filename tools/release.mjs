@@ -2,11 +2,12 @@ import { writeFile } from 'node:fs/promises';
 
 const repository = 'PolyPilot-Lab/dsh-edu';
 const releases = `https://github.com/${repository}/releases`;
+const versionTag = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/;
 
 export function releaseManifest(release) {
-  const { tag_name: tag, draft, prerelease, assets } = release;
-  if (draft !== false || prerelease !== false || !/^v\d+\.\d+\.\d+$/.test(tag)) {
-    throw new Error('Expected a stable vX.Y.Z release');
+  const { tag_name: tag, draft, prerelease, assets } = release ?? {};
+  if (draft !== false || typeof prerelease !== 'boolean' || !versionTag.test(tag) || !Array.isArray(assets)) {
+    throw new Error('Expected a published vX.Y.Z or pre-release tag');
   }
   const file = (name) => {
     const asset = assets.find((a) => a.name === name);
@@ -28,8 +29,19 @@ export function releaseManifest(release) {
   };
 }
 
+export function selectRelease(list) {
+  if (!Array.isArray(list)) {
+    throw new Error('Expected a list of GitHub releases');
+  }
+  const release = list.find((item) => item?.draft === false);
+  if (!release) {
+    throw new Error('No published release found');
+  }
+  return releaseManifest(release);
+}
+
 if (import.meta.main) {
-  const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
+  const response = await fetch(`https://api.github.com/repos/${repository}/releases?per_page=20`, {
     headers: {
       Accept: 'application/vnd.github+json',
       ...(process.env.GH_TOKEN && { Authorization: `Bearer ${process.env.GH_TOKEN}` }),
@@ -37,7 +49,7 @@ if (import.meta.main) {
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) throw new Error(`GitHub Releases returned HTTP ${response.status}`);
-  const manifest = releaseManifest(await response.json());
+  const manifest = selectRelease(await response.json());
   await writeFile(new URL('../src/data/release.json', import.meta.url),
     JSON.stringify(manifest, null, 2) + '\n');
   console.log('Release ready:', manifest.tag);

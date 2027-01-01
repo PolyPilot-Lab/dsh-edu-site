@@ -2,7 +2,7 @@
 
 DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。练到不用提示也能做对。
 
-**[下载 macOS / Android 客户端](https://github.com/PolyPilot-Lab/dsh-edu/releases/latest)** · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu) · [历史版本](https://github.com/PolyPilot-Lab/dsh-edu/releases)
+**[下载 macOS / Android 客户端](https://github.com/PolyPilot-Lab/dsh-edu/releases)** · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu)
 
 ![官网首页展示一道来自课件的定积分练习，可以看提示或换一道题](public/og.jpg)
 
@@ -33,18 +33,18 @@ npm run dev
 
 ## 更新应用下载
 
-`npm run sync:release` 从 [应用最新正式版](https://github.com/PolyPilot-Lab/dsh-edu/releases/latest) 读取版本号、发行说明、两个 ARM64 安装包与校验清单的 URL、大小和 SHA-256。随后执行 `npm test && npm run build && node tools/check-site.mjs`。页面与 `/release.json` 共用同一份数据，浏览器不必请求 GitHub API。
+`npm run sync:release` 从 [应用最新已发布版本](https://github.com/PolyPilot-Lab/dsh-edu/releases)（跳过草稿，支持正式版与 `v0.5.0-alpha` 等 SemVer 预发布版）读取版本号、发行说明、两个 ARM64 安装包与校验清单的 URL、大小和 SHA-256。随后执行 `npm test && npm run build && node tools/check-site.mjs`。页面与 `/release.json` 共用同一份数据，浏览器不必请求 GitHub API。
 
-开发时可直接使用 `src/data/release.json` 中的快照。同步只接受稳定的 `vX.Y.Z`、已上传的 `DSH-EDU-X.Y.Z-android-arm64.apk`、`DSH-EDU-X.Y.Z-macos-arm64.zip` 和 `SHA256SUMS.txt`。若更改应用打包名称，先同步 [匹配规则](tools/release.mjs) 和 [测试](test/release.test.mjs)。缺包或 API 出错时同步命令失败，不写入半套链接。
+开发时可直接使用 `src/data/release.json` 中的快照。同步接受已发布的 `vX.Y.Z` 或 `vX.Y.Z-<pre>`（如 `v0.5.0-alpha`），以及对应已上传的 `DSH-EDU-<version>-android-arm64.apk`、`DSH-EDU-<version>-macos-arm64.zip` 和 `SHA256SUMS.txt`。若更改应用打包名称，先同步 [匹配规则](tools/release.mjs) 和 [测试](test/release.test.mjs)。缺包或 API 出错时同步命令失败，不写入半套链接。
 
 ## 自动发布
 
 [Website 工作流](.github/workflows/site.yml) 负责 GitHub Pages。Pages 的发布来源选 GitHub Actions，部署环境为 `github-pages`，仅允许 `main` 发布。
 
 - 向 `feat/**` 推送或提交 PR 时运行测试、构建和站内资源检查，不部署。
-- 网站改动合入 `main` 后，同步正式版并构建发布。应用仓库发版后，工作流计划在每小时第 17 和 47 分钟检查一次，实际执行可能延迟。只有线上 `site-revision.txt` 与当前 `main` 提交一致、且 `release.json` 与最新正式版一致时，定时检查才跳过发布。这样即使上一次网站更新未能上线，也会在后续检查时重试。
+- 网站改动合入 `main` 后，同步最新已发布版本并构建发布。应用仓库发版后，工作流计划在每小时第 17 和 47 分钟检查一次，实际执行可能延迟。只有线上 `site-revision.txt` 与当前 `main` 提交一致、且 `release.json` 与最新已发布版本一致时，定时检查才跳过发布。这样即使上一次网站更新未能上线，也会在后续检查时重试。
 - 需要立即刷新时，在 [Actions → Website](https://github.com/PolyPilot-Lab/dsh-edu-site/actions/workflows/site.yml) 选择 Run workflow 和 `main`。同步、测试或构建失败时保留现有部署。排除问题后再运行即可。
-- 自动更新只修改构建产物，不回写分支。同步的是正式版下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
+- 自动更新只修改构建产物，不回写分支。同步的是已发布版本的下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
 
 默认 Pages 地址为 `https://polypilot-lab.github.io/dsh-edu-site/`。若以后在 Pages 绑定自定义域名，需把仓库变量 `SITE_URL` 一起改为完整的 HTTPS 站点地址并重新发布。自建服务器可以单独使用默认的根路径构建，工作流不会修改 DNS 或登录服务器。
 
