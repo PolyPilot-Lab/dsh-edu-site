@@ -2,21 +2,21 @@
 
 DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。练到不用提示也能做对。
 
-**[在线试做一道题](https://polypilot-lab.github.io/dsh-edu-site/#practice)** · [下载 macOS / Android 客户端](https://polypilot-lab.github.io/dsh-edu-site/#download) · [全部版本](https://github.com/PolyPilot-Lab/dsh-edu/releases) · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu)
+**[在线试做一道题](https://dsh-edu.com/#practice)** · [下载 macOS / Android 客户端](https://dsh-edu.com/#download) · [全部版本](https://github.com/PolyPilot-Lab/dsh-edu/releases) · [应用源码](https://github.com/PolyPilot-Lab/dsh-edu)
 
-[![打开 DSH-EDU 官网，试做一道来自课件的定积分练习](public/og.jpg)](https://polypilot-lab.github.io/dsh-edu-site/)
+[![打开 DSH-EDU 官网，试做一道来自课件的定积分练习](public/og.jpg)](https://dsh-edu.com/)
 
-这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。在首页白板上拖动红点，观察定积分上限与面积的关系。点击「为什么是 8？」可用 1 到 32 个中点矩形估算面积。展开白板可用红笔批注。演示取材于[客户端的积分实验](https://github.com/PolyPilot-Lab/dsh-edu/blob/91780b8833f3a411daddc79dd32ddb3bbb5ee1ec/app/test/board/edu_board_archive_export_test.dart#L43-L55)，在浏览器本地计算。
+这是 [DSH-EDU 官网](https://dsh-edu.com/)的 Astro 源码。在首页白板上拖动红点，观察定积分上限与面积的关系。点击「为什么是 8？」可用 1 到 32 个中点矩形估算面积。展开白板可用红笔批注。演示取材于[客户端的积分实验](https://github.com/PolyPilot-Lab/dsh-edu/blob/91780b8833f3a411daddc79dd32ddb3bbb5ee1ec/app/test/board/edu_board_archive_export_test.dart#L43-L55)，在浏览器本地计算。
 
 首屏上，溟月和皮皮共读一本练习册。拖动红点或切换到矩形估算时，溟月会提一个和当前图形有关的问题。点握笔的皮皮听听它的想法，再点一次回到溟月。
 
 点击「换题自己算」，输入整数或小数即可核对新题。复测时点皮皮只会得到鼓励。点「看提示」或答错后再答对，原题仍显示「待独立过」。换一道新题，第一次就独立答对，原题才会标为「独立过」。
 
-[首页工具示例](https://polypilot-lab.github.io/dsh-edu-site/#tools) 从上到下展示互动实验、逐句板书、分支追问、草稿批注和讲义原页。滚动停下后，视野中央的例子自动演示。溟月和皮皮在每段一起动手，扶着黑板做实验、拼正方形、读曲线、查草稿、翻讲义。拖动滑杆时，溟月会提示当前步骤该观察什么。实验里的小黑板也会同步显示波形、阳性占比或矩阵变化。点皮皮会暂停演示并给一条解题提示，再点一次回到溟月的讲解。手动操作后，离开再回来仍保留进度。可用上方目录直接跳转，也可以在每段打开完整示例。
+[首页工具示例](https://dsh-edu.com/#tools) 从上到下展示互动实验、逐句板书、分支追问、草稿批注和讲义原页。滚动停下后，视野中央的例子自动演示。溟月和皮皮在每段一起动手，扶着黑板做实验、拼正方形、读曲线、查草稿、翻讲义。拖动滑杆时，溟月会提示当前步骤该观察什么。实验里的小黑板也会同步显示波形、阳性占比或矩阵变化。点皮皮会暂停演示并给一条解题提示，再点一次回到溟月的讲解。手动操作后，离开再回来仍保留进度。可用上方目录直接跳转，也可以在每段打开完整示例。
 
-首屏「看 42 秒演示」展示课件导入、傅里叶级数板书、拖动谐波滑块和独立复测。「直达板书」跳至约 9.53 秒。打开视频会暂停首页白板，关闭后可手动继续或重播。点击播放时按屏幕方向加载一条视频，播放中旋转设备保留当前进度。视频由 v0.5.0-alpha 客户端组件实录剪辑而成，使用预设课程，讲稿、辅助图形和配乐为后期制作。
+首屏「看 30 秒演示」展示课件导入、傅里叶级数板书、拖动谐波滑块和独立复测。「直达板书」跳至约 8.93 秒。「动手试试」会暂停影片，可以亲手拖动滑块，观察从 1 到 15 项的合成曲线。继续观看时回到原进度。打开视频会暂停首页白板，关闭后可手动继续或重播。点击播放时按屏幕方向加载一条视频，播放中旋转设备保留当前进度。视频由 v0.5.0-alpha 客户端组件实录剪辑而成，使用预设课程。录制副本给复位按钮和读数预留固定空间，板书以双倍速度播放，触点、讲稿、辅助图形和配乐为后期制作。片尾保留官网、开源仓库和项目鸣谢。
 
-网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。[工具示例](https://polypilot-lab.github.io/dsh-edu-site/tools/)展示白板、字幕、互动实验、原页和草稿。
+网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。[工具示例](https://dsh-edu.com/tools/)展示白板、字幕、互动实验、原页和草稿。
 
 ## 本地开发
 
@@ -58,10 +58,10 @@ npm run dev
 - 需要立即刷新时，在 [Actions → Website](https://github.com/PolyPilot-Lab/dsh-edu-site/actions/workflows/site.yml) 选择 Run workflow 和 `main`。同步、测试或构建失败时保留现有部署。排除问题后再运行即可。
 - 自动更新只修改构建产物，不回写分支。同步的是已发布版本的下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
 
-默认 Pages 地址为 `https://polypilot-lab.github.io/dsh-edu-site/`。若以后在 Pages 绑定 `dsh-edu.com`，需将仓库变量 `SITE_URL` 改为 `https://dsh-edu.com/`，同步更新本页和 GitHub 仓库的官网链接，再重新发布。自建服务器可以单独使用默认的根路径构建，工作流不会修改 DNS 或登录服务器。
+官网由 GitHub Pages 静态托管。仓库变量 `SITE_URL` 设为 `https://dsh-edu.com/`，与 Astro 的根路径构建一致。网站只在访客点击演示时请求当前屏幕方向的视频。应用安装包由 GitHub Releases 提供。
 
 ```sh
-export SITE_URL=https://polypilot-lab.github.io/dsh-edu-site/
+export SITE_URL=https://dsh-edu.com/
 npm run build
 node tools/check-site.mjs
 ```

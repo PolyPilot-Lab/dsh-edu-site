@@ -4,6 +4,39 @@ export function mountDemo(suspendBoard: () => void) {
   const film = dialog.querySelector('video')!;
   if (!dialog.showModal) return;
 
+  const lesson = dialog.querySelector<HTMLButtonElement>('#demo-lesson')!;
+  const explore = dialog.querySelector<HTMLButtonElement>('#demo-try')!;
+  const title = dialog.querySelector('#demo-title')!;
+  const note = dialog.querySelector('#demo-note')!;
+  const filmTitle = title.textContent;
+  const filmNote = note.textContent;
+  const lab = dialog.querySelector<HTMLElement>('#film-lab')!;
+  const panel = document.getElementById('home-panel-fourier')!;
+  const slider = panel.querySelector<HTMLInputElement>('#home-fourier')!;
+  let previousValue = '';
+
+  // Borrow the live controls, leaving the homepage's selected lab and ARIA tabs in place.
+  function showLab(active: boolean) {
+    const showingLab = !lab.hidden;
+    if (active === showingLab) return;
+    if (active) {
+      film.pause();
+      previousValue = slider.value;
+      lab.replaceChildren(...panel.childNodes);
+    } else {
+      panel.replaceChildren(...lab.childNodes);
+      // Let the homepage's own player keep a manual adjustment on return.
+      if (slider.value !== previousValue) slider.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    lab.hidden = !active;
+    film.hidden = lesson.hidden = active;
+    title.textContent = active ? '傅里叶合成' : filmTitle;
+    note.textContent = active ? '拖动滑块，叠加 1 到 15 项' : filmNote;
+    explore.textContent = active ? (film.ended ? '重播演示' : '继续观看') : '动手试试';
+    explore.setAttribute('aria-expanded', String(active));
+    if (active) slider.focus({ preventScroll: true });
+  }
+
   function play() {
     // If autoplay is restricted, leave the native play control available.
     void film.play().catch(() => {});
@@ -15,14 +48,23 @@ export function mountDemo(suspendBoard: () => void) {
     // Pick one cut per viewing. Rotating a device must not restart the film.
     const tall = matchMedia('(orientation: portrait)').matches;
     dialog.classList.toggle('tall', tall);
+    showLab(false);
+    explore.classList.remove('ready');
     dialog.showModal();
     suspendBoard();
     film.src = tall ? watch.dataset.tall! : watch.href;
     play();
   });
 
-  dialog.querySelector('#demo-lesson')!.addEventListener('click', () => {
-    film.currentTime = 286 / 30;
+  film.addEventListener('timeupdate', () => {
+    explore.classList.toggle('ready', film.currentTime >= 403 / 30);
+  });
+  explore.addEventListener('click', () => {
+    showLab(lab.hidden);
+    if (lab.hidden) play();
+  });
+  lesson.addEventListener('click', () => {
+    film.currentTime = 268 / 30;
     play();
   });
   dialog.addEventListener('click', (event) => {
@@ -31,6 +73,7 @@ export function mountDemo(suspendBoard: () => void) {
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     film.pause();
+    showLab(false);
     film.removeAttribute('src');
     film.load();
     watch.focus({ preventScroll: true });
