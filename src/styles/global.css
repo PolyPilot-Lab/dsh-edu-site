@@ -79,7 +79,7 @@
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans CJK SC',
     'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
   --face: StudySerif, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
-  --math: 'Times New Roman', serif;
+  --math: Palatino, 'Palatino Linotype', Georgia, 'DejaVu Serif', 'Times New Roman', serif;
   --hand: 'Caveat', 'StudyNotes', 'Kaiti SC', 'STKaiti', 'KaiTi', cursive;
   --hand-zh: 'StudyNotes', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
   --mono: 'JB Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
