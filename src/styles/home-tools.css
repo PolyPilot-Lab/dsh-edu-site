@@ -86,11 +86,11 @@
   align-items: center;
   gap: 0.55em;
   margin: 0;
-  font: 600 clamp(26px, 2.5vw, 36px)/1.4 var(--sans);
+  font: 600 clamp(26px, 2.5vw, 36px)/1.4 var(--site-font);
 }
 .demo-title span {
   color: var(--mark);
-  font: 700 1.12em/1 Caveat, cursive;
+  font: 600 1.08em/1 var(--site-font);
   position: relative;
 }
 .demo-title span::after {
@@ -176,7 +176,7 @@
   padding-block: 22px 18px;
 }
 .demo-panel h3 {
-  font: 600 clamp(16px, 3.6cqi, 20px)/1.5 var(--sans);
+  font: 600 clamp(16px, 3.6cqi, 20px)/1.5 var(--site-font);
 }
 /* All three experiments reserve the same space, including wrapped captions. */
 .home-lab {

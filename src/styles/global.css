@@ -1,25 +1,7 @@
 @font-face {
-  font-family: StudySerif;
-  src: url('/fonts/study-serif.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Caveat';
-  src: url('/fonts/caveat.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
   font-family: 'StudyNotes';
-  src: url('/fonts/lxgw-hand.woff2') format('woff2');
+  src: url('/fonts/study-notes.woff2') format('woff2');
   font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'JB Mono';
-  src: url('/fonts/jbmono.woff2') format('woff2');
-  font-weight: 400;
   font-display: swap;
 }
 
@@ -76,13 +58,7 @@
   --r-lg: 20px;
   --r-xl: 28px;
 
-  --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans CJK SC',
-    'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
-  --face: StudySerif, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
-  --math: Palatino, 'Palatino Linotype', Georgia, 'DejaVu Serif', 'Times New Roman', serif;
-  --hand: 'Caveat', 'StudyNotes', 'Kaiti SC', 'STKaiti', 'KaiTi', cursive;
-  --hand-zh: 'StudyNotes', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
-  --mono: 'JB Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-font: 'StudyNotes', 'Kaiti SC', 'STKaiti', KaiTi, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 
   --gutter: clamp(16px, 4vw, 48px);
 }
@@ -141,18 +117,17 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--site-font);
+  font-weight: 500;
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
-/* Theme changes should never reflow headings or switch them to handwriting. */
 h1,
 h2 {
   margin: 0;
-  font-family: var(--face);
   font-weight: 600;
   font-synthesis: none;
   letter-spacing: -0.012em;
@@ -166,6 +141,11 @@ h2 {
     /* Keep the longest mixed Chinese/Latin title on one line at 320px. */
     font-size: clamp(21px, 6.6vw, 30px);
   }
+}
+/* Inline powers should not shift the controls under the current step. */
+sup,
+sub {
+  line-height: 0;
 }
 a {
   color: inherit;
@@ -206,11 +186,9 @@ canvas {
   padding: 0 var(--gutter);
 }
 .hand {
-  font-family: var(--hand);
   font-weight: 700;
 }
 .hand-zh {
-  font-family: var(--hand-zh);
   font-weight: 500;
 }
 .tabular {
