@@ -48,8 +48,11 @@
 #lesson[data-intro='pending'] #pointer {
   transform: translate(268px, 200px);
 }
+#plot,
+#limit {
+  touch-action: pan-y pinch-zoom;
+}
 #plot {
-  touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;
   -webkit-user-select: none;
