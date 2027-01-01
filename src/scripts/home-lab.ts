@@ -18,17 +18,20 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
     });
+  }
+  function select(index: number) {
+    choose(index);
     onChange();
   }
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => choose(i));
+    tab.addEventListener('click', () => select(i));
     tab.addEventListener('keydown', (e) => {
       const keys: Record<string, number> = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 };
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || keys[e.key] === undefined) return;
       e.preventDefault();
       e.stopPropagation();
       const index = (keys[e.key] + tabs.length) % tabs.length;
-      choose(index);
+      select(index);
       tabs[index].focus();
     });
   });
@@ -83,6 +86,9 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
   moveTrace(positions[0]);
 
   return {
+    // Change the experiment without dispatching a click or moving focus.
+    nextLabel: () => tabs[(active + 1) % tabs.length].textContent,
+    advance: () => choose((active + 1) % tabs.length),
     frame(p: number) {
       const input = ranges[active];
       const previous = input.valueAsNumber;
