@@ -37,6 +37,11 @@ test('accept SemVer pre-releases such as v0.5.0-alpha and v0.5.0-alpha.1', () =>
   }
 });
 
+test('keep the GitHub prerelease flag even without a tag suffix', () => {
+  assert.equal(releaseManifest(fixture('v2.1.0', { prerelease: true })).prerelease, true);
+  assert.equal(releaseManifest(fixture('v2.1.0')).prerelease, false);
+});
+
 test('selectRelease skips drafts and picks the newest published release', () => {
   const alpha = fixture('v0.5.0-alpha', { prerelease: true });
   const older = fixture('v2.1.0');
