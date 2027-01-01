@@ -267,3 +267,49 @@ test('adjusting a later page cancels its imminent turn and preserves the chosen 
   await p.clock.runFor(16000);
   assert.equal(await p.inputValue('#home-voice-step'), '3');
 });
+
+test('the turning page stays within the viewport throughout its entrance', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  // Sample the animation timeline directly, independently of the CI machine's frame rate.
+  await p.evaluate(() => {
+    const panel = document.querySelector('#demo-voice');
+    new MutationObserver(() => {
+      if (!panel.hidden) panel.getAnimations().forEach((animation) => animation.pause());
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  });
+  await p.clock.runFor(15800);
+  assert.equal(await currentTool(p), 'voice');
+  const overflow = await p.locator('#demo-voice').evaluate((panel) => {
+    const [turn] = panel.getAnimations();
+    const end = turn.effect.getComputedTiming().endTime;
+    return Array.from({ length: 11 }, (_, i) => {
+      turn.currentTime = (end * i) / 10;
+      const rect = panel.getBoundingClientRect();
+      return Math.max(
+        0,
+        -rect.left,
+        rect.right - innerWidth,
+        document.documentElement.scrollWidth - innerWidth,
+      );
+    });
+  });
+  assert.equal(Math.max(...overflow), 0);
+});
+
+test('replay works on the first click when only the toolbar is in view', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(13000);
+  assert.equal(await p.innerText('#demo-play'), '留在本页');
+  await p.evaluate(() => {
+    const stage = document.getElementById('demo-stage').getBoundingClientRect();
+    scrollBy(0, stage.top - innerHeight + 120);
+  });
+  await state(p, 'offscreen');
+  assert.equal(await p.innerText('#demo-play'), '重播演示');
+  await p.click('#demo-play');
+  await p.clock.runFor(1100);
+  assert.equal(await p.getAttribute('#tools', 'data-playback'), 'playing');
+  assert.ok(+(await p.inputValue('#home-fourier')) < 5);
+});

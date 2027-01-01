@@ -55,10 +55,13 @@ export function mountHomeTools() {
   function nextPage() {
     return (page + 1) % tabs.length;
   }
+  function awaitingTurn() {
+    return touring && section.dataset.playback === 'waiting' && progress >= 1;
+  }
   function display(state: 'paused' | 'playing' | 'waiting' | 'offscreen') {
     section.dataset.playback = state;
     const playing = state === 'playing';
-    const turning = touring && state === 'waiting' && progress >= 1;
+    const turning = awaitingTurn();
     const end = progress >= 1;
     const manual = held.has(slider);
     const action = end ? '重播演示' : manual && progress > 0 ? '继续演示' : '播放演示';
@@ -99,7 +102,7 @@ export function mountHomeTools() {
   }
   function waitForIdle() {
     clearTimeout(timer);
-    if (touring && progress >= 1) timer = window.setTimeout(advance, 3000);
+    if (awaitingTurn()) timer = window.setTimeout(advance, 3000);
     else timer = window.setTimeout(start, progress >= 1 ? 5500 : 2800);
   }
   function advance() {
@@ -110,7 +113,7 @@ export function mountHomeTools() {
     choose(next, 'tour');
     transition = panels[next].animate(
       [
-        { opacity: 0.25, transform: 'perspective(1000px) translateX(10px) rotateY(-5deg)' },
+        { opacity: 0.25, transform: 'perspective(1000px) translateX(10px) rotateY(5deg)' },
         { opacity: 1, transform: 'none' },
       ],
       { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' },
@@ -146,7 +149,7 @@ export function mountHomeTools() {
     if (!frame) schedule();
   });
   play.addEventListener('click', () => {
-    if (frame || (touring && progress >= 1)) return hold();
+    if (frame || awaitingTurn()) return hold();
     if (!touring) held.add(slider);
     if (!visible) stage.scrollIntoView({ block: 'center' });
     start();
