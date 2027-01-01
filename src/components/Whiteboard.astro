@@ -14,6 +14,18 @@ const line: [string, number, number, number][] = [
 
 <div id="board">
   <div id="lesson">
+    <script is:inline>
+      // Use the first pose during HTML streaming. A stalled module must still
+      // leave a readable worked example, without restarting over the answer.
+      (() => {
+        const lesson = document.currentScript.parentElement;
+        if (document.hidden || Number(document.documentElement.dataset.motionTier) < 2) return;
+        lesson.dataset.intro = 'pending';
+        setTimeout(() => {
+          if (lesson.dataset.intro === 'pending') delete lesson.dataset.intro;
+        }, 1200);
+      })();
+    </script>
     <div class="ledger">
       <span><span class="example">例 03</span><i></i>白板讲解</span>
       <div class="transport" hidden>
@@ -98,7 +110,10 @@ const line: [string, number, number, number][] = [
       <span>改动图形时清除笔迹</span>
     </div>
     <p id="proof" hidden></p>
-    <p class="narration" id="explain">上限从 1 变到 2，曲线下的面积从 1 变到 8。</p>
+    <p class="narration" id="explain">
+      <span id="question">上限从 1 变到 2，曲线下的面积也会翻倍吗？</span>
+      <span id="answer">上限从 1 变到 2，面积从 1 增至 8，多出 7。</span>
+    </p>
     <div class="lesson-controls" hidden>
       <div class="adjust">
         <label id="parameter" for="limit">拖动上限 b</label>

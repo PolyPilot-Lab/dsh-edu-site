@@ -26,6 +26,28 @@
 #expand {
   margin-right: -8px;
 }
+/* Reserve the real control sizes before the module mounts, even during a slow response. */
+@media (scripting: enabled) {
+  #lesson .transport[hidden],
+  .nav [data-theme-toggle][hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+  #lesson .lesson-controls[hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+}
+#lesson:not([data-intro]) #question,
+#lesson[data-intro] #answer {
+  display: none;
+}
+#lesson[data-intro='pending'] :is(#gain, #stripes, #written, #trace, #loop, #height, #equation, #underline) {
+  visibility: hidden;
+}
+#lesson[data-intro='pending'] #pointer {
+  transform: translate(268px, 200px);
+}
 #plot {
   touch-action: pan-y;
   cursor: ew-resize;
