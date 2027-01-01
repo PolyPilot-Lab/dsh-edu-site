@@ -228,14 +228,51 @@ export function mountWhiteboard() {
   reduced.addEventListener('change', () => {
     if (reduced.matches) finish();
   });
-  range.addEventListener('pointerdown', finish);
-  range.addEventListener('input', () => {
-    const value = range.valueAsNumber;
+  // Both the graph and the native slider allow vertical scrolling. Only a
+  // completed tap or a deliberate horizontal drag should take over playback.
+  function adjusts(start: PointerEvent, event: PointerEvent) {
+    const dx = Math.abs(event.clientX - start.clientX);
+    const dy = Math.abs(event.clientY - start.clientY);
+    return (
+      (event.type === 'pointermove' && dx >= 6 && dx > dy) ||
+      (event.type === 'pointerup' && (dy < 6 || dx > dy))
+    );
+  }
+
+  function applyRange(value: number) {
     finish();
     markup.reset();
     if (lab) divide(value);
     else setUpper(value);
+  }
+
+  // Some browsers send input on touch-down, before deciding to scroll.
+  // Hold that proposed value until the gesture is known. Keep using native
+  // slider geometry, keyboard steps and screen-reader adjustments.
+  let pending: { start: PointerEvent; proposed?: number; cancelled?: boolean } | null = null;
+  range.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') {
+      if (event.isPrimary) pending = { start: event };
+    } else finish();
   });
+  range.addEventListener('input', () => {
+    if (pending) {
+      pending.proposed = range.valueAsNumber;
+      range.valueAsNumber = lab ? count : upper;
+    } else applyRange(range.valueAsNumber);
+  });
+  function resolveTouch(event: PointerEvent) {
+    if (!pending || pending.start.pointerId !== event.pointerId) return;
+    const accept = !pending.cancelled && adjusts(pending.start, event);
+    if (!accept && event.type === 'pointermove') return;
+    const proposed = pending.proposed;
+    pending = null;
+    if (accept && proposed !== undefined) applyRange(proposed);
+  }
+  range.addEventListener('pointermove', resolveTouch);
+  range.addEventListener('pointerup', resolveTouch);
+  range.addEventListener('pointercancel', resolveTouch);
+  range.addEventListener('lostpointercapture', resolveTouch);
 
   follow.addEventListener('click', () => {
     finish();
@@ -261,7 +298,13 @@ export function mountWhiteboard() {
     else run();
   });
 
-  let drag: { id: number; x: number; y: number; pending: boolean } | null = null;
+  let drag: { start: PointerEvent; pending: boolean } | null = null;
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || event.isPrimary) return;
+    // A second finger belongs to a pinch, even when it lands outside the graph.
+    if (drag?.start.pointerType === 'touch') drag = null;
+    if (pending) pending.cancelled = true;
+  });
   function slide(event: PointerEvent) {
     const transform = plot.getScreenCTM();
     if (!transform) return;
@@ -273,20 +316,16 @@ export function mountWhiteboard() {
     const matrix = plot.getScreenCTM();
     if (!matrix || new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()).x < X(1) - 22)
       return;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pending: true };
+    drag = { start: event, pending: true };
     plot.setPointerCapture(event.pointerId);
     if (event.pointerType !== 'touch') takeOver(event);
   });
 
-  // A vertical scroll also starts with pointerdown. Wait for horizontal intent
-  // or a completed tap before changing the lesson or clearing the student's ink.
   function takeOver(event: PointerEvent) {
-    if (!drag || drag.id !== event.pointerId || lab || plot.classList.contains('marking')) return;
+    if (!drag || drag.start.pointerId !== event.pointerId || lab || plot.classList.contains('marking'))
+      return;
     if (drag.pending) {
-      const dx = Math.abs(event.clientX - drag.x);
-      const dy = Math.abs(event.clientY - drag.y);
-      if (event.type === 'pointermove' && (dx < 6 || dx <= dy)) return;
-      if (event.type === 'pointerup' && dy >= 6 && dy >= dx) return;
+      if (event.pointerType === 'touch' && !adjusts(drag.start, event)) return;
       drag.pending = false;
       finish();
       markup.reset();
@@ -296,7 +335,7 @@ export function mountWhiteboard() {
   plot.addEventListener('pointermove', takeOver);
   plot.addEventListener('pointerup', takeOver);
   plot.addEventListener('lostpointercapture', (event) => {
-    if (drag?.id === event.pointerId) drag = null;
+    if (drag?.start.pointerId === event.pointerId) drag = null;
   });
 
   // Move the same live SVG into the dialog. Values and playback survive resizing.
