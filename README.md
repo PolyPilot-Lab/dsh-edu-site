@@ -24,3 +24,9 @@ npm run dev
 - 首版取自 [dsh-edu 的公开站点目录](https://github.com/PolyPilot-Lab/dsh-edu/tree/37da866eac5ad354d78a2420c569d31b70b19c6c/site)。练习首页和工具页来自[后续公开提交 e8ede64](https://github.com/PolyPilot-Lab/dsh-edu/tree/e8ede6435a5cab981ce7f5d5bf476fed11fc1386/site)。在本仓库通过分支和 PR 独立维护，原应用仓库的目录不会覆盖这里的变更。
 
 站点源码及品牌素材采用 [AGPL-3.0](LICENSE)。字体及第三方依赖的许可见 [NOTICE](NOTICE)。
+
+## 更新应用下载
+
+`npm run sync:release` 从 [应用最新正式版](https://github.com/PolyPilot-Lab/dsh-edu/releases/latest) 读取版本号、发行说明、两个 ARM64 安装包与校验清单的 URL、大小和 SHA-256。随后执行 `npm test && npm run build && node tools/check-site.mjs`。页面与 `/release.json` 共用同一份数据，浏览器不必请求 GitHub API。
+
+开发时可直接使用 `src/data/release.json` 中的快照。同步只接受稳定的 `vX.Y.Z`、已上传的 `DSH-EDU-X.Y.Z-android-arm64.apk`、`DSH-EDU-X.Y.Z-macos-arm64.zip` 和 `SHA256SUMS.txt`。若更改应用打包名称，先同步 [匹配规则](tools/release.mjs) 和 [测试](test/release.test.mjs)。缺包或 API 出错时同步命令失败，不写入半套链接。

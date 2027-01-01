@@ -16,3 +16,12 @@ for (const path of readdirSync(output, { recursive: true })) {
     assert(existsSync(new URL('.' + asset, output)), `${path}: missing ${asset}`);
   }
 }
+
+const release = JSON.parse(readFileSync(new URL('release.json', output), 'utf8'));
+for (const page of ['index.html', 'tools/index.html']) {
+  const html = readFileSync(new URL(page, output), 'utf8');
+  assert(html.includes(release.tag), `${page}: missing release tag`);
+  for (const url of [release.notes, release.macos.url, release.android.url, release.checksums.url]) {
+    assert(html.includes(`href="${url}"`), `${page}: missing link to ${url}`);
+  }
+}
