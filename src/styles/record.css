@@ -15,7 +15,7 @@
   font-weight: 600;
 }
 #record {
-  color: var(--amber-text);
+  color: var(--ink-2);
   font-size: 14px;
 }
 .entry {
@@ -93,13 +93,13 @@
   position: absolute;
   z-index: -1;
   inset: 4% -28%;
-  background: radial-gradient(closest-side, #ebc0576b, transparent);
+  background: radial-gradient(closest-side, var(--glow-bloom-a), transparent);
 }
 #client-source {
   width: 100%;
   height: auto;
   border-radius: 11% / 6%;
-  box-shadow: 0 0 0 8px #162529, 0 0 0 10px #7b8988, 0 30px 48px -10px #09221e40;
+  box-shadow: 0 0 0 8px var(--night), 0 0 0 10px var(--outline), 0 30px 48px -10px #09203b40;
 }
 .review-spread figcaption {
   margin-top: 25px;

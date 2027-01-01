@@ -3,12 +3,11 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  --ink-2: #d7e6f2;
+  --ink-2: var(--mist);
   --hairline: #ffffff3b;
-  --accent: #ffda71;
-  --amber-text: #ffda71;
-  color: #fffced;
-  background: #061c32;
+  --accent: var(--moon);
+  color: var(--snow);
+  background: var(--night);
 }
 .download-grid {
   display: grid;
@@ -35,7 +34,6 @@
   font-size: 13px;
   overflow-wrap: anywhere;
 }
-.download-edition strong { color: var(--amber-text); }
 .closing h2 {
   margin: 16px 0;
   text-wrap: balance;

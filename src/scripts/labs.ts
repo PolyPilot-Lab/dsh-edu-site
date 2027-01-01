@@ -67,18 +67,16 @@ function mountFourier() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // newest harmonic, faint
+    // A thinner, solid line keeps the newest harmonic visible on either surface.
     const kN = 2 * n - 1;
-    ctx.strokeStyle = css('--amber');
-    ctx.globalAlpha = 0.55;
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = css('--paint');
+    ctx.lineWidth = 1.75;
     ctx.beginPath();
     for (let px = 0; px <= w; px += 2) {
       const y = mid - ((4 / Math.PI) * Math.sin(kN * T(px))) / kN * amp * grow;
       px ? ctx.lineTo(px, y) : ctx.moveTo(px, y);
     }
     ctx.stroke();
-    ctx.globalAlpha = 1;
 
     // partial sum
     ctx.strokeStyle = css('--accent');

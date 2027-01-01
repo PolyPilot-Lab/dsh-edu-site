@@ -31,14 +31,14 @@
           <input class="range" id="fourierN" type="range" min="1" max="15" step="1" value="3" style="--p:14%" />
           <span class="readout tabular" id="fourierOut">N = 3</span>
         </div>
-        <p class="lab-note" id="fourierNote">实线是叠加结果，虚线是目标方波。增加项数，看跳变附近的波峰如何变化。</p>
+        <p class="lab-note" id="fourierNote">粗线是叠加结果，细线是最新一项，虚线是目标方波。增加项数，看跳变附近的波峰如何变化。</p>
       </div>
 
       <div class="lab-panel" role="tabpanel" id="lab-bayes" aria-labelledby="tab-bayes" hidden>
         <noscript><p>贝叶斯示例中，患病率为 1%，灵敏度和特异度均为 95%，阳性样本中约有 16.1% 为真阳性。</p></noscript>
         <div class="lab-head">
           <h3>阳性样本中有多少是真阳性？</h3>
-          <span class="predict">只调高患病率，红色面积占阳性样本的比例会变大吗？</span>
+          <span class="predict">只调高患病率，阳性样本中患病的人占比会变大吗？</span>
         </div>
         <div class="bayes">
           <div class="bayes-box" id="bayesBox" aria-hidden="true">
@@ -46,11 +46,16 @@
             <div class="bayes-col" id="bWell"><div class="b-fp" id="bFP"></div><div class="b-tn" id="bTN"></div></div>
           </div>
           <div class="bayes-out">
-            <div><div class="big-num tabular" id="bayesPost">16.1%</div><p class="lab-note">P(患病 | 阳性) = 红色面积 ÷（红色面积 + 橙色面积）</p></div>
+            <div><div class="big-num tabular" id="bayesPost">16.1%</div><p class="lab-note">P(患病 | 阳性) = 患病且阳性的人数 ÷ 阳性总人数</p></div>
             <div class="lab-ctrl"><label for="bPrev">患病率</label><input class="range" id="bPrev" type="range" min="0.5" max="50" step="0.5" value="1" /><span class="readout tabular" id="bPrevOut">1%</span></div>
             <div class="lab-ctrl"><label for="bSens">灵敏度</label><input class="range" id="bSens" type="range" min="50" max="99.5" step="0.5" value="95" /><span class="readout tabular" id="bSensOut">95%</span></div>
             <div class="lab-ctrl"><label for="bSpec">特异度</label><input class="range" id="bSpec" type="range" min="50" max="99.5" step="0.5" value="95" /><span class="readout tabular" id="bSpecOut">95%</span></div>
-            <div class="legend"><span><i style="background:var(--red)"></i>患病且阳性</span><span><i style="background:var(--amber)"></i>健康但阳性</span><span><i style="background:color-mix(in srgb,var(--red) 30%,var(--card))"></i>患病但阴性</span><span><i style="background:var(--surface-high)"></i>健康且阴性</span></div>
+            <div class="legend">
+              <span><i class="b-tp"></i>患病且阳性</span>
+              <span><i class="b-fp"></i>健康但阳性</span>
+              <span><i class="b-fn"></i>患病但阴性</span>
+              <span><i class="b-tn"></i>健康且阴性</span>
+            </div>
           </div>
         </div>
       </div>
@@ -69,7 +74,7 @@
               <button type="button" id="matrixPrev">上一步</button>
               <button type="button" class="primary" id="matrixNext">下一步 →</button>
             </div>
-            <p class="lab-note" id="matrixNote">点「上一步」对照变化。浅色标出改动的行，深色标出主元。</p>
+            <p class="lab-note" id="matrixNote">点「上一步」对照变化。下划线标出改动的行，方框标出主元。</p>
           </div>
         </div>
       </div>

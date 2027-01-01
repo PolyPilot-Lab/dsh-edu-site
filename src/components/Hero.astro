@@ -20,7 +20,7 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
         <span class="line"><em class="brush"><span class="brush-bg"></span><span class="brush-text">面积</span></em>怎么变？</span>
       </h1>
       <p class="lead">
-        把 b 从 2 移到 3，再从 3 移到 4。两次都向右移了 1，哪次增加的面积更大？<span class="interactive-hint">拖动红圈或滑杆试一试。</span>
+        把 b 从 2 移到 3，再从 3 移到 4。两次都向右移了 1，哪次增加的面积更大？<span class="interactive-hint">拖动曲线上的圆点或滑杆试一试。</span>
       </p>
       <noscript>
         <p>图中 b = {fmt(B0)}。从 2 到 3 增加 {fmt(area(2, 3))}，从 3 到 4 增加 {fmt(area(3, 4))}，后一次增加得更多。</p>
@@ -35,7 +35,7 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
       <div class="bloom" id="heroBloom" aria-hidden="true"></div>
       <figure class="board" id="heroBoard" aria-label="互动白板演示：定积分的几何意义">
         <header class="board-bar">
-          <span class="chip"><span class="dot live"></span><span class="theme-light-only">暖白板</span><span class="theme-dark-only">深黑板</span></span>
+          <span class="chip"><span class="dot live"></span><span class="theme-light-only">浅色板</span><span class="theme-dark-only">深色板</span></span>
           <span class="board-title">固定下限 a = {A}</span>
           <button class="icon-btn" type="button" id="heroReplay" aria-label="重播板书动画" hidden>重播</button>
           <button class="icon-btn" type="button" data-theme-toggle aria-label="切换板面" hidden>
@@ -124,7 +124,7 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
             aria-describedby="areaReadout fbReadout"
           />
           <span class="readout tabular" id="areaReadout">面积 {fmt(val)}</span>
-          <span class="readout red tabular" id="fbReadout">f(b) {fmt(fx(B0))}</span>
+          <span class="readout height-value tabular" id="fbReadout">f(b) {fmt(fx(B0))}</span>
         </div>
 
         <p class="words" id="heroWords" aria-live="polite">

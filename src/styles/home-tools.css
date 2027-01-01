@@ -1,11 +1,10 @@
 #tools {
-  --bamboo: #397661;
-  --sun: #f6cd7d;
   scroll-margin-top: -16px;
-  background: color-mix(in srgb, var(--bamboo) 3%, var(--canvas));
+  background: var(--canvas);
   border-block: 1px solid var(--hairline);
 }
 .demo-cover {
+  background: var(--canvas);
   position: relative;
   isolation: isolate;
   padding-block: clamp(32px, 5vw, 72px);
@@ -18,16 +17,13 @@
   height: 100%;
   object-fit: cover;
   object-position: top left;
+  mix-blend-mode: luminosity;
   opacity: .56;
   pointer-events: none;
 }
 [data-theme='dark'] .paper-shadow {
   filter: invert(1);
   opacity: .32;
-}
-[data-theme='dark'] #tools {
-  --bamboo: #85c9b1;
-  --sun: #b0cfec;
 }
 .demo-heading {
   display: grid;
@@ -93,20 +89,9 @@
 /* The row reserves the scroll distance; the frame contains the actual lesson.
    Without motion enhancements the same markup stays in normal reading flow. */
 .demo-row {
-  --tone: #60c7b8;
-  --chapter: color-mix(in srgb, var(--tone) 19%, var(--canvas));
-  --light: color-mix(in srgb, var(--tone) 40%, var(--canvas));
   --nav-height: 66px;
-  background: radial-gradient(ellipse at 74% 42%, var(--light), transparent 60%), var(--chapter);
+  background: radial-gradient(ellipse at center, var(--accent-soft), transparent 72%), var(--canvas);
   scroll-margin-top: calc(var(--nav-height) - 80px);
-}
-#demo-voice { --tone: #ecb550; }
-#demo-branch { --tone: #79bbed; }
-#demo-scratch { --tone: #f59e81; }
-#demo-source { --tone: #a2be8e; }
-[data-theme='dark'] .demo-row {
-  --chapter: color-mix(in srgb, var(--tone) 6%, var(--canvas));
-  --light: color-mix(in srgb, var(--tone) 22%, var(--canvas));
 }
 .demo-frame {
   position: relative;
@@ -290,10 +275,6 @@
   color: var(--accent);
   background: linear-gradient(-3deg, transparent 6%, var(--accent-soft) 8% 45%, transparent 46%);
 }
-.buddy-replies b {
-  color: var(--amber-text);
-  background: linear-gradient(-3deg, transparent 6%, var(--amber-soft) 8% 45%, transparent 46%);
-}
 .buddy-replies {
   color: var(--accent);
   font-weight: 550;
@@ -301,11 +282,11 @@
 .demo-stage {
   min-width: 0;
   container-type: inline-size;
-  background: var(--field);
+  background: var(--card);
   border: 1px solid var(--hairline);
   border-radius: clamp(16px, 2vw, 28px);
   padding-inline: clamp(18px, 2.6vw, 40px);
-  box-shadow: 0 2px 3px #1b322a09, 0 24px 60px -18px #0a39362e;
+  box-shadow: 0 2px 3px #102c4609, 0 24px 60px -18px #0b355d2e;
 }
 .demo-bar,
 .demo-play,
@@ -345,7 +326,7 @@
   height: 2px;
   transform-origin: left;
   transform: scaleX(0);
-  background: var(--gold);
+  background: var(--mark);
 }
 .demo-panel {
   padding-block: 22px 18px;

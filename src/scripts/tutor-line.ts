@@ -31,7 +31,7 @@ export function tutorLine(id: string, value: number) {
       return '看，拐角旁还有小尖峰！';
     case 'home-bayes':
       if (value <= 5) return '先比一比，两种阳性各有多少人？';
-      if (value <= 25) return '患病率变了，哪块颜色在变宽？';
+      if (value <= 25) return '患病率变了，哪块区域在变宽？';
       return '算概率时，分母该用哪群人？';
     case 'home-matrix':
       return matrix[value];
@@ -39,10 +39,10 @@ export function tutorLine(id: string, value: number) {
       return square[value - 1];
     case 'home-delta':
       if (value > 0.5) return '上限往右挪，多出来的是哪一块？';
-      if (value > 0.1) return '把金色窄条摊平，会有多高？';
+      if (value > 0.1) return '把阴影窄条摊平，会有多高？';
       return '虚线越来越靠近哪个点？';
     case 'home-scratch-split':
-      if (value < 40) return '先别看红笔，你觉得哪一步可疑？';
+      if (value < 40) return '先别看批注，你觉得哪一步可疑？';
       if (value < 86) return '从②到③，负号去哪儿了？';
       return '把改完的结果代回去，等式成立吗？';
     case 'home-reference':

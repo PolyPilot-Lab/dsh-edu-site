@@ -1,12 +1,14 @@
 #watch-demo {
   position: relative;
   display: block;
+  isolation: isolate;
   overflow: hidden;
   border-radius: clamp(12px, 1.5vw, 22px);
-  background: #0b202b;
+  background: var(--night);
   box-shadow: 0 19px 45px -16px #031f3654, 0 2px 6px #031f3626;
 }
 #watch-demo img {
+  mix-blend-mode: luminosity;
   width: 100%;
   height: auto;
   transition: transform .6s var(--ease-glide);
@@ -21,15 +23,15 @@
   white-space: nowrap;
   padding: .62em 1.2em;
   border-radius: 99px;
-  background: #fffced;
-  color: #062139;
+  background: var(--snow);
+  color: var(--night);
   font-size: clamp(14px, 1.4vw, 18px);
   font-weight: 600;
   box-shadow: 0 4px 28px #010f23a8;
   transition: background-color .2s;
 }
 #watch-demo:is(:hover, :focus-visible) img { transform: scale(1.025); }
-#watch-demo:is(:hover, :focus-visible) span { background: #a2f6ce; }
+#watch-demo:is(:hover, :focus-visible) span { background: var(--moon); }
 #demo-lesson:hover {
   text-decoration: underline;
   text-underline-offset: 0.28em;
@@ -46,12 +48,12 @@ html:has(#client-demo[open]) {
   border: none;
   border-radius: var(--r-md);
   color-scheme: dark;
-  color: #f1fff7;
-  background: #061c32;
-  box-shadow: 0 24px 72px rgb(1 12 10 / 40%);
+  color: var(--snow);
+  background: var(--night);
+  box-shadow: 0 24px 72px rgb(1 12 26 / 40%);
 }
 #client-demo::backdrop {
-  background: rgb(3 17 21 / 78%);
+  background: rgb(3 17 32 / 78%);
 }
 #client-demo form,
 #client-demo button {
@@ -73,7 +75,7 @@ html:has(#client-demo[open]) {
   min-width: 44px;
   min-height: 44px;
   justify-content: center;
-  color: #9ce7c3;
+  color: var(--moon);
 }
 #client-demo button:focus-visible {
   outline-color: currentColor;
@@ -82,7 +84,7 @@ html:has(#client-demo[open]) {
 #demo-note {
   margin: 0;
   font-size: 12px;
-  color: #bdcec8;
+  color: var(--mist);
 }
 #demo-lesson {
   margin-left: auto;

@@ -1,13 +1,13 @@
 ---
 const SPINES = [
-  ['高等数学', '#1F5E7A'],
-  ['线性代数', '#B8731E'],
-  ['概率统计', '#2B7A5B'],
-  ['大学物理', '#3F5296'],
-  ['有机化学', '#B84A39'],
-  ['马克思主义原理', '#74457A'],
-  ['数据结构', '#4E6070'],
-  ['大学英语', '#587439'],
+  ['高等数学', 92],
+  ['线性代数', 80],
+  ['概率统计', 96],
+  ['大学物理', 86],
+  ['有机化学', 74],
+  ['马克思主义原理', 100],
+  ['数据结构', 84],
+  ['大学英语', 90],
 ];
 ---
 
@@ -22,21 +22,21 @@ const SPINES = [
         </p>
       </header>
       <div class="shelf" id="shelf" aria-label="科目书架">
-        {SPINES.map(([name, c], i) => (
-          <div class="spine" style={`--c:${c};height:${[92, 80, 96, 86, 74, 100, 84, 90][i]}%`}>{name}</div>
+        {SPINES.map(([name, height]) => (
+          <div class="spine" style={`height:${height}%`}>{name}</div>
         ))}
       </div>
     </div>
 
     <article class="qcard card paper">
-      <span class="tag blue">高等数学 · 第 5 章 · 分部积分</span>
+      <span class="tag">高等数学 · 第 5 章 · 分部积分</span>
       <div class="qtitle">例 7　求 <span class="formula">∫₀¹ x·e<sup>x</sup> dx</span></div>
       <details class="mask" id="answerMask">
         <summary id="answerCover"><span>揭开答案</span><span>收起答案</span></summary>
         <span class="hand-zh" id="sourceAnswer">分部积分得 ∫ x·e<sup>x</sup> dx = x·e<sup>x</sup> − e<sup>x</sup> + C，代入上下限得 1。</span>
       </details>
       <details class="lecture">
-        <summary id="srcBtn">讲义 P.42 <span class="tag amber" id="viewedTag" hidden>已看答案</span></summary>
+        <summary id="srcBtn">讲义 P.42 <span class="tag" id="viewedTag" hidden>已看答案</span></summary>
         <div class="drawer open" id="srcDrawer">
           <div>
             <div class="page">高数讲义.pdf · 第 42 页</div>
