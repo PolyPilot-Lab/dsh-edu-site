@@ -1,6 +1,21 @@
 import { strict as assert } from 'node:assert';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
+// Compare with the installed licenses so dependency upgrades are covered too.
+const bundled = readdirSync(new URL('../dist/_astro/', import.meta.url))
+  .filter(name => name.endsWith('.js'))
+  .map(name => readFileSync(new URL('../dist/_astro/' + name, import.meta.url), 'utf8'))
+  .join('\n');
+const dependency = path => readFileSync(new URL('../node_modules/' + path, import.meta.url), 'utf8');
+assert(bundled.includes(dependency('lenis/LICENSE')), 'Missing Lenis MIT license');
+// Minification can remove indentation inside license comments.
+const normalize = text => text.replace(/\n[ \t]+/g, '\n');
+const scripts = normalize(bundled);
+for (const name of ['gsap-core', 'CSSPlugin', 'DrawSVGPlugin', 'ScrollTrigger', 'Observer']) {
+  const header = dependency(`gsap/${name}.js`).match(/\/\*![\s\S]*?\*\//)?.[0];
+  assert(header && scripts.includes(normalize(header)), `Missing ${name} license notice`);
+}
+
 const output = new URL('../dist/', import.meta.url);
 assert(existsSync(new URL('index.html', output)), 'Missing home page');
 for (const path of readdirSync(output, { recursive: true })) {
