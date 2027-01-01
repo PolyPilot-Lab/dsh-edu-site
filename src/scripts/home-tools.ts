@@ -30,10 +30,13 @@ export function mountHomeTools() {
 
   function mountPlayer(row: HTMLElement) {
     const stage = row.querySelector<HTMLElement>('.demo-stage')!;
+    const buddy = row.querySelector<HTMLButtonElement>('.demo-buddy')!;
+    const hints = [...row.querySelectorAll<HTMLElement>('.demo-hint > span')];
+    const sliders = [...stage.querySelectorAll('input')];
     const play = row.querySelector<HTMLButtonElement>('.demo-play')!;
     const status = row.querySelector<HTMLElement>('.demo-state')!;
     const bar = row.querySelector<HTMLElement>('.demo-progress')!;
-    const selected = () => [...stage.querySelectorAll('input')].find((input) => !input.closest('[hidden]'))!;
+    const selected = () => sliders.find((input) => !input.closest('[hidden]'))!;
     // Each slider retains its own manual stop, even across lab switches and scrolling.
     const held = new Set<HTMLInputElement>();
     let rotateLabs = true;
@@ -41,6 +44,7 @@ export function mountHomeTools() {
       rotateLabs = false;
       pending = null;
       slider = selected();
+      showHint(false);
       schedule();
     });
     let slider = selected();
@@ -57,6 +61,7 @@ export function mountHomeTools() {
 
     function display(state: 'paused' | 'playing' | 'waiting' | 'offscreen') {
       row.dataset.playback = state;
+      row.toggleAttribute('data-finished', state !== 'offscreen' && progress >= 1);
       const playing = state === 'playing';
       const end = progress >= 1;
       const manual = held.has(slider);
@@ -123,8 +128,19 @@ export function mountHomeTools() {
       held.add(slider);
       schedule();
     }
+    function showHint(open: boolean) {
+      const index = open ? sliders.indexOf(slider) + 1 : 0;
+      hints.forEach((hint, i) => { hint.hidden = i !== index; });
+      buddy.setAttribute('aria-pressed', String(open));
+    }
+    buddy.disabled = false;
+    buddy.addEventListener('click', () => {
+      hold();
+      showHint(buddy.getAttribute('aria-pressed') !== 'true');
+    });
     play.addEventListener('click', () => {
       if (frame) return hold();
+      showHint(false);
       if (active?.stage !== stage) {
         stage.scrollIntoView({ block: 'center' });
         activate(player);

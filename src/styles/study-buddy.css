@@ -1,0 +1,172 @@
+.demo-scene {
+  width: min(100%, 306px);
+  position: relative;
+  color: var(--bamboo);
+  margin: 0 auto clamp(16px, 1.8vw, 26px);
+  pointer-events: none;
+}
+.demo-scene > svg {
+  width: 100%;
+  aspect-ratio: 320 / 208;
+}
+.demo-tutor {
+  position: absolute;
+  left: 13%;
+  bottom: 7%;
+  width: 45%;
+  height: 105%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.demo-buddy {
+  position: absolute;
+  left: 27%;
+  bottom: 7%;
+  width: 46%;
+  min-width: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 45%;
+  -webkit-tap-highlight-color: transparent;
+}
+.demo-tutor + .demo-buddy {
+  left: 54%;
+  width: 37%;
+}
+.demo-buddy:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.buddy-body {
+  position: relative;
+  display: block;
+  transform-origin: 50% 95%;
+}
+.buddy-body img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(1px 6px 4px rgb(26 63 55 / 12%));
+}
+.buddy-eye {
+  position: absolute;
+  width: 12%;
+  height: 13%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(closest-side, var(--fur) 87%, transparent);
+}
+.buddy-eye::after {
+  content: '';
+  position: absolute;
+  inset: 34% 10% 3%;
+  border-top: clamp(1px, 0.24vw, 3px) solid #392f44;
+  border-radius: 50%;
+}
+.buddy-stars {
+  position: absolute;
+  width: 100%;
+  top: 1%;
+  left: 0;
+  opacity: 0;
+  fill: var(--gold);
+  stroke: var(--amber);
+  stroke-width: 1.2;
+}
+.buddy-bubble {
+  position: absolute;
+  width: clamp(26px, 39%, 46px);
+  top: -5%;
+  right: -10%;
+  fill: var(--field);
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.buddy-bubble svg {
+  width: 100%;
+  overflow: visible;
+}
+/* Leave room for the question mark and the open book poses. */
+.demo-tutor + .demo-buddy .buddy-bubble {
+  top: auto;
+  bottom: 98%;
+}
+.buddy-dots {
+  stroke-width: 3.5;
+}
+.buddy-close {
+  stroke-width: 2.5;
+}
+.demo-buddy:disabled .buddy-bubble,
+.demo-buddy[aria-pressed='false'] .buddy-close,
+.demo-buddy[aria-pressed='true'] .buddy-dots {
+  display: none;
+}
+.demo-buddy:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble {
+  fill: var(--accent);
+}
+.demo-buddy:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + path {
+  stroke: var(--field);
+}
+@media (max-width: 840px) {
+  .demo-scene {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+}
+
+/* The player supplies the timing. Nothing loops or animates between exercises. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:is([data-motion-tier='2'], [data-motion-tier='3']) {
+    .demo-row[data-playback='playing'] .buddy-body {
+      animation: buddy-peek 780ms ease-in-out;
+    }
+    .demo-row[data-playback='playing'] .buddy-eye {
+      animation: buddy-blink 3.6s 2;
+    }
+    .demo-row[data-finished] .buddy-body {
+      animation: buddy-hop 650ms ease-out;
+    }
+    .demo-buddy[aria-pressed='true'] .buddy-body {
+      animation: buddy-nod 620ms ease-in-out;
+    }
+    .demo-buddy[aria-pressed='true'] .buddy-eye {
+      animation: buddy-smile 720ms;
+    }
+    .demo-row[data-finished] .buddy-stars,
+    .demo-buddy[aria-pressed='true'] .buddy-stars {
+      animation: buddy-spark 860ms ease-out;
+    }
+    .demo-buddy:is(:hover, :focus-visible) .buddy-bubble {
+      animation: buddy-peek 420ms ease-in-out;
+    }
+  }
+}
+@keyframes buddy-peek {
+  40% { transform: translate(3%, -3%) rotate(6deg); }
+  80% { transform: rotate(-1deg); }
+}
+@keyframes buddy-blink {
+  0%, 48%, 54%, 100% { opacity: 0; }
+  49%, 53% { opacity: 1; }
+}
+@keyframes buddy-hop {
+  30% { transform: translateY(-10%) rotate(-5deg); }
+  60% { transform: none; }
+  80% { transform: translateY(-3%) rotate(2deg); }
+}
+@keyframes buddy-nod {
+  30% { transform: translateY(3%) rotate(5deg); }
+  65% { transform: translateY(-4%) rotate(-4deg); }
+}
+@keyframes buddy-smile {
+  0%, 100% { opacity: 0; }
+  12%, 86% { opacity: 1; }
+}
+@keyframes buddy-spark {
+  0% { opacity: 0; transform: translateY(5%); }
+  25%, 66% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12%); }
+}

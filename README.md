@@ -10,7 +10,7 @@ DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题�
 
 点击「换题自己算」，输入整数或小数即可核对新题。看过提示或答错后再答对，原题仍显示「待独立过」。换一道新题，第一次就独立答对，原题才会标为「独立过」。
 
-[首页工具示例](https://polypilot-lab.github.io/dsh-edu-site/#tools) 从上到下展示互动实验、逐句板书、分支追问、草稿批注和讲义原页。滚动停下后，视野中央的例子自动演示。拖动滑杆或暂停后，回来时仍保留进度。可用上方目录直接跳转，也可以在每段打开完整示例。
+[首页工具示例](https://polypilot-lab.github.io/dsh-edu-site/#tools) 从上到下展示互动实验、逐句板书、分支追问、草稿批注和讲义原页。滚动停下后，视野中央的例子自动演示。拖动滑杆或暂停后，回来时仍保留进度。点题旁的皮皮会暂停演示并显示一条提示，再点一次可收起提示。可用上方目录直接跳转，也可以在每段打开完整示例。
 
 网页练习只在当前页面生效。导入课件、调用模型出题和保存练习记录都在客户端完成。[工具示例](https://polypilot-lab.github.io/dsh-edu-site/tools/)展示白板、字幕、互动实验、原页和草稿。
 
@@ -36,6 +36,8 @@ npm run dev
 - 首版取自 [dsh-edu 的公开站点目录](https://github.com/PolyPilot-Lab/dsh-edu/tree/37da866eac5ad354d78a2420c569d31b70b19c6c/site)。练习首页和工具页来自[后续公开提交 e8ede64](https://github.com/PolyPilot-Lab/dsh-edu/tree/e8ede6435a5cab981ce7f5d5bf476fed11fc1386/site)。在本仓库通过分支和 PR 独立维护，原应用仓库的目录不会覆盖这里的变更。
 
 站点源码和 DSH-EDU 品牌素材采用 [AGPL-3.0](LICENSE)。首页的五张皮皮插画取自 PolyPilot，保留 [Apache-2.0 许可](public/pipi/LICENSE.txt)。素材来源、字体及第三方依赖的许可见 [NOTICE](NOTICE)。
+
+首页含溟月的三张插画按 [CC BY-NC-SA 4.0](public/mingyue/CC-BY-NC-SA-4.0.txt) 单独授权，仅限非商业用途。角色原作上善无形，鲸鱼娘造型设计 ZipZipPipe。两张插画来自 DSH-Grind，同框图为本站二创，详见[插画署名](public/mingyue/credits.txt)。
 
 ## 更新应用下载
 
