@@ -1,11 +1,11 @@
 // Each sketch uses the same bounds and polynomial as its question.
 export const variants = [
-  { start: 0, end: 2, formula: '3x²', f: (x: number) => 3 * x * x,
-    choices: [4, 8, 12], answer: 8, hint: '3x² 的一个原函数是 x³。把上、下限分别代入，再相减。' },
+  { start: 0, end: 3, formula: '3x²', f: (x: number) => 3 * x * x,
+    answer: 27, hint: '3x² 的一个原函数是 x³。把上、下限分别代入，再相减。' },
   { start: 1, end: 3, formula: '(2x + 1)', f: (x: number) => 2 * x + 1,
-    choices: [10, 8, 12], answer: 10, hint: '这是一个梯形。两条平行边的长度分别是 f(1) 和 f(3)。' },
+    answer: 10, hint: '这是一个梯形。两条平行边的长度分别是 f(1) 和 f(3)。' },
   { start: 0, end: 2, formula: '(4 − x)', f: (x: number) => 4 - x,
-    choices: [4, 8, 6], answer: 6, hint: '从宽 2、高 4 的矩形面积里减去上方三角形的面积。' },
+    answer: 6, hint: '从宽 2、高 4 的矩形面积里减去上方三角形的面积。' },
 ];
 
 type Variant = typeof variants[number];
@@ -33,7 +33,8 @@ export function sketch({ start, end, f }: Variant) {
   }
   return {
     origin, descending, ticks,
-    heights: descending ? [point(0), point(end)] : [point(1), point(end)],
+    // For the first retest f(3) equals the integral. Label intermediate ticks only.
+    heights: start === 0 && !descending ? ticks.slice(1, end) : [ticks[start], ticks[end]],
     curve: segment(0, end),
     extension: segment(end, end * 1.1),
     area: segment(start, end) + `V239 H${x(start)}Z`,
@@ -41,7 +42,21 @@ export function sketch({ start, end, f }: Variant) {
   };
 }
 
-// A hint or a wrong choice affects this attempt even if the next click is correct.
+// Keep the student's decimal digits exact. Converting to Number would count
+// 27.0000000000000001 as 27. Only normalize full-width digits and punctuation.
+export function checkAnswer(raw: string, answer: number): 'invalid' | 'correct' | 'wrong' {
+  if (typeof raw !== 'string' || !Number.isFinite(answer)) return 'invalid';
+  const text = raw.trim().replace(/[０-９＋－．]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  if (!/^[+-]?(?:\d+|\d*\.\d+)$/.test(text)) return 'invalid';
+
+  const [whole, fraction = ''] = text.replace(/^[+-]?0*/, '').split('.');
+  const [expected, decimals = ''] = Math.abs(answer).toString().split('.');
+  if (answer !== 0 && text.startsWith('-') !== (answer < 0)) return 'wrong';
+  if ((whole || '0') !== expected || !fraction.startsWith(decimals)) return 'wrong';
+  return /^0*$/.test(fraction.slice(decimals.length)) ? 'correct' : 'wrong';
+}
+
+// A hint or a wrong answer affects this attempt even if the next submission is correct.
 export type Attempt = 'fresh' | 'missed' | 'hinted' | 'assisted' | 'independent';
 
 export function evaluate(previous: Attempt, action: 'hint' | 'wrong' | 'correct'): Attempt {
