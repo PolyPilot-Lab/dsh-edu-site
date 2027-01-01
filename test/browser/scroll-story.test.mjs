@@ -129,3 +129,33 @@ test('on a short phone the sticky stage starts below the navigation', async (t) 
     assert.ok(stage.y + stage.height <= 569, id);
   }
 });
+
+test('downward scroll holds the completed autoplay frame until the reader scrolls back', async (t) => {
+  const page = await home(t, motion);
+  const read = () => page.inputValue('#home-voice-step');
+  await seek(page, 'voice', 0);
+  await seek(page, 'voice', 0.25);
+  await page.clock.runFor(11000);
+  assert.equal(await read(), '5');
+  assert.equal(await page.getAttribute('#demo-voice', 'data-playback'), 'waiting');
+  await page.evaluate(() => new Promise((resolve) => {
+    document.addEventListener('scroll', () => resolve(), { once: true });
+    scrollBy({ top: 1, behavior: 'instant' });
+  }));
+  assert.equal(await read(), '5');
+  await seek(page, 'voice', 0.8);
+  assert.equal(await read(), '5');
+  await seek(page, 'voice', 0.4);
+  assert.equal(await read(), '3');
+  await seek(page, 'voice', 0);
+  assert.equal(await read(), '1');
+});
+
+test('the first scroll into an unplayed scene from below still reveals the later steps', async (t) => {
+  const page = await home(t, motion);
+  await seek(page, 'voice', 1);
+  await seek(page, 'voice', 0.9);
+  assert.equal(await page.inputValue('#home-voice-step'), '5');
+  await seek(page, 'voice', 0.1);
+  assert.equal(await page.inputValue('#home-voice-step'), '1');
+});

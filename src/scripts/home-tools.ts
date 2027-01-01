@@ -150,11 +150,13 @@ export function mountHomeTools() {
       // After idle playback, map both remaining stretches through the current
       // frame, so the first wheel tick doesn't jump back to an older value.
       if (last === undefined) return;
-      // Entering from below can expose an unplayed scene at its far end.
-      // Use the track directly if there is no animation left in that direction.
       if (!anchor) {
-        const spent = progress === 0 && position < last || progress === 1 && position > last;
-        anchor = { at: last, value: spent ? last : progress };
+        // Idle playback can finish halfway down the track. Keep the last frame
+        // until a reversal, then rewind from the reader's latest position.
+        if (progress === 1 && position > last) return;
+        // Entering an unplayed scene from below starts at the track position.
+        const enteringBackwards = progress === 0 && position < last;
+        anchor = { at: last, value: enteringBackwards ? last : progress };
       }
       const { at, value } = anchor;
       const next = position === at ? value : position < at
