@@ -11,12 +11,12 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 20;
-  color: #fffdf0;
-  background: #061c32e8;
+  color: var(--snow);
+  background: color-mix(in srgb, var(--night) 93%, transparent);
   backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 #e7fff61c;
+  box-shadow: 0 1px 0 #e7f4ff1c;
 }
-.nav :focus-visible { outline-color: #ffda7f; }
+.nav :focus-visible { outline-color: var(--moon); }
 .nav-inner,
 .nav a,
 .nav button {
@@ -48,7 +48,7 @@
   transition: color .18s, background-color .18s;
 }
 .nav a:hover,
-.nav button:hover { color: #ffda7f; }
+.nav button:hover { color: var(--moon); }
 .nav button {
   cursor: pointer;
   width: 44px;
@@ -65,14 +65,14 @@
 .nav .github:hover { background: #ffffff15; }
 .nav .small-download {
   border-radius: 99px;
-  background: #fffdec;
-  color: #051b30;
+  background: var(--moon);
+  color: var(--night);
   padding: 0 18px;
   min-height: 38px;
   margin-left: -12px;
   font-weight: 600;
 }
-.nav .small-download:hover { color: #051b30; background: #ffdb80; }
+.nav .small-download:hover { color: var(--night); background: var(--snow); }
 .theme-dark-only,
 [data-theme='dark'] .theme-light-only { display: none; }
 [data-theme='dark'] .theme-dark-only { display: block; }

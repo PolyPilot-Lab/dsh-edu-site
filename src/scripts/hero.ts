@@ -171,7 +171,7 @@ export function mountHero() {
     return bb.x + bb.width;
   };
 
-  // A burst of red ink flecks where the teacher's circle snaps shut.
+  // A burst of ink flecks where the teacher's circle snaps shut.
   function burst() {
     const cx = Number(el.pt.getAttribute('cx'));
     const cy = Number(el.pt.getAttribute('cy'));
@@ -247,7 +247,7 @@ export function mountHero() {
     });
     tl.call(() => words.querySelectorAll('.w').forEach((s) => s.classList.remove('now')), [], 0.32 + INTRO_WORDS.length * 0.068);
 
-    // 620ms: the teacher's red circle snaps around (b, f(b)).
+    // 620ms: the teacher's circle snaps around (b, f(b)).
     tl.to(el.pt, { opacity: 1, duration: 0.12 }, 0.6)
       .to(el.lasso, { drawSVG: '100%', duration: 0.26, ease: 'power2.inOut' }, 0.62)
       .to(el.lasso, { scale: 1, duration: 0.3, ease: 'back.out(2.4)' }, 0.86)

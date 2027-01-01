@@ -5,47 +5,44 @@
   font-display: swap;
 }
 
-/* Colors come from app/lib/ui/edu/edu_studio_tokens.dart and the emblem. */
+/* Moonlit bamboo. The cover, film controls and download panel always sit on navy.
+   The reading surfaces and diagram inks below adapt to the selected theme. */
 :root {
   color-scheme: light;
-  --canvas: #faf8f1;
-  --canvas-bottom: #f3efe6;
-  --card: #ffffff;
-  --surface-low: #f6f3ec;
-  --surface: #efeae0;
-  --surface-high: #e6e0d3;
-  --ink: #152f37;
-  --ink-2: #52666a;
-  --ink-3: #5e6973;
-  --accent: #184f65;
-  --on-accent: #ffffff;
-  --teal: #2f8f83;
-  --accent-soft: #dcecf2;
-  --mastery: #2b7a5b;
-  --mastery-soft: #d9efe4;
-  --red: #c93b2b;
-  --red-soft: #fce3e0;
-  --amber: #c77d1a;
-  --amber-text: #8a520a;
-  --amber-soft: #faebd2;
-  --gold: #f5b83d;
-  --hairline: #dfd9cc;
-  --outline: #7b766c;
-  --code: #f0ece2;
-  --pencil: rgba(29, 36, 43, 0.12);
-  --grid: rgba(94, 105, 115, 0.09);
-  --dot: rgba(94, 105, 115, 0.2);
-  --dot-hot: rgba(31, 94, 122, 0.55);
-  --area-a: rgba(47, 143, 131, 0.34);
-  --area-b: rgba(47, 143, 131, 0.04);
-  --chalk: #fbf8e9;
-  --shadow-board: 0 1px 2px rgba(27, 35, 42, 0.04), 0 12px 32px -6px rgba(27, 35, 42, 0.1),
-    0 40px 80px -24px rgba(31, 94, 122, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-card: 0 1px 3px rgba(27, 35, 42, 0.04), 0 8px 20px -4px rgba(27, 35, 42, 0.07);
-  --glow-a: rgba(31, 94, 122, 0.1);
-  --glow-b: rgba(199, 125, 26, 0.09);
-  --glow-bloom-a: rgba(47, 143, 131, 0.28);
-  --glow-bloom-b: rgba(245, 184, 61, 0.22);
+  --night: #061c32;
+  --moon: #a7d7ff;
+  --snow: #f5faff;
+  --mist: #d6e9f9;
+
+  --canvas: #f2f7fc;
+  --canvas-bottom: #e6f0fa;
+  --card: #fff;
+  --surface-low: #eaf3fc;
+  --surface: #deeaf6;
+  --surface-high: #ccdeef;
+  --ink: #102c46;
+  --ink-2: #395771;
+  --ink-3: #506a83;
+  --accent: #114e83;
+  --on-accent: #fff;
+  --accent-soft: #d5eaff;
+  --mark: #0862ae;
+  --paint: #3d8cd2;
+  --highlight: #92c9fb;
+  --hairline: #ccdeed;
+  --rule: #afc6da;
+  --outline: #67829c;
+  --code: #e6eff9;
+  --pencil: rgb(16 44 70 / 12%);
+  --grid: rgb(29 82 132 / 9%);
+  --dot: rgb(29 82 132 / 18%);
+  --area-a: rgb(61 140 210 / 36%);
+  --area-b: rgb(61 140 210 / 6%);
+  --shadow-board: 0 1px 2px rgb(12 41 69 / 5%), 0 12px 32px -6px rgb(12 41 69 / 10%),
+    0 40px 80px -24px rgb(17 78 131 / 20%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  --shadow-card: 0 1px 3px rgb(12 41 69 / 5%), 0 8px 20px -4px rgb(12 41 69 / 8%);
+  --glow-bloom-a: rgb(125 188 244 / 32%);
+  --glow-bloom-b: rgb(61 140 210 / 18%);
 
   --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-rise: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -65,43 +62,35 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #112e2a;
-  --canvas-bottom: #101815;
-  --card: #1b2823;
-  --surface-low: #18241f;
-  --surface: #202f29;
-  --surface-high: #273932;
-  --ink: #fbf8e9;
-  --ink-2: #c0d4c9;
-  --ink-3: #92a89c;
-  --accent: #afe9ce;
-  --on-accent: #0e291d;
-  --teal: #58b8a9;
-  --accent-soft: #1f4033;
-  --mastery: #afe9ce;
-  --mastery-soft: #1e3e30;
-  --red: #ff7a6b;
-  --red-soft: #4e2421;
-  --amber: #e9b462;
-  --amber-text: #e9b462;
-  --amber-soft: #46351a;
-  --gold: #ffd97d;
-  --hairline: #2d4038;
-  --outline: #6a8076;
-  --code: #0f1714;
-  --pencil: rgba(236, 243, 238, 0.12);
-  --grid: rgba(146, 168, 156, 0.08);
-  --dot: rgba(146, 168, 156, 0.16);
-  --dot-hot: rgba(120, 207, 163, 0.6);
-  --area-a: rgba(120, 207, 163, 0.3);
-  --area-b: rgba(120, 207, 163, 0.02);
-  --shadow-board: 0 1px 2px rgba(4, 10, 8, 0.45), 0 16px 40px -8px rgba(4, 10, 8, 0.55),
-    0 40px 90px -30px rgba(120, 207, 163, 0.16), inset 0 1px 0 rgba(120, 207, 163, 0.14);
-  --shadow-card: 0 1px 2px rgba(4, 10, 8, 0.4), 0 10px 24px -8px rgba(4, 10, 8, 0.5);
-  --glow-a: rgba(120, 207, 163, 0.08);
-  --glow-b: rgba(233, 180, 98, 0.06);
-  --glow-bloom-a: rgba(120, 207, 163, 0.2);
-  --glow-bloom-b: rgba(255, 217, 125, 0.12);
+  --canvas: #091e33;
+  --canvas-bottom: #061729;
+  --card: #102c46;
+  --surface-low: #0c243d;
+  --surface: #173752;
+  --surface-high: #204564;
+  --ink: var(--snow);
+  --ink-2: #c6dcef;
+  --ink-3: #a2bed5;
+  --accent: var(--moon);
+  --on-accent: var(--night);
+  --accent-soft: #1a4165;
+  --mark: #7bbfff;
+  --paint: #589fdb;
+  --highlight: #468cc9;
+  --hairline: #284964;
+  --rule: #416581;
+  --outline: #7291ad;
+  --code: #061829;
+  --pencil: rgb(212 234 255 / 12%);
+  --grid: rgb(162 200 234 / 9%);
+  --dot: rgb(162 200 234 / 16%);
+  --area-a: rgb(88 159 219 / 35%);
+  --area-b: rgb(88 159 219 / 7%);
+  --shadow-board: 0 1px 2px rgb(2 14 26 / 45%), 0 16px 40px -8px rgb(2 14 26 / 55%),
+    0 40px 90px -30px rgb(88 159 219 / 16%), inset 0 1px 0 rgb(167 215 255 / 14%);
+  --shadow-card: 0 1px 2px rgb(2 14 26 / 40%), 0 10px 24px -8px rgb(2 14 26 / 50%);
+  --glow-bloom-a: rgb(88 159 219 / 20%);
+  --glow-bloom-b: rgb(167 215 255 / 10%);
 }
 
 *,
@@ -162,7 +151,8 @@ canvas {
   max-width: 100%;
 }
 ::selection {
-  background: var(--accent-soft);
+  color: var(--night);
+  background: var(--moon);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -225,13 +215,13 @@ canvas {
   transform: scale(0.97);
 }
 .btn-primary {
-  background: linear-gradient(135deg, #184f65, #2f8f83);
-  color: #fff;
-  box-shadow: 0 8px 24px -8px rgba(31, 94, 122, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 24px -8px rgba(17, 78, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px -10px rgba(31, 94, 122, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 14px 32px -10px rgba(17, 78, 131, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .btn-ghost {
   background: var(--card);

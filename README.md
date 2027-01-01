@@ -6,9 +6,9 @@ DSH-EDU 是大学生的开源 AI 练习册。导入课件，让 AI 照着例题�
 
 [![打开 DSH-EDU 官网，试做一道来自课件的定积分练习](public/og.jpg)](https://polypilot-lab.github.io/dsh-edu-site/)
 
-这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。在首页白板上拖动红点，观察定积分上限与面积的关系。点击「为什么是 8？」可用 1 到 32 个中点矩形估算面积。展开白板可用红笔批注。演示取材于[客户端的积分实验](https://github.com/PolyPilot-Lab/dsh-edu/blob/91780b8833f3a411daddc79dd32ddb3bbb5ee1ec/app/test/board/edu_board_archive_export_test.dart#L43-L55)，在浏览器本地计算。
+这是 [DSH-EDU 官网](https://polypilot-lab.github.io/dsh-edu-site/)的 Astro 源码。在首页白板上拖动圆点，观察定积分上限与面积的关系。点击「为什么是 8？」可用 1 到 32 个中点矩形估算面积。展开白板可手写批注。演示取材于[客户端的积分实验](https://github.com/PolyPilot-Lab/dsh-edu/blob/91780b8833f3a411daddc79dd32ddb3bbb5ee1ec/app/test/board/edu_board_archive_export_test.dart#L43-L55)，在浏览器本地计算。
 
-首屏的下载和 GitHub 按钮并排放置。溟月和皮皮共读一本练习册。拖动红点或切换到矩形估算时，溟月会提一个和当前图形有关的问题。点握笔的皮皮听听它的想法，再点一次回到溟月。
+首屏的下载和 GitHub 按钮并排放置。溟月和皮皮共读一本练习册。拖动圆点或切换到矩形估算时，溟月会提一个和当前图形有关的问题。点握笔的皮皮听听它的想法，再点一次回到溟月。
 
 点击「换题自己算」，输入整数或小数即可核对新题。复测时点皮皮只会得到鼓励。点「看提示」或答错后再答对，原题仍显示「待独立过」。换一道新题，第一次就独立答对，原题才会标为「独立过」。
 
@@ -35,6 +35,7 @@ npm run dev
 ## 维护
 
 - 在 `src/pages/` 组织页面，在 `src/components/` 修改文案和交互，在 `src/styles/` 修改样式。
+- 首页和工具页共用 `src/styles/global.css` 的竹影蓝色板。章节沿用同一背景，图表用明暗、斜线和虚线区分数据，提示语按形状或位置指示操作。
 - 动效按设备能力、省流量设置和减少动态效果偏好分档。
 - 全站使用本地霞鹜文楷 Medium。修改页面或交互文案用字后，按 [脚本说明](tools/subset-fonts.py) 重新生成字体子集。普通构建直接使用仓库内的 WOFF2。
 - 首版取自 [dsh-edu 的公开站点目录](https://github.com/PolyPilot-Lab/dsh-edu/tree/37da866eac5ad354d78a2420c569d31b70b19c6c/site)。练习首页和工具页来自[后续公开提交 e8ede64](https://github.com/PolyPilot-Lab/dsh-edu/tree/e8ede6435a5cab981ce7f5d5bf476fed11fc1386/site)。在本仓库通过分支和 PR 独立维护，原应用仓库的目录不会覆盖这里的变更。

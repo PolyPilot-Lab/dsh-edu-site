@@ -71,10 +71,10 @@
   transform: translate(-50%, -50%);
   height: 13px;
   width: 13px;
-  background: var(--gold);
+  background: var(--card);
   border: 2px solid var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 25%, transparent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--paint) 25%, transparent);
   pointer-events: none;
 }
 .home-trace:not([style]) {
@@ -131,8 +131,8 @@
 }
 .home-ratio {
   height: 44px;
-  background: repeating-linear-gradient(125deg, var(--gold) 0 5px, transparent 5px 7px);
-  outline: 1px solid var(--gold);
+  background: repeating-linear-gradient(125deg, var(--paint) 0 4px, transparent 5px 7px);
+  outline: 1px solid var(--paint);
 }
 #home-positive {
   background: var(--accent);

@@ -69,7 +69,7 @@ function mountFourier() {
 
     // newest harmonic, faint
     const kN = 2 * n - 1;
-    ctx.strokeStyle = css('--amber');
+    ctx.strokeStyle = css('--paint');
     ctx.globalAlpha = 0.55;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
