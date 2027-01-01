@@ -29,9 +29,7 @@
 }
 .download-edition strong { color: var(--amber-text); }
 .closing h2 {
-  margin: 18px 0;
-  font-size: clamp(26px, 3.2vw, 44px);
-  line-height: 1.35;
+  margin: 16px 0;
   text-wrap: balance;
 }
 .download-terms {

@@ -30,18 +30,18 @@ const SPINES = [
 
     <article class="qcard card paper">
       <span class="tag blue">高等数学 · 第 5 章 · 分部积分</span>
-      <div class="qtitle">例 7　求 <span class="mono">∫₀¹ x·eˣ dx</span></div>
+      <div class="qtitle">例 7　求 <span class="formula">∫₀¹ x·e<sup>x</sup> dx</span></div>
       <!-- hand -->
       <details class="mask" id="answerMask">
         <summary id="answerCover"><span>揭开答案</span><span>收起答案</span></summary>
-        <span class="hand-zh" id="sourceAnswer">分部积分得 ∫ x·eˣ dx = x·eˣ − eˣ + C，代入上下限得 1。</span>
+        <span class="hand-zh" id="sourceAnswer">分部积分得 ∫ x·e<sup>x</sup> dx = x·e<sup>x</sup> − e<sup>x</sup> + C，代入上下限得 1。</span>
       </details>
       <details class="lecture">
         <summary id="srcBtn">讲义 P.42 <span class="tag amber" id="viewedTag" hidden>已看答案</span></summary>
         <div class="drawer open" id="srcDrawer">
           <div>
             <div class="page">高数讲义.pdf · 第 42 页</div>
-            §5.3 分部积分法　若 u、v 可导，则 <mark>∫ u dv = uv − ∫ v du</mark>。例 7 中取 u = x，dv = eˣ dx，则 du = dx，v = eˣ。
+            §5.3 分部积分法　若 u、v 可导，则 <mark>∫ u dv = uv − ∫ v du</mark>。例 7 中取 u = x，dv = e<sup>x</sup> dx，则 du = dx，v = e<sup>x</sup>。
           </div>
         </div>
       </details>
@@ -51,6 +51,9 @@ const SPINES = [
 </section>
 
 <style>
+  .formula {
+    font: italic 1.3em var(--math);
+  }
   summary {
     color: var(--accent);
     cursor: pointer;

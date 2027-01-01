@@ -5,7 +5,7 @@
   </header>
   <h3>分部积分法</h3>
   <p>
-    例 7　求定积分 <span class="math">∫₀¹ x eˣ dx</span>
+    例 7　求定积分 <span class="math">∫₀¹ x e<sup>x</sup> dx</span>
   </p>
   <div class="rule">
     <span>
@@ -26,7 +26,7 @@
       <span>揭开本题答案</span>
       <span>收起本题答案</span>
     </summary>
-    <p>代入公式，得 [x eˣ − eˣ]₀¹ = 0 − (−1) = 1。</p>
+    <p>代入公式，得 [x e<sup>x</sup> − e<sup>x</sup>]₀¹ = 0 − (−1) = 1。</p>
   </details>
 </article>
 <div class="control">
@@ -55,7 +55,6 @@
   }
   h3 {
     margin: 20px 0 8px;
-    font: 600 clamp(21px, 2vw, 26px) var(--face);
   }
   p {
     font-size: clamp(14px, 1.18vw, 16px);
@@ -63,18 +62,14 @@
     margin: 0;
   }
   .math {
-    font:
-      italic 1.3em 'Times New Roman',
-      serif;
+    font: italic 1.3em var(--math);
   }
   .rule {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.26em;
-    font:
-      italic clamp(25px, 3.3vw, 38px)/1.5 'Times New Roman',
-      serif;
+    font: italic clamp(25px, 3.3vw, 38px)/1.5 var(--math);
     color: var(--accent);
     padding: 14px 0;
   }

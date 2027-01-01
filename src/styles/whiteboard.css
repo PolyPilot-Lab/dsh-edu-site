@@ -83,9 +83,7 @@
   color: var(--ink);
 }
 #plot #equation {
-  font:
-    700 36px 'Caveat',
-    cursive;
+  font: 700 36px var(--hand);
   fill: var(--accent);
 }
 #underline,

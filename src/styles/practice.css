@@ -1,16 +1,3 @@
-@font-face {
-  font-family: StudySerif;
-  src: url('/fonts/study-serif.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: StudyPen;
-  src: url('/fonts/study-pen.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
 :root {
   --rule: #bac4bf;
   --paint: #4295a2;
@@ -19,10 +6,6 @@
   --success: #206344;
   --field: #fffef9;
   --pale: #e2eff0;
-  --face: StudySerif, 'Songti SC', serif;
-  --pen: StudyPen, 'Kaiti SC', cursive;
-  --num: StudySerif, 'Times New Roman', serif;
-  --math: 'Times New Roman', serif;
 }
 :root[data-theme='dark'] {
   --rule: #54736a;
@@ -32,8 +15,6 @@
   --success: #c8f08f;
   --field: #193a34;
   --pale: #235146;
-  --face: var(--pen);
-  --math: Caveat, 'Times New Roman', serif;
 }
 .practice {
   padding-top: 64px;
@@ -103,13 +84,9 @@
 .eyeline svg {
   width: 1.36em;
 }
-.study-copy h1,
-.journal h2,
-.closing h2 {
-  font: 600 clamp(38px, 5.95vw, 80px)/1.24 var(--face);
-  margin: 0;
-  letter-spacing: -0.012em;
-  font-synthesis: none;
+.study-copy h1 {
+  font-size: clamp(38px, 5.95vw, 80px);
+  line-height: 1.24;
 }
 .study-copy h1 span {
   display: block;
@@ -131,18 +108,6 @@
   stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-[data-theme='dark'] .study-copy h1,
-[data-theme='dark'] .journal h2,
-[data-theme='dark'] .closing h2 {
-  font-weight: 500;
-  text-shadow:
-    0 0 0.5px currentColor,
-    0 0 6px #fbf8e914;
-}
-[data-theme='dark'] .study-copy h1 {
-  transform: rotate(-0.8deg);
-  transform-origin: left;
 }
 .deck {
   font-size: clamp(14px, 1.42vw, 19px);
@@ -280,7 +245,7 @@
 }
 .graph text {
   fill: currentColor;
-  font: 600 21px var(--num);
+  font: 600 21px var(--face);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .axes text {
@@ -291,9 +256,6 @@
 }
 .graph .expression {
   font: italic 36px var(--math);
-}
-[data-theme='dark'] .graph .expression {
-  font: 700 39px var(--math);
 }
 [data-theme='dark'] .ruling {
   opacity: 0.45;
@@ -363,9 +325,7 @@
   font-size: 24px;
 }
 .math {
-  font:
-    italic 24px 'Times New Roman',
-    serif;
+  font: italic 24px var(--math);
 }
 dialog .math {
   font-size: 34px;
@@ -377,14 +337,6 @@ dialog small {
 
 .journal {
   padding-block: clamp(64px, 7vw, 96px);
-}
-.closing h2 {
-  margin-block: 16px;
-}
-.journal h2,
-.closing h2 {
-  font-size: clamp(30px, 3.4vw, 46px);
-  line-height: 1.36;
 }
 .journal .eyeline {
   margin-bottom: 14px;
