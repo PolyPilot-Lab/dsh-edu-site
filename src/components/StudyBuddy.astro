@@ -9,6 +9,14 @@ const poses = {
   source:  ['white-reading',   406, 410, '#e9e8f0', [[165, 205], [231, 205]]],
 } as const;
 
+const teachers = {
+  labs:    ['lab-wave',     387, 580, '鲸鱼娘溟月拿着小黑板，带皮皮做实验'],
+  voice:   ['square-tiles', 387, 580, '溟月举起两块金色长方形，请皮皮比一比'],
+  branch:  ['tutor',        484, 760, '溟月扶着教鞭，陪皮皮想问题'],
+  scratch: ['red-pencil',   387, 580, '溟月拿着红铅笔，和皮皮一起检查草稿'],
+  source:  ['cheer-read',   341, 560, '溟月坐在书堆上，和皮皮一起读讲义'],
+} as const satisfies Record<keyof typeof poses, readonly [string, number, number, string]>;
+
 interface Props {
   id: keyof typeof poses;
   label: string;
@@ -16,18 +24,34 @@ interface Props {
 }
 const { id, label, flipped } = Astro.props;
 const [file, width, height, fur, eyes] = poses[id];
+const [teacher, teacherWidth, teacherHeight, description] = teachers[id];
 const base = import.meta.env.BASE_URL;
 ---
 
-<div class="demo-scene">
+<div class="demo-scene" class:list={{ 'tutor-right': flipped }}>
   <svg aria-hidden="true" viewBox="0 0 320 208"><use href={flipped ? '#grove-1' : '#grove-0'} /></svg>
-  {id === 'branch' && (
-    <img class="demo-tutor" src={base + 'mingyue/tutor.webp'} width="484" height="760"
-      alt="鲸鱼娘溟月扶着教鞭，陪皮皮想问题" loading="lazy" decoding="async" fetchpriority="low" />
-  )}
-  {id === 'source' && (
-    <img class="demo-tutor" src={base + 'mingyue/cheer-read.webp'} width="341" height="560"
-      alt="溟月坐在书堆上，和皮皮一起读讲义" loading="lazy" decoding="async" fetchpriority="low" />
+  <img class="demo-tutor" src={base + 'mingyue/' + teacher + '.webp'}
+    width={teacherWidth} height={teacherHeight} alt={description}
+    loading="lazy" decoding="async" fetchpriority="low" />
+  {id === 'labs' && (
+    <svg class="tutor-slate" aria-hidden="true" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMax meet">
+      <!-- Chart coordinates match the slate on the original 1024 × 1536 canvas. -->
+      <path fill="#203930" d="M620 481L973 473V670H630V639L684 609L670 579L622 601Z" />
+      <g>
+        <path class="slate-wave" transform="translate(682 477) scale(.44 .96)" fill="none"
+          stroke="#fff8da" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g hidden transform="translate(690 530)">
+        <rect width="260" height="90" fill="#efb656" />
+        <rect class="slate-positive" height="90" fill="#8cd9ce" />
+      </g>
+      <g hidden>
+        {Array.from({ length: 12 }, (_, i) => (
+          <circle cx={711 + (i % 4) * 69 + (i % 4 === 3 ? 24 : 0)} cy={508 + Math.floor(i / 4) * 68} r="19" />
+        ))}
+        <path d="M896 482V670" stroke="#fff8da" stroke-width="9" />
+      </g>
+    </svg>
   )}
   <button type="button" class="demo-buddy" disabled aria-pressed="false"
     aria-controls={'hint-' + id} aria-label={'皮皮的提示 · ' + label}>

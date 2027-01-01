@@ -9,6 +9,12 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
   const wave = root.querySelector<SVGPathElement>('#home-wave')!;
   const trace = one('.home-trace');
   const cells = [...root.querySelectorAll<HTMLElement>('.home-matrix span')];
+  // The small slate beside the experiment shares the full chart's data.
+  const slate = root.closest('.demo-row')!.querySelector<SVGSVGElement>('.tutor-slate')!;
+  const charts = [...slate.querySelectorAll('g')];
+  const chalk = slate.querySelector<SVGPathElement>('.slate-wave')!;
+  const positive = slate.querySelector<SVGRectElement>('.slate-positive')!;
+  const dots = slate.querySelectorAll('circle');
   let active = 0;
 
   function choose(index: number) {
@@ -17,6 +23,7 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
+      charts[i].toggleAttribute('hidden', i !== index);
     });
   }
   function select(index: number) {
@@ -55,18 +62,24 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
     readings[i].textContent = label;
     input.setAttribute('aria-valuetext', label);
     if (i === 0) {
-      wave.setAttribute('d', wavePath(value));
+      const curve = wavePath(value);
+      wave.setAttribute('d', curve);
+      chalk.setAttribute('d', curve);
     } else if (i === 1) {
       const { trueCount, falseCount, percent } = positives(value);
       one('#home-posterior').textContent = percent.toFixed(1) + '%';
       one('#home-positive').style.width = percent + '%';
+      positive.setAttribute('width', String(260 * percent / 100));
       one('#home-true').textContent = String(trueCount);
       one('#home-false').textContent = String(falseCount);
     } else {
       const step = elimination[value];
       cells.forEach((cell, j) => {
         cell.textContent = String(step.values[j]);
-        cell.classList.toggle('home-changed', Math.floor(j / 4) === step.row);
+        const changed = Math.floor(j / 4) === step.row;
+        cell.classList.toggle('home-changed', changed);
+        dots[j].classList.toggle('changed', changed);
+        dots[j].classList.toggle('zero', step.values[j] === 0);
       });
       one('#home-operation').textContent = step.op;
       one('#home-matrix-note').textContent = value === elimination.length - 1
