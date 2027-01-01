@@ -30,7 +30,13 @@ export function mountHomeTools() {
   let frame = 0;
   let timer = 0;
   let progress = 0;
-  let pending: { start: PointerEvent; value: string; proposed?: string; pinch?: boolean } | null = null;
+  let pending: {
+    start: PointerEvent;
+    value: string;
+    resume: boolean;
+    proposed?: string;
+    pinch?: boolean;
+  } | null = null;
 
   function display(state: 'paused' | 'playing' | 'waiting' | 'offscreen') {
     section.dataset.playback = state;
@@ -59,6 +65,7 @@ export function mountHomeTools() {
     return visible && !document.hidden && !document.querySelector('dialog[open]');
   }
   function schedule() {
+    if (pending) pending.resume = false;
     stop();
     sync();
     if (!available()) return display('offscreen');
@@ -104,7 +111,7 @@ export function mountHomeTools() {
   stage.addEventListener('pointerdown', (event) => {
     if (event.target !== slider || !event.isPrimary) return;
     if (event.pointerType !== 'touch') return hold();
-    pending = { start: event, value: slider.value };
+    pending = { start: event, value: slider.value, resume: !!frame };
     stop();
   });
   document.addEventListener('pointerdown', (event) => {
@@ -126,13 +133,13 @@ export function mountHomeTools() {
     const dx = Math.abs(event.clientX - pending.start.clientX);
     const dy = Math.abs(event.clientY - pending.start.clientY);
     const horizontal = dx >= 6 && dx > dy;
-    if (event.type === 'pointermove' && !horizontal) return;
+    if (event.type === 'pointermove' && (!horizontal || pending.pinch)) return;
     const accept =
       !pending.pinch &&
       (event.type === 'pointermove' || (event.type === 'pointerup' && (horizontal || dy < 6)));
-    const { proposed } = pending;
+    const { proposed, resume } = pending;
     pending = null;
-    if (!accept) return schedule();
+    if (!accept) return resume && available() ? start() : schedule();
     if (proposed === undefined) return hold();
     slider.value = proposed;
     slider.dispatchEvent(new Event('input', { bubbles: true }));
