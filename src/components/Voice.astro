@@ -1,23 +1,23 @@
 ---
-const WORDS = ['把', '(a+b)²', '展开，', '先写', 'a²，', '中间是', '两个 ab', '，', '合起来是 2ab，', '最后', '加上', 'b²。'];
+const WORDS = ['把 (a+b)² 展开，', '先写 a²，', '交叉相乘得到 ab 和 ba，', '合起来是 2ab，', '最后加上 b²。'];
 const TERMS = [
   { t: '(a+b)²', x: 16, at: 1 },
-  { t: '=', x: 236, at: 2 },
-  { t: 'a²', x: 300, at: 4 },
-  { t: '+', x: 392, at: 5 },
-  { t: '2ab', x: 448, at: 6 },
-  { t: '+', x: 606, at: 9 },
-  { t: 'b²', x: 668, at: 11 },
+  { t: '=', x: 236, at: 1 },
+  { t: 'a²', x: 300, at: 2 },
+  { t: '+', x: 392, at: 3 },
+  { t: '2ab', x: 448, at: 4 },
+  { t: '+', x: 606, at: 5 },
+  { t: 'b²', x: 668, at: 5 },
 ];
 ---
 
 <section class="section alt" id="voice">
   <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow">02 / 语音与板书 · 静音示意</p>
+    <header class="sec-head">
+      <p class="eyebrow">02 / 语音与板书 · 静音示意 <a class="tool-back" href="#top">工具目录 ↑</a></p>
       <h2>展开平方，为什么有两个 ab？</h2>
       <p class="sec-lead">
-        上下滚动，观察红圈和波浪线分别对应哪几个词。这里用字幕模拟客户端的朗读进度，不播放声音。
+        把 (a+b)² 写成 (a+b)(a+b)。<span class="interactive-hint">拖动进度条，看看两次交叉相乘的结果如何合并。</span>
       </p>
     </header>
 
@@ -25,48 +25,56 @@ const TERMS = [
       <svg class="voice-ink" viewBox="0 0 800 170" aria-hidden="true">
         {TERMS.map((m) => <text class="pencil-text" x={m.x} y="112" font-size="84">{m.t}</text>)}
         {TERMS.map((m) => <text class="v-term" data-at={m.at} x={m.x} y="112" font-size="84">{m.t}</text>)}
-        <path class="v-ring" pathLength="1" data-at="6" d="M470 44 C540 18 630 30 622 92 C616 140 520 146 470 128 C430 112 428 64 482 46 C494 42 506 40 518 40" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
-        <path class="v-wave" pathLength="1" data-at="11" d="M664 142 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
+        <path class="v-ring" pathLength="1" data-at="4" d="M470 44 C540 18 630 30 622 92 C616 140 520 146 470 128 C430 112 428 64 482 46 C494 42 506 40 518 40" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
+        <path class="v-wave" pathLength="1" data-at="5" d="M664 142 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
       </svg>
 
       <p class="voice-words" id="voiceWords">
-        {WORDS.map((w, i) => <span class="w" data-i={i}>{w}</span>)}
+        {WORDS.map((w) => <span class="w">{w}</span>)}
       </p>
 
-      <div class="voice-row">
-        <div class="wave" id="voiceWave" aria-hidden="true">
-          {Array.from({ length: 40 }, () => <i></i>)}
-        </div>
-        <div class="stack" id="voiceStack">
-          <span class="stack-chip red" data-show="7">把它写成 (a+b)(a+b)</span>
-          <span class="stack-chip green" data-show="9">交叉相乘得到 ab + ba = 2ab</span>
-        </div>
+      <div class="lab-ctrl voice-progress" hidden>
+        <label for="voiceStep">板书进度</label>
+        <input class="range" id="voiceStep" type="range" min="1" max={WORDS.length} value="4" />
+        <span class="mono" aria-hidden="true"><span id="voiceCount">4</span> / {WORDS.length}</span>
       </div>
     </div>
-
   </div>
 </section>
 
 <style>
-  :global(html.motion) .v-term {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.45s var(--ease-ink);
+  .voice-progress {
+    margin-top: 1.25rem;
   }
-  :global(html.motion) .v-term.shown {
-    clip-path: inset(-20% -10% -20% 0);
+  .v-term {
+    transition: clip-path 0.35s var(--ease-ink);
+  }
+  .v-term.pending {
+    clip-path: inset(0 100% 0 0);
   }
   .v-ring,
   .v-wave {
     stroke-dasharray: 1;
-    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.35s var(--ease-ink);
   }
-  :global(html.motion) .v-ring,
-  :global(html.motion) .v-wave {
+  .pending {
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.5s var(--ease-ink);
-  }
-  :global(html.motion) .v-ring.shown,
-  :global(html.motion) .v-wave.shown {
-    stroke-dashoffset: 0;
   }
 </style>
+
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#voiceStep')!;
+  const words = document.querySelectorAll('#voiceWords .w');
+  const marks = document.querySelectorAll<SVGElement>('#voiceStage [data-at]');
+  const update = () => {
+    const step = slider.valueAsNumber;
+    slider.style.setProperty('--p', ((step - 1) / (words.length - 1)) * 100 + '%');
+    slider.setAttribute('aria-valuetext', '第 ' + step + ' 句，' + words[step - 1].textContent);
+    document.getElementById('voiceCount')!.textContent = slider.value;
+    words.forEach((word, i) => word.classList.toggle('now', i === step - 1));
+    marks.forEach((mark) => mark.classList.toggle('pending', Number(mark.dataset.at) > step));
+  };
+  slider.addEventListener('input', update);
+  update();
+  slider.parentElement!.hidden = false;
+</script>

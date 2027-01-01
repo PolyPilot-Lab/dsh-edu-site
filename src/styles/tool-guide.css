@@ -1,0 +1,162 @@
+.tool-page {
+  padding-top: 80px;
+}
+.guide-title,
+.tool-page .sec-head .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guide-title a,
+.tool-link,
+.tool-back {
+  padding-block: 8px;
+  color: var(--accent);
+  font: 600 0.85rem var(--sans);
+  letter-spacing: normal;
+  text-underline-offset: 4px;
+}
+.guide-links {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 6px;
+  border-block: 1px solid var(--hairline);
+  background: var(--hairline);
+  gap: 1px;
+}
+.guide-links a {
+  display: grid;
+  gap: 2px;
+  padding: 12px clamp(8px, 1.5vw, 22px);
+  background: var(--canvas);
+  text-decoration: none;
+  line-height: 1.5;
+}
+.guide-links a > span {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.guide-links a:hover,
+.guide-links a:focus-visible {
+  background: var(--accent-soft);
+  z-index: 1;
+}
+.tool-page .hero,
+.tool-page .section {
+  padding-block: clamp(36px, 5vw, 72px);
+}
+.tool-page .hero,
+.tool-page .branch-stage,
+.tool-page .lab-panel {
+  min-height: 0;
+}
+.tool-page .hero {
+  background: transparent;
+}
+.tool-page .cta-row {
+  gap: 24px;
+}
+.tool-page .sec-head {
+  margin-bottom: 28px;
+}
+.tool-page .sec-head .eyebrow {
+  margin-bottom: 8px;
+}
+.tool-page .board-kinds {
+  margin-top: 20px;
+}
+.tool-page .kind {
+  background: none;
+  border: none;
+}
+.tool-page .range {
+  min-width: 0;
+  margin: 0;
+  height: 40px;
+}
+.tool-page .voice-words {
+  color: var(--ink-2);
+}
+.tool-page .compare {
+  --split: 100%;
+  min-height: 19rem;
+  max-height: 27rem;
+}
+.tool-page .handle [role="slider"] {
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+@media (max-width: 900px) {
+  .guide-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tool-page .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-page .shelf {
+    display: none;
+  }
+  .tool-page .source .sec-head {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 560px) {
+  .guide-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-links a {
+    padding: 8px 12px;
+  }
+  .tool-page .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.6rem);
+  }
+  .tool-page .lead {
+    margin-block: 12px;
+  }
+  .tool-page .step-card,
+  .tool-page .lab-panel,
+  .tool-page .voice-stage,
+  .tool-page .qcard {
+    padding: 16px;
+  }
+  .tool-page .lab-tabs {
+    padding: 8px;
+  }
+  .tool-page .lab-tab {
+    flex: 1;
+    padding: 10px 3px;
+    text-align: center;
+  }
+  .tool-page .lab-tab span {
+    display: none;
+  }
+  .tool-page .lab-tab b {
+    font-size: 0.82rem;
+  }
+  .tool-page .lab-ctrl {
+    gap: 8px;
+  }
+  .tool-page .lab canvas {
+    height: 200px;
+  }
+  .tool-page .voice-words .w {
+    white-space: normal;
+  }
+}
+@media (scripting: none) {
+  .tool-page .interactive-hint,
+  .tool-page .lab-tabs,
+  .tool-page .lab-panel > :not(noscript),
+  .tool-page .board-controls,
+  [data-theme-toggle] {
+    display: none;
+  }
+  .tool-page .lab,
+  .tool-page .lab-panel[hidden] {
+    display: block !important;
+  }
+  .tool-page .lab-panel { padding-block: 6px; }
+}

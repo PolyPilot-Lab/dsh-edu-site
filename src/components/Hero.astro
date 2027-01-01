@@ -10,24 +10,23 @@ const INTEGRAL = 'M114 42 C104 30 90 38 92 58 L98 106 C101 128 86 134 74 122';
 const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
 ---
 
-<section class="hero" id="top">
-  <canvas class="hero-dots" aria-hidden="true"></canvas>
-  <div class="glow glow-a" aria-hidden="true"></div>
-  <div class="glow glow-b" aria-hidden="true"></div>
-
+<section class="hero" id="integral">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="pill"><span class="dot"></span>定积分 · 预设示例</p>
+      <p class="eyebrow">定积分 · 网页示例</p>
       <h1 class="hero-title">
         <span class="line">拖动上限，</span>
         <span class="line"><em class="brush"><span class="brush-bg"></span><span class="hand-zh">面积</span></em>怎么变？</span>
       </h1>
       <p class="lead">
-        拖动红圈或滑杆，把 b 从 2 移到 3，再从 3 移到 4。两次都向右移了 1，哪次增加的面积更大？
+        把 b 从 2 移到 3，再从 3 移到 4。两次都向右移了 1，哪次增加的面积更大？<span class="interactive-hint">拖动红圈或滑杆试一试。</span>
       </p>
+      <noscript>
+        <p>图中 b = {fmt(B0)}。从 2 到 3 增加 {fmt(area(2, 3))}，从 3 到 4 增加 {fmt(area(3, 4))}，后一次增加得更多。</p>
+      </noscript>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#labs">试试其他实验 <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-ghost" href={import.meta.env.BASE_URL}>回首页独立复测</a>
+        <a class="tool-link" href="#branch">追问面积的增速 ↓</a>
+        <a class="tool-link" href="#labs">换个实验 ↓</a>
       </div>
     </div>
 
@@ -135,13 +134,9 @@ const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
       </figure>
     </div>
   </div>
-
-  <a class="scroll-cue" href="#branch">为什么面积增速等于 f(b)？ ↓</a>
 </section>
 
 <script>
   import { mountHero } from '../scripts/hero';
-  import { mountDeskDots } from '../scripts/dots';
   mountHero();
-  mountDeskDots(document.querySelector<HTMLCanvasElement>('.hero-dots')!, document.querySelector<HTMLElement>('.hero')!);
 </script>

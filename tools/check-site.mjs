@@ -7,11 +7,10 @@ const bundled = readdirSync(new URL('../dist/_astro/', import.meta.url))
   .map(name => readFileSync(new URL('../dist/_astro/' + name, import.meta.url), 'utf8'))
   .join('\n');
 const dependency = path => readFileSync(new URL('../node_modules/' + path, import.meta.url), 'utf8');
-assert(bundled.includes(dependency('lenis/LICENSE')), 'Missing Lenis MIT license');
 // Minification can remove indentation inside license comments.
 const normalize = text => text.replace(/\n[ \t]+/g, '\n');
 const scripts = normalize(bundled);
-for (const name of ['gsap-core', 'CSSPlugin', 'DrawSVGPlugin', 'ScrollTrigger', 'Observer']) {
+for (const name of ['gsap-core', 'CSSPlugin', 'DrawSVGPlugin']) {
   const header = dependency(`gsap/${name}.js`).match(/\/\*![\s\S]*?\*\//)?.[0];
   assert(header && scripts.includes(normalize(header)), `Missing ${name} license notice`);
 }
