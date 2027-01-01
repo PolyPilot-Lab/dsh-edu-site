@@ -48,6 +48,19 @@ test('scrolling to the film clears the idle preview and opening it prevents anot
   assert.equal(await page.innerText('#play span'), '重播');
 });
 
+async function serveFilm(page) {
+  // Mirror the byte-range responses used by static hosting for seeking.
+  await page.route(/\.mp4(?:\?|$)/, async (route) => {
+    const path = new URL(route.request().url()).pathname.split('/').pop();
+    const body = await readFile(new URL('../../dist/demo/' + path, import.meta.url));
+    const from = Number(route.request().headers().range?.match(/^bytes=(\d+)-/)?.[1] ?? 0);
+    await route.fulfill({
+      status: 206, contentType: 'video/mp4', body: body.subarray(from),
+      headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${body.length - 1}/${body.length}` },
+    });
+  });
+}
+
 for (const [width, height, cut] of [[1280, 800, 'wide'], [320, 568, 'tall']]) {
   test(`client demo loads only the chosen ${cut} film on demand`, async (t) => {
     const page = await home(t, { width, height });
@@ -70,16 +83,7 @@ for (const [width, height, cut] of [[1280, 800, 'wide'], [320, 568, 'tall']]) {
     assert.ok(entry.y >= nav.y + nav.height && entry.y + entry.height <= height);
     assert.equal(await loaded(), 0, 'Jumping to the poster must not fetch a film');
     assert.equal(await video.getAttribute('src'), null);
-    // Mirror the byte-range responses used by static hosting for seeking.
-    await page.route(/\.mp4(?:\?|$)/, async (route) => {
-      const path = new URL(route.request().url()).pathname.split('/').pop();
-      const body = await readFile(new URL('../../dist/demo/' + path, import.meta.url));
-      const from = Number(route.request().headers().range?.match(/^bytes=(\d+)-/)?.[1] ?? 0);
-      await route.fulfill({
-        status: 206, contentType: 'video/mp4', body: body.subarray(from),
-        headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${body.length - 1}/${body.length}` },
-      });
-    });
+    await serveFilm(page);
     const [request] = await Promise.all([page.waitForRequest(/\.mp4(?:\?|$)/), action.click()]);
     assert.equal(request.url(), new URL(`demo/dsh-edu-${cut}.mp4?cut=30s`, page.url()).href);
     await page.waitForFunction(() => document.querySelector('#client-demo video').readyState >= 2);
@@ -193,3 +197,24 @@ test('try the same live Fourier slider without resetting the film or changing th
   assert.equal(await slider.inputValue(), '14');
   assert.equal(await page.locator('#home-panel-fourier .home-reading').textContent(), '14 项');
 });
+
+for (const [key, frame, count, exit] of [['Home', 403, '1', 'resume'], ['End', 522, '15', 'close']]) {
+  test(`confirm the film slider limit with ${key} and ${exit} without losing the choice`, async (t) => {
+    const page = await home(t);
+    await serveFilm(page);
+    await page.click('#watch-demo');
+    const video = page.locator('#client-demo video');
+    await page.waitForFunction(() => document.querySelector('#client-demo video').readyState >= 2);
+    await video.evaluate((v, frame) => { v.pause(); v.currentTime = (frame + 0.5) / 30; }, frame);
+    await page.waitForFunction(() => !document.querySelector('#client-demo video').seeking);
+    await page.click('#demo-try');
+    const slider = page.locator('#home-fourier');
+    assert.equal(await slider.inputValue(), count);
+    await slider.press(key);
+    if (exit === 'resume') await page.click('#demo-try');
+    else await page.keyboard.press('Escape');
+    await page.locator('#home-panel-fourier #home-fourier').waitFor({ state: 'attached' });
+    assert.equal(await slider.inputValue(), count);
+    assert.equal(await slider.getAttribute('aria-valuetext'), count + ' 项');
+  });
+}

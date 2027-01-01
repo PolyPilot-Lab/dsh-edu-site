@@ -25,6 +25,12 @@ export function mountDemo(suspendBoard: () => void) {
   // Preview changes do not bubble. A real edit counts even if the slider
   // returns to the suggested value before the visitor resumes the film.
   lab.addEventListener('input', () => { edited = true; });
+  // Match home-tools locally to keep the two homepage scripts inline.
+  // Pressing a key at a range limit does not fire input.
+  lab.addEventListener('keydown', (event) => {
+    if (event.target === slider && /^(Arrow(Left|Right|Up|Down)|Home|End|PageUp|PageDown)$/.test(event.key))
+      edited = true;
+  });
 
   function setTerms(value: string) {
     if (slider.value === value) return;
