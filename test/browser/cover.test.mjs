@@ -30,3 +30,18 @@ test('the lecture and the independent attempt stay together through a theme chan
   await page.click('#download .download-help summary');
   assert.equal(await page.isVisible('.download-help li:first-child'), true);
 });
+
+test('scratch annotations stay registered with all four original lines', async (t) => {
+  for (const width of [320, 1280]) {
+    const page = await home(t, { width });
+    await page.press('#home-scratch-split', 'End');
+    const [original, corrections] = await page.locator('#demo-scratch .lines').evaluateAll((groups) =>
+      groups.map((lines) => Array.from(lines.children, (line) => {
+        const { x, y, width, height } = line.getBoundingClientRect();
+        return [x, y, width, height];
+      })),
+    );
+    assert.equal(original.length, 4);
+    assert.deepEqual(corrections, original);
+  }
+});

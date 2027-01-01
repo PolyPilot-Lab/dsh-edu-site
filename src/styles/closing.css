@@ -147,7 +147,6 @@
 @media (max-width: 840px) {
   .download-grid { grid-template-columns: minmax(0, 1fr); }
   .downloads { grid-area: auto; }
-  .support { order: 1; }
   .download-terms { max-width: 38em; }
   .closing h2 { margin: 12px 0; }
 }

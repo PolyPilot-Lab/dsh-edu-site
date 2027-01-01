@@ -272,7 +272,7 @@ html:has(#client-demo[open]) {
   align-self: center;
   min-width: 0;
 }
-.notebook {
+.practice-book {
   position: relative;
   padding: 14px clamp(20px,2.1vw,32px) 20px;
   border: 1px solid #fff6;
@@ -283,8 +283,8 @@ html:has(#client-demo[open]) {
   box-shadow: 0 3px var(--surface-high), 0 5px var(--outline), 0 8px var(--surface),
               0 10px #234438, 0 13px #040e0c, 0 35px 58px -16px #001610aa;
 }
-.notebook .ledger { border-top: 0; }
-.notebook button.primary { border-radius: 99px; }
+.practice-book .ledger { border-top: 0; }
+.practice-book button.primary { border-radius: 99px; }
 .binding {
   position: absolute;
   inset: -12px 6% auto;
@@ -525,7 +525,7 @@ dialog small {
 
 @media (min-width: 761px) {
   .desk-art { max-width: max(150px, 22svh); }
-  .notebook .graph { max-height: clamp(205px, calc(82svh - 414px), 320px); }
+  .practice-book .graph { max-height: clamp(205px, calc(82svh - 414px), 320px); }
 }
 @media (max-width: 960px) {
   .feedback { min-height: 61px; }
@@ -557,7 +557,7 @@ dialog small {
   .desk-art { width: max(104px, 34%); }
   .desk-line { font-size: clamp(13px, 3.8vw, 16px); line-height: 1.42; }
   .practice .exercise { margin-top: 6px; }
-  .notebook { padding: 10px clamp(12px, 3.8vw, 22px) 14px; border-radius: 13px; }
+  .practice-book { padding: 10px clamp(12px, 3.8vw, 22px) 14px; border-radius: 13px; }
   .binding { inset-block-start: -9px; }
   .binding i { height: 15px; }
   .ledger { min-height: 45px; }
@@ -574,16 +574,16 @@ dialog small {
 @media (max-width: 390px) {
   .graph text { font-size: 23px; }
   .feedback { line-height: 1.4; }
-  .notebook .ledger > span { gap: 5px; }
+  .practice-book .ledger > span { gap: 5px; }
 }
 @media (max-width: 355px) {
   .ask { font-size: 14px; }
   .study-copy .deck { font-size: 13px; }
   .ledger button { font-size: 12px; }
   .study-actions { column-gap: 14px; }
-  .notebook .example { font-size: 1em; }
-  .notebook .transport button { min-width: 38px; }
-  .notebook #play { min-width: 48px; }
+  .practice-book .example { font-size: 1em; }
+  .practice-book .transport button { min-width: 38px; }
+  .practice-book #play { min-width: 48px; }
 }
 
 /* The page moves below a receding chalk layer. Controls keep their true hit boxes. */
