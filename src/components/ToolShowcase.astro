@@ -89,7 +89,7 @@ const examples = [
     {examples.map(({ id, label, hint, tips, Demo }, i) => (
       <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
         <header class="demo-intro">
-          <StudyBuddy id={id} label={label} flipped={i % 2 === 1} />
+          <StudyBuddy id={id} label={label} />
           <div>
             <p class="demo-title" id={'title-' + id}>
               <span aria-hidden="true">0{i + 1}</span>{label}

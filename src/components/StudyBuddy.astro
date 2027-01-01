@@ -1,72 +1,75 @@
 ---
 import BuddyBubble from './BuddyBubble.astro';
 
-const poses = {
-  labs:    ['mint-growing',    412, 462, '#d4e4da', [[168, 230], [242, 230]]],
-  voice:   ['blue-pencil',     414, 464, '#c5cdea', [[174, 224], [248, 224]]],
-  branch:  ['white-thinking',  376, 456, '#e6e5ef', [[147, 228], [218, 220]]],
-  scratch: ['purple-discovery',402, 438, '#d3c2ea', [[161, 220], [228, 220]]],
-  source:  ['white-reading',   406, 410, '#e9e8f0', [[165, 205], [231, 205]]],
+// Anchor the controls and eyelids to the shared illustration's 768 × 512 canvas.
+const scenes = {
+  labs: {
+    file: 'lab-partners', alt: '溟月和皮皮一起扶着实验小黑板，皮皮拿着粉笔',
+    fur: '#dae9df', center: [586, 292], eyes: [[523, 268], [576, 279]],
+  },
+  voice: {
+    file: 'tile-partners', alt: '皮皮用铅笔指着一块金色长方形，溟月按住另一块',
+    fur: '#cbd1ef', center: [194, 276], eyes: [[236, 263], [288, 269]],
+  },
+  branch: {
+    file: 'question-partners', alt: '溟月指着曲线上的红点，皮皮拉起纸的一角',
+    fur: '#d6dcfb', center: [592, 300], eyes: [[516, 321], [568, 307]],
+  },
+  scratch: {
+    file: 'markup-partners', alt: '溟月用红笔圈出草稿上的错误，皮皮拿放大镜核对',
+    fur: '#ddd4f3', center: [204, 308], eyes: [[240, 317], [301, 325]],
+  },
+  source: {
+    file: 'book-partners', alt: '溟月翻开讲义，皮皮用金色书签标出同一页的重点',
+    fur: '#d6dbf3', center: [583, 294], eyes: [[505, 305], [561, 297]],
+  },
 } as const;
 
-const teachers = {
-  labs:    ['lab-wave',     387, 580, '鲸鱼娘溟月拿着小黑板，带皮皮做实验'],
-  voice:   ['square-tiles', 387, 580, '溟月举起两块金色长方形，请皮皮比一比'],
-  branch:  ['tutor',        484, 760, '溟月扶着教鞭，陪皮皮想问题'],
-  scratch: ['red-pencil',   387, 580, '溟月拿着红铅笔，和皮皮一起检查草稿'],
-  source:  ['cheer-read',   341, 560, '溟月坐在书堆上，和皮皮一起读讲义'],
-} as const satisfies Record<keyof typeof poses, readonly [string, number, number, string]>;
-
 interface Props {
-  id: keyof typeof poses;
+  id: keyof typeof scenes;
   label: string;
-  flipped: boolean;
 }
-const { id, label, flipped } = Astro.props;
-const [file, width, height, fur, eyes] = poses[id];
-const [teacher, teacherWidth, teacherHeight, description] = teachers[id];
-const base = import.meta.env.BASE_URL;
+const { id, label } = Astro.props;
+const { file, alt, fur, center, eyes } = scenes[id];
+const flipped = center[0] < 384;
+const position = (x: number, y: number) => ({ left: x / 768 * 100 + '%', top: y / 512 * 100 + '%' });
 ---
 
 <div class="demo-scene" class:list={{ 'tutor-right': flipped }}>
   <svg aria-hidden="true" viewBox="0 0 320 208"><use href={flipped ? '#grove-1' : '#grove-0'} /></svg>
-  <img class="demo-tutor" src={base + 'mingyue/' + teacher + '.webp'}
-    width={teacherWidth} height={teacherHeight} alt={description}
-    loading="lazy" decoding="async" fetchpriority="low" />
-  {id === 'labs' && (
-    <svg class="tutor-slate" aria-hidden="true" viewBox="0 0 1024 1536" preserveAspectRatio="xMidYMax meet">
-      <!-- Chart coordinates match the slate on the original 1024 × 1536 canvas. -->
-      <path fill="#203930" d="M620 481L973 473V670H630V639L684 609L670 579L622 601Z" />
-      <g>
-        <path class="slate-wave" transform="translate(682 477) scale(.44 .96)" fill="none"
-          stroke="#fff8da" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-      </g>
-      <g hidden transform="translate(690 530)">
-        <rect width="260" height="90" fill="#efb656" />
-        <rect class="slate-positive" height="90" fill="#8cd9ce" />
-      </g>
-      <g hidden>
-        {Array.from({ length: 12 }, (_, i) => (
-          <circle cx={711 + (i % 4) * 69 + (i % 4 === 3 ? 24 : 0)} cy={508 + Math.floor(i / 4) * 68} r="19" />
-        ))}
-        <path d="M896 482V670" stroke="#fff8da" stroke-width="9" />
-      </g>
-    </svg>
-  )}
-  <button type="button" class="demo-buddy" disabled aria-pressed="false"
-    aria-controls={'hint-' + id} aria-label={'皮皮的提示 · ' + label}>
-    <span class="buddy-body" aria-hidden="true" style={{ '--fur': fur }}>
-      <img src={base + 'pipi/pipi-' + file + '.webp'} width={width} height={height} alt=""
-        draggable="false" loading="lazy" decoding="async" fetchpriority="low" />
-      {eyes.map(([x, y]) => (
-        <span class="buddy-eye" style={{ left: x / width * 100 + '%', top: y / height * 100 + '%' }}></span>
-      ))}
-    </span>
-    <svg class="buddy-stars" viewBox="0 0 160 160" aria-hidden="true">
-      <path d="M14 19Q15 32 26 33Q15 34 14 47Q13 34 2 33Q13 32 14 19Z"/>
-      <path d="M38 4Q39 13 46 14Q39 15 38 24Q37 15 30 14Q37 13 38 4Z"/>
-      <path d="M151 72Q152 82 160 83Q152 84 151 94Q150 84 142 83Q150 82 151 72Z"/>
-    </svg>
-    <BuddyBubble />
-  </button>
+  <div class="demo-art" style={{ '--fur': fur }}>
+    <img class="demo-tutor" src={import.meta.env.BASE_URL + 'mingyue/' + file + '.webp'}
+      width="768" height="512" alt={alt} loading="lazy" decoding="async" fetchpriority="low" />
+    {id === 'labs' && (
+      <svg class="tutor-slate" aria-hidden="true" viewBox="0 0 768 512">
+        <!-- The writing surface spans (196, 344) to (605, 486) in lab-partners. -->
+        <g transform="translate(224 360) scale(.55)">
+          <path class="slate-wave" fill="none" stroke="#fff8da" stroke-width="18"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g hidden transform="translate(244 373) scale(1.2)">
+          <rect width="260" height="70" fill="#efb656" />
+          <rect class="slate-positive" height="70" fill="#8cd9ce" />
+        </g>
+        <g hidden>
+          {Array.from({ length: 12 }, (_, i) => (
+            <circle cx={286 + (i % 4) * 68 + (i % 4 === 3 ? 26 : 0)} cy={372 + Math.floor(i / 4) * 43} r="15" />
+          ))}
+          <path d="M467 357V473" stroke="#fff8da" stroke-width="8" />
+        </g>
+      </svg>
+    )}
+    <button type="button" class="demo-buddy" style={position(center[0], center[1])} disabled aria-pressed="false"
+      aria-controls={'hint-' + id} aria-label={'皮皮的提示 · ' + label}>
+      <svg class="buddy-stars" viewBox="0 0 160 160" aria-hidden="true">
+        <path d="M14 19Q15 32 26 33Q15 34 14 47Q13 34 2 33Q13 32 14 19Z"/>
+        <path d="M38 4Q39 13 46 14Q39 15 38 24Q37 15 30 14Q37 13 38 4Z"/>
+        <path d="M151 72Q152 82 160 83Q152 84 151 94Q150 84 142 83Q150 82 151 72Z"/>
+      </svg>
+      <BuddyBubble />
+    </button>
+    {eyes.map(([x, y]) => (
+      <span class="buddy-eye" aria-hidden="true" style={position(x, y)}></span>
+    ))}
+  </div>
 </div>
