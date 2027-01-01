@@ -202,7 +202,7 @@
   width: min(1040px, 100vw);
   max-width: none;
   max-height: 98svh;
-  padding: clamp(16px, 3vw, 36px);
+  padding: clamp(12px, 2svh, 20px) clamp(16px, 3vw, 36px);
   color: var(--ink);
   background: var(--canvas);
   border: 0;
@@ -223,7 +223,8 @@ html:has(#theater[open]) {
   overflow: hidden;
 }
 #theater #plot {
-  max-height: clamp(200px, calc(100svh - 362px), 560px);
+  margin-block: 8px 4px;
+  max-height: clamp(200px, calc(98svh - 360px), 560px);
   max-width: 100%;
 }
 #theater #expand {
@@ -275,6 +276,9 @@ html:has(#theater[open]) {
   }
   #theater {
     padding: 8px;
+  }
+  #theater .exercise {
+    margin-top: 0;
   }
   #theater #plot {
     max-height: 60svh;
