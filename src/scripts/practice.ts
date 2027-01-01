@@ -45,6 +45,10 @@ export function mountPractice() {
         button.querySelector('i')!.textContent = correct ? '✓' : '×';
         if (!correct) {
           button.classList.add('wrong');
+          if (usedHint) {
+            hint.disabled = false;
+            hint.querySelector('span')!.textContent = '再看提示';
+          }
           reason.textContent = usedHint ? '已看提示并试错' : '试过其他选项';
           status.textContent = '再算一次。试错后答对，原题仍待独立完成。';
           buttons.find(b => !b.disabled)!.focus({ preventScroll: true });
