@@ -8,15 +8,37 @@ export const variants = [
     choices: [4, 8, 6], answer: 6, hint: '从宽 2、高 4 的矩形面积里减去上方三角形的面积。' },
 ];
 
-export function sketch({ start, end, f }: typeof variants[number]) {
-  const left = 26 + 200 * start / end;
-  const height = 120 / Math.max(f(start), f(end));
-  const line = Array.from({ length: 61 }, (_, i) => {
-    const x = end * i / 60;
-    return (26 + 200 * i / 60).toFixed(1) + ' ' + (163 - height * f(x)).toFixed(1);
-  });
-  const trace = line.slice(60 * start / end).join(' L');
-  return { left, rightY: 163 - height * f(end), curve: 'M' + line.join(' L'), area: 'M' + left + ' 163 L' + trace + ' V163Z' };
+type Variant = typeof variants[number];
+
+export function integral({ start, end, formula }: Variant) {
+  return `∫${'₀₁'[start]}${'⁰¹²³'[end]} ${formula} dx`;
+}
+
+// The descending line occupies the top left, so reserve space beside it for the
+// expression. Only the x scale changes. Tick labels and strokes stay full size.
+export function sketch({ start, end, f }: Variant) {
+  const descending = f(0) > f(end);
+  const origin = descending ? 237 : 45;
+  const x = (v: number) => origin + (435 - origin) * v / end;
+  const y = (v: number) => 239 - 186 * f(v) / Math.max(f(0), f(end));
+  const point = (v: number) => ({ x: x(v), y: y(v), label: v, height: f(v) });
+  const ticks = Array.from({ length: end + 1 }, (_, i) => point(i));
+
+  // A quadratic Bézier with this midpoint is exact for each preset, including
+  // the two straight lines. Reuse the same curve for the shaded interval.
+  function segment(a: number, b: number) {
+    const mid = (a + b) / 2;
+    const controlY = 2 * y(mid) - (y(a) + y(b)) / 2;
+    return `M${x(a)} ${y(a)} Q${x(mid)} ${controlY} ${x(b)} ${y(b)}`;
+  }
+  return {
+    origin, descending, ticks,
+    heights: descending ? [point(0), point(end)] : [point(1), point(end)],
+    curve: segment(0, end),
+    extension: segment(end, end * 1.1),
+    area: segment(start, end) + `V239 H${x(start)}Z`,
+    rightY: y(end),
+  };
 }
 
 // A hint or a wrong choice affects this attempt even if the next click is correct.

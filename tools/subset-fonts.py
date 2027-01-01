@@ -8,7 +8,10 @@ Run from this repository after changing handwriting text:
   python3 tools/subset-fonts.py \
     --lxgw ../dsh-edu/app/assets/fonts/LxgwWenKai-Medium-Subset.ttf \
     --caveat ../dsh-edu/app/assets/fonts/Caveat-Bold.ttf \
-    --mono ../dsh-edu/app/assets/fonts/JetBrainsMono-Regular.ttf
+    --mono ../dsh-edu/app/assets/fonts/JetBrainsMono-Regular.ttf \
+    --serif NotoSerifSC-SemiBold.otf
+
+Heading font: https://github.com/notofonts/noto-cjk/tree/main/Serif/OTF/SimplifiedChinese
 
 Requires: pip install fonttools brotli
 """
@@ -60,8 +63,12 @@ def main() -> None:
     ap.add_argument('--lxgw', required=True)
     ap.add_argument('--caveat', required=True)
     ap.add_argument('--mono', required=True)
+    ap.add_argument('--serif', required=True)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    headline = '换一道题，还能做对吗？上次卡住的还在这里。例拿自己课件试一0123456789'
+    run(a.serif, os.path.join(OUT, 'study-serif.woff2'), headline, 'StudySerif')
+    run(a.lxgw, os.path.join(OUT, 'study-pen.woff2'), headline + '上限改为', 'StudyPen')
     cjk = ''.join(sorted(set(re.findall(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', hand_text()))))
     run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH, 'StudyNotes')
     run(a.caveat, os.path.join(OUT, 'caveat.woff2'), ASCII + MATH)

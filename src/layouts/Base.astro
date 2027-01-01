@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'DSH-EDU · 把课件变成期末分数',
+  title = 'DSH-EDU · 换一道题，还能做对吗？',
   description = '大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。用过提示的题会单独记下来，方便你换道题再试，练到不用提示也能做对。支持 macOS 与 Android。',
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -23,15 +23,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
-    <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141D1A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#112E2A" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(base + 'og.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={base + 'fonts/caveat.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={base + (tools ? 'fonts/caveat.woff2' : 'fonts/study-serif.woff2')} as="font" type="font/woff2" crossorigin />
     {tools && <link rel="preload" href={base + 'fonts/lxgw-hand.woff2'} as="font" type="font/woff2" crossorigin />}
     <script is:inline>
       // Runs before first paint: pick theme and motion tier so nothing flashes.
