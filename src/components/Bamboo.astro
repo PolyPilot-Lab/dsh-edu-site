@@ -1,0 +1,46 @@
+<!-- Shared ink strokes for the margins of the five exercises. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="bamboo-mist" x2="0" y2="1">
+      <stop stop-color="var(--bamboo)" stop-opacity=".27" />
+      <stop offset="1" stop-color="var(--bamboo)" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bamboo-moon" x2=".3" y2="1">
+      <stop stop-color="var(--sun)" />
+      <stop offset="1" stop-color="var(--sun)" stop-opacity=".08" />
+    </linearGradient>
+    <g id="bamboo-spray" fill="currentColor">
+      <path d="M0 0Q27-17 64-15M15-7Q24-17 29-20M36-13Q47-10 53-4"
+        fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M13-7Q23-30 48-39Q36-21 13-7M23-10Q36-6 45 17Q29 2 23-10M32-13Q52-29 71-26Q58-18 32-13M47-9Q69-4 81 14Q56 2 47-9" />
+      <path opacity=".7" d="M45-14Q74-21 94-6Q72-12 45-14M55-14Q79-8 91 5Q70-1 55-14M35-12Q40 5 37 23Q28 5 35-12M19-14Q22-27 18-37Q14-25 19-14" />
+    </g>
+    <g id="bamboo" fill="currentColor">
+      <path d="M33 196Q39 161 42 120L50 121Q45 160 44 196ZM42 117Q45 88 45 57L52 57Q50 88 50 118ZM45 54Q46 38 44 4L49 1L52 54Z" />
+      <path d="M41 118Q45 116 52 120M44 55Q48 53 53 56M49 120Q60 110 65 98M46 56L28 42"
+        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <use href="#bamboo-spray" transform="translate(50 55) rotate(-9) scale(.95)" />
+      <use href="#bamboo-spray" transform="translate(63 101) rotate(-21) scale(.65)" />
+      <use href="#bamboo-spray" transform="translate(47 117) scale(-.48 .68)" />
+    </g>
+    <g id="bamboo-hills">
+      <path fill="url(#bamboo-mist)" d="M8 194Q40 156 69 150L95 129Q104 125 115 136Q145 88 160 105L183 124Q189 129 196 126Q222 103 229 111L257 140Q271 144 281 156L316 192Z"/>
+      <path fill="url(#bamboo-mist)" d="M0 200Q30 182 53 158Q65 146 76 158L91 165L112 154Q122 150 137 159Q182 181 214 161L253 141Q261 136 280 155L297 162L320 194Z"/>
+      <path d="M50 190Q117 184 266 190M36 194H121M228 195H281M180 198H226" stroke="currentColor" stroke-width="1.5" opacity=".4" fill="none" />
+    </g>
+    <g id="grove-0">
+      <circle cx="202" cy="86" r="67" fill="url(#bamboo-moon)" />
+      <use href="#bamboo-hills" />
+      <use href="#bamboo" transform="translate(15 9) rotate(9 44 196) scale(.89)" opacity=".25" />
+      <use href="#bamboo" transform="rotate(-5 40 196)" opacity=".79" />
+      <path d="M222 58q13-6 16 1q5-12 21-11q-16 4-20 16q-7-6-17-6M255 77q6-8 13-3q4-10 13-10q-8 3-12 14q-6-5-14-1" fill="currentColor" opacity=".76" />
+    </g>
+    <g id="grove-1">
+      <circle cx="119" cy="93" r="72" fill="url(#bamboo-moon)" />
+      <use href="#bamboo-hills" transform="translate(320) scale(-1 1)" />
+      <use href="#bamboo" transform="translate(318 4) scale(-1 .96) rotate(8 40 196)" opacity=".67"/>
+      <use href="#bamboo" transform="translate(266 66) scale(-.62 .65) rotate(-10 40 196)" opacity=".33"/>
+      <path d="M30 82q16-9 23 2q5-15 22-15q-16 3-21 20q-11-11-24-7M66 58q7-6 13-1q4-9 14-10q-9 4-13 14q-6-5-14-3" fill="currentColor" opacity=".72" />
+    </g>
+  </defs>
+</svg>

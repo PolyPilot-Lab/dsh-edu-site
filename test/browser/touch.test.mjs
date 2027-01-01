@@ -115,8 +115,8 @@ test('a deliberate tap during playback takes over', async (t) => {
 // consume a subsequent pointer-down, especially on a slower CI compositor.
 async function showTools(t) {
   const p = await home(t, { ...phone, reducedMotion: 'no-preference' });
-  await p.evaluate(() => document.getElementById('demo-stage').scrollIntoView({ block: 'center' }));
-  await p.locator('#tools[data-playback="waiting"]').waitFor();
+  await p.locator('#demo-labs .demo-stage').evaluate((node) => node.scrollIntoView({ block: 'center' }));
+  await p.locator('#demo-labs[data-playback="waiting"]').waitFor();
   return p;
 }
 
@@ -130,13 +130,13 @@ test('dragging a tool slider by touch holds the chosen value until explicit play
   assert.equal(await p.inputValue('#home-fourier'), '11');
   await p.clock.runFor(18000);
   assert.equal(await p.inputValue('#home-fourier'), '11');
-  assert.equal(await p.getAttribute('#tools', 'data-playback'), 'paused');
+  assert.equal(await p.getAttribute('#demo-labs', 'data-playback'), 'paused');
 });
 
 for (const gesture of ['scroll', 'two fingers on the slider', 'zoom on the plot']) {
   test(`${gesture} preserves explicit playback and the current parameter`, async (t) => {
     const p = await showTools(t);
-    await p.tap('#demo-play');
+    await p.tap('#demo-labs .demo-play');
     await p.clock.runFor(1000);
     const terms = await p.inputValue('#home-fourier');
     const swipe = await touchscreen(p);
@@ -149,7 +149,7 @@ for (const gesture of ['scroll', 'two fingers on the slider', 'zoom on the plot'
     if (gesture === 'zoom on the plot') await p.waitForFunction(() => visualViewport.scale > 1);
     if (gesture === 'scroll') await p.waitForFunction((start) => scrollY > start, before);
     assert.equal(await p.inputValue('#home-fourier'), terms);
-    assert.equal(await p.getAttribute('#tools', 'data-playback'), 'playing');
+    assert.equal(await p.getAttribute('#demo-labs', 'data-playback'), 'playing');
     await p.clock.runFor(1500);
     assert.ok(+(await p.inputValue('#home-fourier')) > +terms);
   });
