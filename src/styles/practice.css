@@ -50,7 +50,6 @@
   align-self: end;
 }
 .eyeline,
-.study-actions,
 .download-cta,
 .ledger,
 .ledger > span,
@@ -119,7 +118,10 @@
 }
 .study-actions {
   grid-area: actions;
-  gap: clamp(14px, 1.5vw, 22px);
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  gap: 10px clamp(18px, 2vw, 28px);
   align-self: start;
 }
 .download-cta {
@@ -141,9 +143,92 @@
   box-shadow: 0 4px 14px #283b4530;
 }
 .study-actions span {
+  grid-column: 1 / -1;
   font-size: clamp(12px, 1.03vw, 15px);
   line-height: 1.6;
   color: var(--ink-2);
+}
+#watch-demo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 46px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent);
+}
+#watch-demo:hover,
+#demo-lesson:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+html:has(#client-demo[open]) {
+  overflow: hidden;
+}
+#client-demo {
+  --film-height: calc(100dvh - 92px);
+  width: min(1120px, 96vw, max(300px, var(--film-height) * 16 / 9));
+  max-width: none;
+  max-height: 96dvh;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-md);
+  color-scheme: dark;
+  color: #f1fff7;
+  background: #102b24;
+  box-shadow: 0 24px 72px rgb(1 12 10 / 40%);
+}
+#client-demo::backdrop {
+  background: rgb(3 17 21 / 78%);
+}
+#client-demo form,
+#client-demo button {
+  display: flex;
+  align-items: center;
+}
+#client-demo form {
+  min-height: 60px;
+  padding: 0 4px 0 12px;
+  font-size: 14px;
+}
+#client-demo button {
+  cursor: pointer;
+  flex-shrink: 0;
+  padding-inline: 6px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  color: #9ce7c3;
+}
+#client-demo button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -2px;
+}
+#demo-note {
+  margin: 0;
+  font-size: 12px;
+  color: #bdcec8;
+}
+#demo-lesson {
+  margin-left: auto;
+  font-size: 13px;
+}
+#client-demo video {
+  display: block;
+  width: 100%;
+  max-height: var(--film-height);
+  aspect-ratio: 16 / 9;
+  background: #091d1b;
+}
+#client-demo.tall {
+  width: min(96vw, max(300px, var(--film-height) * 9 / 16));
+}
+#client-demo.tall video {
+  aspect-ratio: 9 / 16;
 }
 .exercise {
   grid-area: exercise;
@@ -550,7 +635,8 @@ dialog small {
     min-height: 49px;
   }
   .study-actions {
-    margin-top: 6px;
+    margin-top: 14px;
+    row-gap: 6px;
   }
   .download-cta {
     min-height: 46px;
@@ -596,7 +682,7 @@ dialog small {
     font-size: 12px;
   }
   .study-actions {
-    gap: 12px;
+    column-gap: 14px;
   }
   .eyeline {
     margin-bottom: 6px;

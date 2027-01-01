@@ -6,6 +6,7 @@ import SharedDesk from './SharedDesk.astro';
 import PracticeGraph from './PracticeGraph.astro';
 import '../styles/practice.css';
 import ToolShowcase from './ToolShowcase.astro';
+const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
 ---
 
 <section id="top" class="practice" aria-labelledby="practice-title">
@@ -22,6 +23,23 @@ import ToolShowcase from './ToolShowcase.astro';
           <path d="M5 16 Q95 0 216 10 Q163 10 78 18" />
         </svg></span></h1>
         <p class="deck">导入课件，让 AI 照着例题出新题。<br/>练到不用提示也能做对。</p>
+      </div>
+
+      <div class="study-actions">
+        <a class="download-cta" href="#download">
+          下载客户端
+          <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M9 1v11m-4-4 4 4 4-4M2 11v5h14v-5"/>
+          </svg>
+        </a>
+        <a id="watch-demo" href={demo + 'wide.mp4'} data-tall={demo + 'tall.mp4'} aria-haspopup="dialog" aria-controls="client-demo">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.65"/>
+            <path d="M10 7.9 16.5 12 10 16.1Z" fill="currentColor"/>
+          </svg>
+          看 42 秒演示
+        </a>
+        <span>macOS · Android　免费开源</span>
       </div>
 
       <article class="exercise" id="practice" aria-label="例 03 · 互动白板和独立复测">
@@ -60,20 +78,26 @@ import ToolShowcase from './ToolShowcase.astro';
           <small>示例课件 · 高等数学 · 第 12 页</small>
         </dialog>
       </article>
-
-      <div class="study-actions">
-        <a class="download-cta" href="#download">
-          下载客户端
-          <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M9 1v11m-4-4 4 4 4-4M2 11v5h14v-5"/>
-          </svg>
-        </a>
-        <span>macOS · Android<br/>免费开源</span>
-      </div>
     </div>
     <div class="footline"><span>高等数学　/　定积分</span><span id="sheet-number">互动白板　/　网页示例</span></div>
   </div>
 </section>
+
+<dialog id="client-demo" aria-labelledby="demo-title" aria-describedby="demo-note">
+  <form method="dialog">
+    <div>
+      <strong id="demo-title">客户端实录 · 傅里叶级数</strong>
+      <p id="demo-note">预设课程 · 后期讲稿与配乐</p>
+    </div>
+    <button type="button" id="demo-lesson">直达板书</button>
+    <button type="submit" aria-label="关闭视频" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M3 3l12 12M3 15 15 3"/>
+      </svg>
+    </button>
+  </form>
+  <video preload="none" playsinline controls aria-label="DSH-EDU 客户端演示，内嵌中文字幕"></video>
+</dialog>
 
 <ToolShowcase />
 
