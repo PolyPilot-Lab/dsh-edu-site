@@ -1,0 +1,57 @@
+---
+const REL = 'https://github.com/PolyPilot-Lab/dsh-edu/releases';
+const V = 'v2.1.0';
+const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
+---
+
+<section class="section closing" id="download">
+  <div class="container">
+    <svg class="emblem" viewBox="18 18 72 72" aria-hidden="true">
+      <defs>
+        <linearGradient id="emBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1F5E7A"></stop>
+          <stop offset="100%" stop-color="#2F8F83"></stop>
+        </linearGradient>
+      </defs>
+      <rect x="18" y="18" width="72" height="72" rx="16" fill="url(#emBg)"></rect>
+      <polygon points="25,44 51.5,50 51.5,79 25,72.5" fill="#FAFDFF"></polygon>
+      <polygon points="56.5,50 83,44 83,72.5 56.5,79" fill="#D6F4EE"></polygon>
+      <polygon points="49,50.5 59,50.5 59,78.5 49,78.5" fill="#FAFDFF" opacity="0.9"></polygon>
+      <polygon class="star" points="54,21.5 58,32 68.5,36 58,40 54,50.5 50,40 39.5,36 50,32" fill="#FFD97D"></polygon>
+    </svg>
+    <header class="sec-head center reveal" style="margin-bottom:0">
+      <p class="eyebrow">AGPL-3.0 开源 · 无广告 · 无虚假指标</p>
+      <h2>把安静还给书桌，<br />把代码交给社区。</h2>
+      <p class="sec-lead">免费下载，源码全部公开。欢迎提 Issue 一起把它做好。</p>
+    </header>
+
+    <div class="dl-grid">
+      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-2.1.0-macos-arm64.zip`}>
+        <b>macOS</b><span>Apple 芯片（arm64）· 约 146 MB</span><span class="go">下载 .zip →</span>
+      </a>
+      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-2.1.0-android-arm64.apk`}>
+        <b>Android</b><span>arm64 侧载 APK · 约 271 MB</span><span class="go">下载 .apk →</span>
+      </a>
+      <a class="dl card reveal" href={GH}>
+        <b>源码 & 全部版本</b><span>GitHub · 校验和 SHA256SUMS</span><span class="go">前往 GitHub →</span>
+      </a>
+    </div>
+
+    <details class="honest card reveal">
+      <summary>使用前你应该知道的 4 件事</summary>
+      <ul>
+        <li>本机运行不等于模型离线：引擎、资料解析、代数校验和学习账本在本机，但讲题、手写批改和语音讲读需要联网，并使用你自己配置的模型 API Key（按所选服务商计费）。</li>
+        <li>Android 版为了在本机私有目录运行内置引擎，只能侧载安装，无法上架应用商店；iOS 需自签，鸿蒙需旁加载。</li>
+        <li>AI 解题和出题可能出错，考试与作业请以课程原文和老师要求为准。</li>
+        <li>DSH-EDU 是基于 DSH Go 与 DeepSeek Harness 的开源社区教育项目，与 DeepSeek 没有官方关联。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <span>© 2027 DSH-EDU · <a href={`${GH}/blob/main/LICENSE`}>AGPL-3.0</a></span>
+    <span>基于 <a href="https://github.com/ccch1mneyyy/dsh-go">DSH Go</a> 与 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> · 字体：霞鹜文楷、Caveat、JetBrains Mono（SIL OFL 1.1）</span>
+  </div>
+</footer>

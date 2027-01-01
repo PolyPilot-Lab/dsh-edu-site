@@ -1,0 +1,150 @@
+---
+import { A, B0, BMIN, BMAX, INTRO_WORDS, area, curvePath, areaPath, fmt, fx, lassoPath, notePosition, sx, sy } from '../lib/curve';
+
+const val = area(A, B0);
+const px = sx(B0);
+const py = sy(fx(B0));
+const note = notePosition(B0);
+const curve = curvePath();
+const INTEGRAL = 'M114 42 C104 30 90 38 92 58 L98 106 C101 128 86 134 74 122';
+const pct = ((B0 - BMIN) / (BMAX - BMIN)) * 100;
+const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
+---
+
+<section class="hero" id="top">
+  <canvas class="hero-dots" aria-hidden="true"></canvas>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot"></span>AGPL-3.0 开源 · 个人学伴</p>
+      <h1 class="hero-title">
+        <span class="line">在白板上</span>
+        <span class="line">边画边讲，</span>
+        <span class="line">直到你<em class="brush"><span class="brush-bg"></span><span class="hand-zh">真懂</span></em>。</span>
+      </h1>
+      <p class="lead">
+        DSH-EDU 把一道题讲成一块活的白板：一笔一画写给你看，声音和笔迹逐词同步，参数可以亲手拖动，最后用闭卷复测确认你真的会了。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download">下载客户端 <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href={GH}>GitHub 源码</a>
+      </div>
+      <p class="meta">v2.1.0 · macOS arm64 · Android arm64 · 免费开源</p>
+    </div>
+
+    <div class="board-wrap">
+      <div class="bloom" id="heroBloom" aria-hidden="true"></div>
+      <figure class="board" id="heroBoard" aria-label="互动白板演示：定积分的几何意义">
+        <header class="board-bar">
+          <span class="chip"><span class="dot live"></span><span class="theme-light-only">暖白板</span><span class="theme-dark-only">深黑板</span></span>
+          <span class="board-title">定积分的几何意义</span>
+          <button class="icon-btn" type="button" id="heroReplay" aria-label="重播讲解">↻ 重播</button>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="切换板面">
+            <span class="theme-light-only">☾</span><span class="theme-dark-only">☀</span>
+          </button>
+        </header>
+
+        <svg class="board-svg" viewBox="0 0 640 440" role="img" aria-labelledby="boardDesc">
+          <desc id="boardDesc">手写公式：f(x) 从 a 到 b 的定积分，以及曲线下方的面积。拖动滑杆改变上限 b。</desc>
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="stop-a"></stop>
+              <stop offset="1" class="stop-b"></stop>
+            </linearGradient>
+            <pattern id="boardGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" class="grid-line"></path>
+            </pattern>
+            <clipPath id="wipeClip"><rect id="wipeRect" x="118" y="30" width="460" height="110"></rect></clipPath>
+            <clipPath id="areaClip"><rect id="areaRect" x="0" y="0" width="640" height="440"></rect></clipPath>
+          </defs>
+
+          <rect width="640" height="440" fill="url(#boardGrid)"></rect>
+
+          <g class="pencil" aria-hidden="true">
+            <path d={INTEGRAL}></path>
+            <path d={curve}></path>
+            <text x="126" y="106" font-size="48" class="hand">f(x) dx = {fmt(val)}</text>
+          </g>
+
+          <g class="axes" aria-hidden="true">
+            <line x1="50" y1="392" x2="618" y2="392"></line>
+            <path d="M610 386 L620 392 L610 398"></path>
+            <line x1="64" y1="404" x2="64" y2="172"></line>
+            <path d="M58 180 L64 170 L70 180"></path>
+            <text class="axis-label" x="596" y="420">x</text>
+            <text class="axis-label" x="40" y="190">y</text>
+            <text class="axis-label" x={sx(A) - 5} y="420">a</text>
+            <text class="axis-label" id="bLabel" x={px - 5} y="420">b</text>
+          </g>
+
+          <g clip-path="url(#areaClip)">
+            <path class="area" id="areaPath" data-ink d={areaPath(A, B0)}></path>
+          </g>
+          <line class="guide" x1={sx(A)} y1={sy(0)} x2={sx(A)} y2={sy(fx(A))}></line>
+          <line class="guide" id="guideB" data-ink x1={px} y1={sy(0)} x2={px} y2={py}></line>
+          <path class="curve" id="curvePath" data-ink d={curve}></path>
+
+          <g class="formula">
+            <path class="stroke-formula" id="integralPath" data-ink d={INTEGRAL}></path>
+            <text class="formula-text" id="limB" data-ink x="112" y="40" font-size="26">b</text>
+            <text class="formula-text" id="limA" data-ink x="60" y="142" font-size="26">a</text>
+            <g clip-path="url(#wipeClip)">
+              <text class="formula-text" id="formulaText" data-ink x="126" y="106" font-size="48"
+                >f(x) dx = <tspan id="valText">{fmt(val)}</tspan></text
+              >
+            </g>
+          </g>
+
+          <circle class="pt" id="pt" data-ink cx={px} cy={py} r="6.5"></circle>
+          <path class="lasso" id="lasso" data-ink d={lassoPath(px, py)}></path>
+          <!-- hand -->
+<g id="note" data-ink transform={`translate(${note.x} ${note.y})`}>
+            <rect class="note-box" width="166" height="38" rx="12"></rect>
+            <text class="note-text" x="14" y="26">高度 = 面积增速</text>
+          </g>
+<!-- /hand -->
+
+          <g class="sparks" id="sparks" aria-hidden="true"></g>
+          <g class="nib" id="nib" opacity="0" aria-hidden="true">
+            <path class="nib-body" d="M5 -13 L30 -70 Q34 -76 40 -72 L42 -70 Q44 -65 42 -61 L13 -8 Z"></path>
+            <path class="nib-cap" d="M30 -70 Q34 -76 40 -72 L42 -70 Q44 -65 42 -61 L38 -63 L33 -67 Z"></path>
+            <path class="nib-tip" d="M0 0 L5 -13 L13 -8 Z"></path>
+          </g>
+        </svg>
+
+        <div class="board-controls" id="heroControls">
+          <label for="bSlider">上限 b</label>
+          <input
+            class="range"
+            id="bSlider"
+            type="range"
+            min={BMIN}
+            max={BMAX}
+            step="0.01"
+            value={B0}
+            style={`--p:${pct}%`}
+            aria-label="拖动改变积分上限 b"
+          />
+          <span class="readout mono" id="areaReadout">面积 {fmt(val)}</span>
+          <span class="readout red mono" id="fbReadout">f(b) {fmt(fx(B0))}</span>
+        </div>
+
+        <p class="words" id="heroWords" aria-live="polite">
+          <span class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          {INTRO_WORDS.map((w, i) => <span class="w" data-i={i}>{w}</span>)}
+        </p>
+      </figure>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#branch">向下滚动，追问一步 ↓</a>
+</section>
+
+<script>
+  import { mountHero } from '../scripts/hero';
+  import { mountDeskDots } from '../scripts/dots';
+  mountHero();
+  mountDeskDots(document.querySelector<HTMLCanvasElement>('.hero-dots')!, document.querySelector<HTMLElement>('.hero')!);
+</script>

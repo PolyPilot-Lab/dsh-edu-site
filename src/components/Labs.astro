@@ -1,0 +1,81 @@
+<section class="section alt" id="labs">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow">04 / 全学科可动实验 · 先猜后看</p>
+      <h2>听十遍定义，<br />不如亲手拉一次参数。</h2>
+      <p class="sec-lead">白板上的实验是真能动的。动手之前先猜一下，再看结果，直觉错在哪里一眼就知道。</p>
+    </header>
+
+    <div class="lab card reveal">
+      <div class="lab-tabs" role="tablist" aria-label="实验">
+        <button class="lab-tab" role="tab" aria-selected="true" aria-controls="lab-fourier" id="tab-fourier">
+          <b>傅里叶合成</b><span>正弦波叠出方波</span>
+        </button>
+        <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-bayes" id="tab-bayes">
+          <b>贝叶斯面积</b><span>阳性就一定患病吗</span>
+        </button>
+        <button class="lab-tab" role="tab" aria-selected="false" aria-controls="lab-matrix" id="tab-matrix">
+          <b>高斯消元</b><span>一步步化成 RREF</span>
+        </button>
+        <p class="lab-more">还有：任意表达式微积分与 6 阶泰勒展开、奈奎斯特采样混叠、滑动卷积、正态 / 二项 / 泊松分布、概念图谱、遮挡填空、切线与向量变换……</p>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-fourier" aria-labelledby="tab-fourier">
+        <div class="lab-head">
+          <h3>奇次谐波叠加</h3>
+          <span class="predict">先猜：叠到 15 项，尖角处的过冲会消失吗？</span>
+        </div>
+        <canvas id="fourierCanvas" aria-label="傅里叶级数逼近方波"></canvas>
+        <div class="lab-ctrl">
+          <label for="fourierN">谐波项数</label>
+          <input class="range" id="fourierN" type="range" min="1" max="15" step="1" value="3" style="--p:14%" />
+          <span class="readout mono" id="fourierOut">N = 3</span>
+        </div>
+        <p class="lab-note" id="fourierNote">项数越多越接近方波，但跳变处总会多冲出约 9%，这就是吉布斯现象。</p>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-bayes" aria-labelledby="tab-bayes" hidden>
+        <div class="lab-head">
+          <h3>检测阳性后，真患病的概率</h3>
+          <span class="predict">先猜：准确率 95% 的检测报阳性，患病概率有多大？</span>
+        </div>
+        <div class="bayes">
+          <div class="bayes-box" id="bayesBox" aria-hidden="true">
+            <div class="bayes-col" id="bSick"><div class="b-tp" id="bTP"></div><div class="b-fn" id="bFN"></div></div>
+            <div class="bayes-col" id="bWell"><div class="b-fp" id="bFP"></div><div class="b-tn" id="bTN"></div></div>
+          </div>
+          <div class="bayes-out">
+            <div><div class="big-num mono" id="bayesPost">16.1%</div><p class="lab-note">P(患病 | 阳性)：红色 ÷（红色 + 橙色）</p></div>
+            <div class="lab-ctrl"><label for="bPrev">患病率</label><input class="range" id="bPrev" type="range" min="0.5" max="50" step="0.5" value="1" /><span class="readout mono" id="bPrevOut">1%</span></div>
+            <div class="lab-ctrl"><label for="bSens">灵敏度</label><input class="range" id="bSens" type="range" min="50" max="99.5" step="0.5" value="95" /><span class="readout mono" id="bSensOut">95%</span></div>
+            <div class="lab-ctrl"><label for="bSpec">特异度</label><input class="range" id="bSpec" type="range" min="50" max="99.5" step="0.5" value="95" /><span class="readout mono" id="bSpecOut">95%</span></div>
+            <div class="legend"><span><i style="background:var(--red)"></i>患病且阳性</span><span><i style="background:var(--amber)"></i>健康但阳性</span><span><i style="background:color-mix(in srgb,var(--red) 30%,var(--card))"></i>患病但阴性</span><span><i style="background:var(--surface-high)"></i>健康且阴性</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-panel" role="tabpanel" id="lab-matrix" aria-labelledby="tab-matrix" hidden>
+        <div class="lab-head">
+          <h3>增广矩阵 → 行最简形</h3>
+          <span class="predict">先猜：x、y、z 分别是多少？</span>
+        </div>
+        <div class="matrix-wrap">
+          <div class="matrix" id="matrix" aria-live="polite"></div>
+          <div class="matrix-steps">
+            <div class="op" id="matrixOp">初始方程组</div>
+            <div class="step-btns">
+              <button type="button" id="matrixPrev">上一步</button>
+              <button type="button" class="primary" id="matrixNext">下一步 →</button>
+            </div>
+            <p class="lab-note" id="matrixNote">每一步只做一种行变换，高亮的是这一步改动的行和主元。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountLabs } from '../scripts/labs';
+  mountLabs();
+</script>
