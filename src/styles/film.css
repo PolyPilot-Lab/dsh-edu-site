@@ -86,9 +86,45 @@ html:has(#client-demo[open]) {
   font-size: 12px;
   color: var(--mist);
 }
-#demo-lesson {
-  margin-left: auto;
+#client-demo form > div {
+  margin-right: auto;
+}
+#demo-lesson,
+#demo-try {
   font-size: 13px;
+}
+#client-demo #demo-try {
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--surface-high);
+}
+#client-demo #demo-try:is(:hover, .ready, [aria-expanded='true']) {
+  color: var(--night);
+  background: var(--moon);
+}
+#film-lab {
+  container-type: inline-size;
+  padding: 0 clamp(16px, 4vw, 52px) 16px;
+  background: var(--canvas);
+}
+#film-lab h3 {
+  margin: 0;
+  padding: 18px 0;
+  font-size: clamp(16px, 3.4cqi, 22px);
+}
+#film-lab .home-grid {
+  height: clamp(118px, 46dvh, 340px);
+}
+#film-lab .demo-range {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-height: 450px) {
+  #film-lab h3 {
+    display: none;
+  }
+  #film-lab .home-grid {
+    height: max(94px, 100dvh - 208px);
+  }
 }
 #client-demo video {
   display: block;

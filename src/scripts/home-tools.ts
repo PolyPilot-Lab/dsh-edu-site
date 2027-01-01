@@ -199,10 +199,10 @@ export function mountHomeTools() {
       }
       tick(last);
     }
-    function hold() {
+    function hold(control = slider) {
       rotateLabs = false;
-      held.add(slider);
-      schedule();
+      held.add(control);
+      if (control === slider) schedule();
     }
     function showHint(open: boolean) {
       teacher.hidden = open;
@@ -268,8 +268,9 @@ export function mountHomeTools() {
     stage.addEventListener('pointerup', resolve);
     stage.addEventListener('pointercancel', resolve);
     stage.addEventListener('lostpointercapture', resolve);
-    stage.addEventListener('input', (event) => {
-      if (event.target === slider) hold();
+    stage.addEventListener('input', ({ target }) => {
+      // The film can return an edited Fourier slider to an inactive tab.
+      if (target instanceof HTMLInputElement && sliders.includes(target)) hold(target);
     });
     // Home, End or an arrow at a limit may not emit input. Still honour the key.
     stage.addEventListener('keydown', (event) => {
@@ -283,7 +284,7 @@ export function mountHomeTools() {
       // Do not replace the selected experiment under a keyboard user's focus.
       if (target.matches('[role="tab"]')) rotateLabs = false;
     });
-    stage.querySelector('summary')?.addEventListener('click', hold);
+    stage.querySelector('summary')?.addEventListener('click', () => hold());
     const player = { row, stage, schedule, stop, scrub, waitForIdle };
     schedule();
     return player;

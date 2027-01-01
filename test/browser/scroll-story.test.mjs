@@ -159,3 +159,22 @@ test('the first scroll into an unplayed scene from below still reveals the later
   await seek(page, 'voice', 0.1);
   assert.equal(await page.inputValue('#home-voice-step'), '1');
 });
+
+test('a Fourier adjustment in the film survives scrolling even when another lab was selected', async (t) => {
+  const page = await home(t, motion);
+  await seek(page, 'labs', 0.2);
+  await page.click('#home-tab-bayes');
+  await page.click('#watch-demo');
+  await page.click('#demo-try');
+  await page.press('#home-fourier', 'Home');
+  await page.press('#home-fourier', 'ArrowRight');
+  await page.keyboard.press('Escape');
+  await page.locator('#home-panel-fourier #home-fourier').waitFor({ state: 'attached' });
+  assert.equal(await page.getAttribute('#home-tab-bayes', 'aria-selected'), 'true');
+  await seek(page, 'labs', 0.1);
+  await page.click('#home-tab-fourier');
+  assert.equal(await page.inputValue('#home-fourier'), '2');
+  await seek(page, 'labs', 0.85);
+  await page.clock.runFor(4000);
+  assert.equal(await page.inputValue('#home-fourier'), '2');
+});
