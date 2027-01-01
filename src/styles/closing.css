@@ -1,11 +1,14 @@
 .closing {
   padding: clamp(56px, 8vw, 112px) 0;
-  --ink-2: #c3ddd2;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  --ink-2: #d7e6f2;
   --hairline: #ffffff3b;
   --accent: #ffda71;
   --amber-text: #ffda71;
   color: #fffced;
-  background: radial-gradient(ellipse at 24% 65%, #13544a, transparent 64%), #072b26;
+  background: #061c32;
 }
 .download-grid {
   display: grid;
@@ -81,7 +84,7 @@
 .download-links {
   flex-wrap: wrap;
   gap: 0 22px;
-  margin: 8px 0;
+  margin: 14px 0;
   color: var(--accent);
   font-size: 14px;
 }
@@ -92,7 +95,7 @@
   text-decoration: none;
 }
 .dl:hover .download-action,
-.download-links a:hover,
+.download-links a:not(.github):hover,
 .footer a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

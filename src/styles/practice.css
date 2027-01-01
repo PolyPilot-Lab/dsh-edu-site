@@ -23,19 +23,7 @@
   isolation: isolate;
   overflow: clip;
   padding-top: 66px;
-  background:
-    radial-gradient(ellipse at 73% 40%, #25877593, transparent 48%),
-    radial-gradient(ellipse at 22% 10%, #21665852, transparent 60%),
-    linear-gradient(145deg, #092f28, #062f2a 62%, #011c1b);
-}
-.practice::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: .09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.92' d='M0 0h164v164H0z'/%3E%3C/svg%3E");
+  background: #061c32;
 }
 .study-grid {
   display: grid;
@@ -89,7 +77,7 @@
   width: 1.36em;
 }
 .study-copy .eyeline {
-  color: #9de6ca;
+  color: #a2f6ce;
   font-size: clamp(15px, 1.35vw, 19px);
   margin-bottom: 1.18em;
 }
@@ -107,7 +95,7 @@
 }
 .finals {
   position: relative;
-  color: var(--sunlight);
+  color: #a2f6ce;
 }
 .finals svg {
   position: absolute;
@@ -164,17 +152,17 @@
   gap: 12px clamp(20px, 2.2vw, 36px);
   align-self: start;
 }
-.download-cta, #watch-demo {
+.download-cta, .study-actions .github {
+  min-height: clamp(48px, 4.2vw, 60px);
   font-size: clamp(15px, 1.33vw, 19px);
   font-weight: 600;
   text-decoration: none;
 }
 .download-cta {
-  min-height: clamp(48px, 4.2vw, 60px);
   padding: 0 clamp(20px, 2.1vw, 32px);
   border-radius: 99px;
   background: var(--sunlight);
-  color: #0b3127;
+  color: #051b30;
   gap: .78em;
   transition: transform .2s, box-shadow .2s;
 }
@@ -185,88 +173,9 @@
 .platforms, .study-actions .star-link { grid-column: 1 / -1; }
 .platforms {
   font-size: clamp(13px, 1.1vw, 15px);
-  color: #c3dbd4;
+  color: #d8e6f2;
 }
 .study-actions .star-link { margin-top: .25em; }
-#watch-demo {
-  display: flex;
-  align-items: center;
-  gap: .5em;
-  min-height: 46px;
-}
-#watch-demo svg { width: 1.5em; height: auto; }
-#watch-demo:hover,
-#demo-lesson:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
-}
-html:has(#client-demo[open]) {
-  overflow: hidden;
-}
-#client-demo {
-  --film-height: calc(100dvh - 92px);
-  width: min(1120px, 96vw, max(300px, var(--film-height) * 16 / 9));
-  max-width: none;
-  max-height: 96dvh;
-  padding: 0;
-  border: none;
-  border-radius: var(--r-md);
-  color-scheme: dark;
-  color: #f1fff7;
-  background: #102b24;
-  box-shadow: 0 24px 72px rgb(1 12 10 / 40%);
-}
-#client-demo::backdrop {
-  background: rgb(3 17 21 / 78%);
-}
-#client-demo form,
-#client-demo button {
-  display: flex;
-  align-items: center;
-}
-#client-demo form {
-  min-height: 60px;
-  padding: 0 4px 0 12px;
-  font-size: 14px;
-}
-#client-demo button {
-  cursor: pointer;
-  flex-shrink: 0;
-  padding-inline: 6px;
-  white-space: nowrap;
-  background: none;
-  border: 0;
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-  color: #9ce7c3;
-}
-#client-demo button:focus-visible {
-  outline-color: currentColor;
-  outline-offset: -2px;
-}
-#demo-note {
-  margin: 0;
-  font-size: 12px;
-  color: #bdcec8;
-}
-#demo-lesson {
-  margin-left: auto;
-  font-size: 13px;
-}
-#client-demo video {
-  display: block;
-  width: 100%;
-  max-height: var(--film-height);
-  aspect-ratio: 16 / 9;
-  background: #091d1b;
-}
-#client-demo.tall {
-  width: min(96vw, max(300px, var(--film-height) * 9 / 16));
-}
-#client-demo.tall video {
-  aspect-ratio: 9 / 16;
-}
 .exercise {
   grid-area: exercise;
   align-self: center;
@@ -330,6 +239,7 @@ html:has(#client-demo[open]) {
   width: clamp(25px, 36%, 36px);
 }
 .desk-line {
+  text-shadow: 0 1px 8px #021525;
   font-size: clamp(14px, 1.32vw, 19px);
   line-height: 1.55;
   text-wrap: pretty;
@@ -479,7 +389,7 @@ html:has(#client-demo[open]) {
 .footline {
   min-height: 58px;
   font-size: 14px;
-  color: #c3dbd4;
+  color: #d8e6f2;
   letter-spacing: .055em;
 }
 .footline a {
@@ -552,7 +462,7 @@ dialog small {
   .study-actions { justify-content: center; margin-top: 16px; row-gap: 4px; }
   .platforms, .study-actions .star-link { justify-self: center; }
   .study-actions .star-link { margin-top: 0; }
-  .download-cta { min-height: 45px; }
+  .download-cta, .study-actions .github { min-height: 45px; }
   .shared-desk { padding-inline: 2% 0; gap: 4%; }
   .desk-art { width: max(104px, 34%); }
   .desk-line { font-size: clamp(13px, 3.8vw, 16px); line-height: 1.42; }
@@ -580,25 +490,9 @@ dialog small {
   .ask { font-size: 14px; }
   .study-copy .deck { font-size: 13px; }
   .ledger button { font-size: 12px; }
-  .study-actions { column-gap: 14px; }
+  .study-actions { column-gap: 10px; }
+  .study-actions :is(.github, .download-cta) { padding-inline: 15px; }
   .practice-book .example { font-size: 1em; }
   .practice-book .transport button { min-width: 38px; }
   .practice-book #play { min-width: 48px; }
-}
-
-/* The page moves below a receding chalk layer. Controls keep their true hit boxes. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :root:is([data-motion-tier='2'],[data-motion-tier='3']) .practice {
-      view-timeline-name: --cover;
-    }
-    :root:is([data-motion-tier='2'],[data-motion-tier='3']) .practice .waves {
-      animation: drift linear both;
-      animation-timeline: --cover;
-      animation-range: exit 0% exit 100%;
-    }
-  }
-}
-@keyframes drift {
-  to { transform: translateY(48%) scaleX(1.22); }
 }

@@ -9,6 +9,9 @@ adapted from PolyPilot-Lab/dsh-edu v2.1.0, commit
 91780b8833f3a411daddc79dd32ddb3bbb5ee1ec, app/lib/ui/board/
 (edu_board_stroke_font.dart and edu_board_labs.dart), under AGPL-3.0.
 The DSH-EDU emblem and cover artwork follow the same license.
+public/demo/fourier.webp is a still from the DSH-EDU v0.5.0-alpha
+Fourier demonstration. The bamboo backgrounds in public/art/ were
+generated for this site with OpenAI ImageGen.
 The DSH-EDU application is derived from DSH Go by ccch1mneyyy and uses
 DeepSeek Harness. This community project is not affiliated with DeepSeek.
 

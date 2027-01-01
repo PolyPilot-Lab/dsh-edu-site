@@ -1,5 +1,7 @@
 ---
 import release from '../data/release.json';
+import Moonlight from './Moonlight.astro';
+import GitHubButton from './GitHubButton.astro';
 import StarLink from './StarLink.astro';
 import '../styles/closing.css';
 
@@ -17,6 +19,7 @@ const installers = [
 ---
 
 <section id="download" class="closing" aria-labelledby="download-title">
+  <Moonlight />
   <div class="container download-grid">
     <header>
       <p class="download-edition">
@@ -51,7 +54,7 @@ const installers = [
         <a href={release.checksums.url}>SHA-256 校验</a>
         <a href={release.notes}>本版更新</a>
         <a href={`${GH}/releases`}>全部版本</a>
-        <a href={GH}>GitHub 源码</a>
+        <GitHubButton />
       </div>
 
       <details class="download-help">

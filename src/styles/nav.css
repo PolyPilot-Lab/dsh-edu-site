@@ -12,7 +12,7 @@
   inset: 0 0 auto;
   z-index: 20;
   color: #fffdf0;
-  background: #072b26eb;
+  background: #061c32e8;
   backdrop-filter: blur(20px);
   box-shadow: 0 1px 0 #e7fff61c;
 }
@@ -58,7 +58,6 @@
 }
 .nav .github {
   gap: 8px;
-  border-radius: 99px;
   box-shadow: inset 0 0 0 1px #ffffff50;
   padding: 0 16px;
   min-height: 38px;
@@ -67,13 +66,13 @@
 .nav .small-download {
   border-radius: 99px;
   background: #fffdec;
-  color: #092d27;
+  color: #051b30;
   padding: 0 18px;
   min-height: 38px;
   margin-left: -12px;
   font-weight: 600;
 }
-.nav .small-download:hover { color: #092d27; background: #ffdb80; }
+.nav .small-download:hover { color: #051b30; background: #ffdb80; }
 .theme-dark-only,
 [data-theme='dark'] .theme-light-only { display: none; }
 [data-theme='dark'] .theme-dark-only { display: block; }
