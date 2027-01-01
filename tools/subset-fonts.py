@@ -17,6 +17,7 @@ Requires: pip install fonttools brotli
 """
 import argparse
 import glob
+import json
 import os
 import re
 
@@ -66,7 +67,9 @@ def main() -> None:
     ap.add_argument('--serif', required=True)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    headline = '换一道题，还能做对吗？上次卡住的还在这里。例拿自己课件试一0123456789'
+    with open(os.path.join(SITE, 'src', 'data', 'headline.json'), encoding='utf-8') as f:
+        slogan = json.load(f)
+    headline = slogan['lead'] + slogan['emphasis'] + '上次卡住的题，还在这里。例拿自己课件试一0123456789'
     run(a.serif, os.path.join(OUT, 'study-serif.woff2'), headline, 'StudySerif')
     run(a.lxgw, os.path.join(OUT, 'study-pen.woff2'), headline + '上限改为', 'StudyPen')
     cjk = ''.join(sorted(set(re.findall(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', hand_text()))))

@@ -1,4 +1,5 @@
 ---
+import headline from '../data/headline.json';
 import { variants, integral } from '../lib/practice';
 import PracticeGraph from './PracticeGraph.astro';
 import '../styles/practice.css';
@@ -15,8 +16,10 @@ const tools = import.meta.env.BASE_URL + 'tools/';
           </svg>
           大学生的 AI 练习册
         </p>
-        <h1 id="practice-title"><span>换一道题，</span><span>还能做对吗？</span></h1>
-        <p class="deck">导入课件，AI 照着例题出新题。<br/>看过提示的题，留到你能独立做对。</p>
+        <h1 id="practice-title"><span>{headline.lead}</span><span class="finals">{headline.emphasis}<svg viewBox="0 0 222 22" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M5 16 Q95 0 216 10 Q163 10 78 18" />
+        </svg></span></h1>
+        <p class="deck">导入课件，让 AI 照着例题出新题。<br/>练到不用提示也能做对。</p>
       </div>
 
       <article class="exercise" id="practice" aria-label="独立复测网页示例">
