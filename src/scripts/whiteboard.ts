@@ -46,6 +46,10 @@ export function mountWhiteboard() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = () => (lab ? 2250 : 3680);
   const markup = mountMarkup(plot, finish);
+  let preview = 0;
+  let timer = 0;
+  let visible = false;
+  const idle = new AbortController();
 
   function playback(label: '暂停' | '继续' | '重播') {
     play.querySelector('span')!.textContent = label;
@@ -93,11 +97,8 @@ export function mountWhiteboard() {
         : `上限从 1 变到 ${value}，面积从 1 增至 ${exact}，多出 ${fmt(b ** 3 - 1)}。`;
   }
 
-  function divide(n: number) {
-    count = n;
+  function drawBars(n: number) {
     const { bars: slices, estimate } = midpoint(upper, n);
-    const measured = fmt(estimate, 4);
-    const exact = fmt(upper ** 3);
     const fragment = document.createDocumentFragment();
     for (const [i, rect] of slices.entries()) {
       const bar = document.createElementNS(plot.namespaceURI, 'rect');
@@ -106,12 +107,55 @@ export function mountWhiteboard() {
       fragment.append(bar);
     }
     bars.replaceChildren(fragment);
+    return fmt(estimate, 4);
+  }
+
+  function divide(n: number) {
+    count = n;
+    const measured = drawBars(n);
+    const exact = fmt(upper ** 3);
     range.value = String(n);
     range.style.setProperty('--progress', ((n - 1) / 31) * 100 + '%');
     range.setAttribute('aria-valuetext', `${n} 段，中点估计 ${measured}`);
     readout.textContent = n + ' 段';
     caption.textContent = `每段取中点的高度。矩形面积之和约 ${measured}，精确值 ${exact}。`;
     title.textContent = `从 0 到 ${upper}，用 ${n} 个中点矩形估计的面积为 ${measured}，精确面积为 ${exact}。`;
+  }
+
+  // Idle subdivisions are an overlay. Leave the worked solution, bound and
+  // slider in place, and schedule only the five actual changes to the drawing.
+  function clearPreview() {
+    clearTimeout(timer);
+    if (!preview) return;
+    preview = 0;
+    bars.replaceChildren();
+    setUpper(upper);
+    playback('重播');
+  }
+  function previewStep() {
+    if (preview === 32) {
+      clearPreview();
+      waitForIdle();
+      return;
+    }
+    preview = preview ? preview * 2 : 2;
+    const measured = drawBars(preview);
+    caption.textContent = `分成 ${preview} 段，取中点作矩形。面积之和约 ${measured}，精确值 ${fmt(upper ** 3)}。`;
+    holdPreview();
+  }
+  function holdPreview() {
+    playback('暂停');
+    timer = window.setTimeout(previewStep, preview === 32 ? 3000 : 1500);
+  }
+  function waitForIdle() {
+    if (idle.signal.aborted || frame || paused || preview) return;
+    clearTimeout(timer);
+    if (visible && !document.hidden) timer = window.setTimeout(previewStep, 8000);
+  }
+  function checkVisibility() {
+    if (idle.signal.aborted) return;
+    if (!visible || document.hidden) clearPreview();
+    else waitForIdle();
   }
 
   // Reveal individual strokes, never a horizontal mask over a whole line.
@@ -169,6 +213,11 @@ export function mountWhiteboard() {
   // A pointer gesture, navigation or a reduced-motion preference takes over
   // immediately. Finishing never advances the student's chosen b or n.
   function finish() {
+    idle.abort();
+    settle();
+  }
+  function settle() {
+    clearPreview();
     cancelAnimationFrame(frame);
     frame = 0;
     paused = false;
@@ -185,7 +234,8 @@ export function mountWhiteboard() {
     playback('重播');
   }
   function pause() {
-    if (!frame) return;
+    if (!frame && !preview) return;
+    clearTimeout(timer);
     shade(upper);
     cancelAnimationFrame(frame);
     frame = 0;
@@ -193,8 +243,13 @@ export function mountWhiteboard() {
     playback('继续');
   }
   function run() {
+    if (paused && preview) {
+      paused = false;
+      holdPreview();
+      return;
+    }
     if (!paused) {
-      finish();
+      settle();
       markup.reset();
       elapsed = 0;
       if (lab) divide(2);
@@ -215,14 +270,21 @@ export function mountWhiteboard() {
       const previous = elapsed;
       elapsed = Math.max(previous, now - start);
       render(elapsed, previous);
-      if (elapsed >= duration()) finish();
-      else frame = requestAnimationFrame(tick);
+      if (elapsed >= duration()) {
+        settle();
+        waitForIdle();
+      } else frame = requestAnimationFrame(tick);
     }
     tick(performance.now());
   }
 
-  play.addEventListener('click', () => (frame ? pause() : run()));
+  play.addEventListener('click', () => {
+    idle.abort();
+    if (frame || (preview && !paused)) pause();
+    else run();
+  });
   document.addEventListener('visibilitychange', () => {
+    checkVisibility();
     if (document.hidden) pause();
   });
   reduced.addEventListener('change', () => {
@@ -357,6 +419,8 @@ export function mountWhiteboard() {
     collapse();
   });
   expand.addEventListener('click', () => {
+    idle.abort();
+    if (preview) settle();
     if (theater.open) return collapse();
     board.style.height = board.getBoundingClientRect().height + 'px';
     theater.querySelector('.exercise')!.append(lesson);
@@ -366,6 +430,7 @@ export function mountWhiteboard() {
     expand.focus();
   });
   byId('source-question').addEventListener('click', () => {
+    idle.abort();
     pause();
     byId<HTMLDialogElement>('original').showModal();
   });
@@ -375,8 +440,29 @@ export function mountWhiteboard() {
   });
   lesson.querySelector<HTMLElement>('.transport')!.hidden = false;
   lesson.querySelector<HTMLElement>('.lesson-controls')!.hidden = false;
-  const autoplay = lesson.dataset.intro === 'pending' && !reduced.matches && !document.hidden;
+  const autoplay =
+    lesson.dataset.intro === 'pending' &&
+    Number(document.documentElement.dataset.motionTier) >= 2 &&
+    !reduced.matches &&
+    !document.hidden;
   delete lesson.dataset.intro;
+  if (autoplay && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.5;
+        checkVisibility();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(plot);
+    idle.signal.addEventListener('abort', () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    });
+    for (const type of ['pointerdown', 'keydown', 'scroll']) {
+      document.addEventListener(type, waitForIdle, { passive: true, signal: idle.signal });
+    }
+  } else idle.abort();
   if (autoplay) run();
   else setUpper(2);
   return {
