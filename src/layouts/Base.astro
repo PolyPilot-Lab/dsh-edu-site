@@ -6,8 +6,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'DSH-EDU · 合上答案，换一道试试',
-  description = '大学生的开源个人练习册。按科目记录哪些题借过提示，换一道新题独立作答，在本机核验。支持 macOS 与 Android。',
+  title = 'DSH-EDU · 把课件变成期末分数',
+  description = '大学生的开源 AI 练习册。导入课件，让 AI 照着例题出新题。用过提示的题会单独记下来，方便你换道题再试，练到不用提示也能做对。支持 macOS 与 Android。',
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const tools = Astro.url.pathname === base + 'tools/';
