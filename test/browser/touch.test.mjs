@@ -71,7 +71,7 @@ test('pinching the graph does not drag the bound', async (t) => {
   assert.equal(await p.textContent('#equation'), '1.5³ = 3.375');
 });
 
-test('vertical gesture on the expanded slider keeps a red annotation', async (t) => {
+test('vertical gesture on the expanded slider keeps a handwritten annotation', async (t) => {
   const p = await home(t, phone);
   const swipe = await touchscreen(p);
   await p.tap('#expand');

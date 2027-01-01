@@ -1,20 +1,20 @@
 {
-  "tag": "v2.1.0",
-  "prerelease": false,
-  "notes": "https://github.com/PolyPilot-Lab/dsh-edu/releases/tag/v2.1.0",
+  "tag": "v0.6.0-alpha",
+  "prerelease": true,
+  "notes": "https://github.com/PolyPilot-Lab/dsh-edu/releases/tag/v0.6.0-alpha",
   "macos": {
-    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v2.1.0/DSH-EDU-2.1.0-macos-arm64.zip",
-    "bytes": 152957231,
-    "sha256": "d47af1b286ed47865c063c4e58c541fe1dcc3d458565935be77ab48b0ef017e9"
+    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v0.6.0-alpha/DSH-EDU-0.6.0-alpha-macos-arm64.zip",
+    "bytes": 157248560,
+    "sha256": "76e261cb32ba360dfa6bf47006df35da7e894940e9219a6d496a9959104e8d02"
   },
   "android": {
-    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v2.1.0/DSH-EDU-2.1.0-android-arm64.apk",
-    "bytes": 284339679,
-    "sha256": "6f7f7aca58ec114cbcfc7aec41dffd6059cbdc5508546fe4b25cf6005d8942d2"
+    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v0.6.0-alpha/DSH-EDU-0.6.0-alpha-android-arm64.apk",
+    "bytes": 287653073,
+    "sha256": "6e691f139cd0a114f7dcef344042c95772f37ebc316cb8e32d80517e9e0a5ec6"
   },
   "checksums": {
-    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v2.1.0/SHA256SUMS.txt",
-    "bytes": 194,
-    "sha256": "c0bcb2c2876c3b595b6b9816a075e693be08ad4e4c6340cdf60f81a38d00400b"
+    "url": "https://github.com/PolyPilot-Lab/dsh-edu/releases/download/v0.6.0-alpha/SHA256SUMS.txt",
+    "bytes": 206,
+    "sha256": "a8bbc494ed76ce3bb45c36a816c158c09aaf7171fed65ec63cd95c1bd6182616"
   }
 }

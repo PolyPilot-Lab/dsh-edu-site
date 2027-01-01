@@ -1,7 +1,7 @@
 .demo-scene {
   width: min(100%, 306px);
   position: relative;
-  color: var(--bamboo);
+  color: var(--accent);
   margin: 0 auto clamp(16px, 1.8vw, 26px);
   pointer-events: none;
 }
@@ -17,7 +17,7 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(1px 5px 4px rgb(26 63 55 / 12%));
+  filter: drop-shadow(1px 5px 4px rgb(16 44 70 / 12%));
 }
 .tutor-slate {
   position: absolute;
@@ -32,10 +32,12 @@
   transition-property: none;
 }
 .tutor-slate circle {
-  fill: #fff8da;
+  fill: var(--snow);
 }
 .tutor-slate .changed {
-  fill: #efb656;
+  fill: var(--moon);
+  stroke: var(--snow);
+  stroke-width: 4;
 }
 .tutor-slate .zero {
   opacity: 0.22;
@@ -63,15 +65,21 @@
   width: 5.2%;
   height: 10%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
   opacity: 0;
-  background: radial-gradient(closest-side, var(--fur) 87%, transparent);
+}
+/* Cover the last antialiased pixel on small screens without widening the smile. */
+.buddy-eye::before {
+  content: '';
+  position: absolute;
+  inset: -0.75px;
+  background: radial-gradient(closest-side, var(--fur) 77%, transparent);
 }
 .buddy-eye::after {
   content: '';
   position: absolute;
-  inset: 34% 10% 3%;
-  border-top: clamp(1px, 0.24vw, 3px) solid #392f44;
+  inset: 36% 13% 5%;
+  transform: rotate(var(--eye-tilt));
+  border-top: clamp(1px, 0.2vw, 2.5px) solid #392f44;
   border-radius: 50%;
 }
 .buddy-stars {
@@ -80,8 +88,8 @@
   top: 1%;
   left: 0;
   opacity: 0;
-  fill: var(--gold);
-  stroke: var(--amber);
+  fill: var(--moon);
+  stroke: var(--mark);
   stroke-width: 1.2;
 }
 .buddy-bubble {
@@ -89,7 +97,7 @@
   width: clamp(26px, 39%, 46px);
   bottom: 98%;
   right: -10%;
-  fill: var(--field);
+  fill: var(--card);
   stroke: var(--accent);
   stroke-width: 1.75;
   stroke-linecap: round;
@@ -124,7 +132,7 @@ button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble {
   fill: var(--accent);
 }
 button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + path {
-  stroke: var(--field);
+  stroke: var(--card);
 }
 @media (max-width: 840px) {
   .demo-scene {
@@ -179,7 +187,7 @@ button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + pa
 }
 @keyframes buddy-smile {
   0%, 100% { opacity: 0; }
-  12%, 86% { opacity: 1; }
+  4%, 96% { opacity: 1; }
 }
 @keyframes buddy-spark {
   0% { opacity: 0; transform: translateY(5%); }

@@ -25,8 +25,8 @@ const TERMS = [
       <svg class="voice-ink" viewBox="0 0 800 170" aria-hidden="true">
         {TERMS.map((m) => <text class="pencil-text" x={m.x} y="112" font-size="72">{m.t}</text>)}
         {TERMS.map((m) => <text class="v-term" data-at={m.at} x={m.x} y="112" font-size="72">{m.t}</text>)}
-        <path class="v-ring" pathLength="1" data-at="4" d="M470 44 C540 18 630 30 622 92 C616 140 520 146 470 128 C430 112 428 64 482 46 C494 42 506 40 518 40" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
-        <path class="v-wave" pathLength="1" data-at="5" d="M664 142 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" style="stroke:var(--red)" stroke-width="3.5" stroke-linecap="round"></path>
+        <path class="v-ring" pathLength="1" data-at="4" d="M470 44 C540 18 630 30 622 92 C616 140 520 146 470 128 C430 112 428 64 482 46 C494 42 506 40 518 40" fill="none" stroke-width="3.5" stroke-linecap="round"></path>
+        <path class="v-wave" pathLength="1" data-at="5" d="M664 142 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke-width="3.5" stroke-linecap="round"></path>
       </svg>
 
       <p class="voice-words" id="voiceWords">
@@ -54,6 +54,7 @@ const TERMS = [
   }
   .v-ring,
   .v-wave {
+    stroke: var(--mark);
     stroke-dasharray: 1;
     transition: stroke-dashoffset 0.35s var(--ease-ink);
   }

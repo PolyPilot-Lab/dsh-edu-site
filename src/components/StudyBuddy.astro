@@ -1,27 +1,27 @@
 ---
 import BuddyBubble from './BuddyBubble.astro';
 
-// Anchor the controls and eyelids to the shared illustration's 768 × 512 canvas.
+// Each eye uses its pupil center on the 768 × 512 canvas and the surrounding fur color.
 const scenes = {
   labs: {
     file: 'lab-partners', alt: '溟月和皮皮一起扶着实验小黑板，皮皮拿着粉笔',
-    fur: '#dae9df', center: [586, 292], eyes: [[523, 268], [576, 279]],
+    center: [586, 292], eyes: [[521.5, 282.5, '#d9e3d6'], [567, 268.5, '#d4e0d1']],
   },
   voice: {
     file: 'tile-partners', alt: '皮皮用铅笔指着一块金色长方形，溟月按住另一块',
-    fur: '#cbd1ef', center: [194, 276], eyes: [[236, 263], [288, 269]],
+    center: [194, 276], eyes: [[239, 258.5, '#c2c6e8'], [285.5, 280.5, '#bcbfe2']],
   },
   branch: {
     file: 'question-partners', alt: '溟月指着曲线上的红点，皮皮拉起纸的一角',
-    fur: '#d6dcfb', center: [592, 300], eyes: [[516, 321], [568, 307]],
+    center: [592, 300], eyes: [[505, 333.5, '#cbcdee'], [552, 319.5, '#cccbeb']],
   },
   scratch: {
     file: 'markup-partners', alt: '溟月用红笔圈出草稿上的错误，皮皮拿放大镜核对',
-    fur: '#ddd4f3', center: [204, 308], eyes: [[240, 317], [301, 325]],
+    center: [204, 308], eyes: [[228.5, 320, '#d4c7eb'], [283.5, 335.5, '#d3c6e8']],
   },
   source: {
     file: 'book-partners', alt: '溟月翻开讲义，皮皮用金色书签标出同一页的重点',
-    fur: '#d6dbf3', center: [583, 294], eyes: [[505, 305], [561, 297]],
+    center: [583, 294], eyes: [[507, 312.5, '#d2d3ee'], [562, 301, '#ccceea']],
   },
 } as const;
 
@@ -30,32 +30,39 @@ interface Props {
   label: string;
 }
 const { id, label } = Astro.props;
-const { file, alt, fur, center, eyes } = scenes[id];
+const { file, alt, center, eyes } = scenes[id];
+const [[x1, y1], [x2, y2]] = eyes;
+const tilt = Math.atan2(y2 - y1, x2 - x1);
 const flipped = center[0] < 384;
 const position = (x: number, y: number) => ({ left: x / 768 * 100 + '%', top: y / 512 * 100 + '%' });
 ---
 
 <div class="demo-scene" class:list={{ 'tutor-right': flipped }}>
   <svg aria-hidden="true" viewBox="0 0 320 208"><use href={flipped ? '#grove-1' : '#grove-0'} /></svg>
-  <div class="demo-art" style={{ '--fur': fur }}>
+  <div class="demo-art" style={{ '--eye-tilt': tilt + 'rad' }}>
     <img class="demo-tutor" src={import.meta.env.BASE_URL + 'mingyue/' + file + '.webp'}
       width="768" height="512" alt={alt} loading="lazy" decoding="async" fetchpriority="low" />
     {id === 'labs' && (
       <svg class="tutor-slate" aria-hidden="true" viewBox="0 0 768 512">
         <!-- The writing surface spans (196, 344) to (605, 486) in lab-partners. -->
         <g transform="translate(224 360) scale(.55)">
-          <path class="slate-wave" fill="none" stroke="#fff8da" stroke-width="18"
+          <path class="slate-wave" fill="none" stroke="var(--snow)" stroke-width="18"
             stroke-linecap="round" stroke-linejoin="round" />
         </g>
         <g hidden transform="translate(244 373) scale(1.2)">
-          <rect width="260" height="70" fill="#efb656" />
-          <rect class="slate-positive" height="70" fill="#8cd9ce" />
+          <defs>
+            <pattern id="slate-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <path d="M4 0V16" stroke="var(--moon)" stroke-width="8" />
+            </pattern>
+          </defs>
+          <rect width="260" height="70" fill="url(#slate-hatch)" />
+          <rect class="slate-positive" height="70" fill="var(--snow)" />
         </g>
         <g hidden>
           {Array.from({ length: 12 }, (_, i) => (
             <circle cx={286 + (i % 4) * 68 + (i % 4 === 3 ? 26 : 0)} cy={372 + Math.floor(i / 4) * 43} r="15" />
           ))}
-          <path d="M467 357V473" stroke="#fff8da" stroke-width="8" />
+          <path d="M467 357V473" stroke="var(--snow)" stroke-width="8" />
         </g>
       </svg>
     )}
@@ -68,8 +75,8 @@ const position = (x: number, y: number) => ({ left: x / 768 * 100 + '%', top: y 
       </svg>
       <BuddyBubble />
     </button>
-    {eyes.map(([x, y]) => (
-      <span class="buddy-eye" aria-hidden="true" style={position(x, y)}></span>
+    {eyes.map(([x, y, fur]) => (
+      <span class="buddy-eye" aria-hidden="true" style={{ ...position(x, y), '--fur': fur }}></span>
     ))}
   </div>
 </div>

@@ -74,7 +74,7 @@ export function mountWhiteboard(onStep: (step: BoardStep) => void) {
     guide.setAttribute('d', `M0 0V${251 - Y(b)}`);
   }
 
-  // The red point, shaded area, expression and slider always share one bound.
+  // The draggable point, shaded area, expression and slider always share one bound.
   function setUpper(b: number, sweeping = false) {
     upper = b;
     const exact = fmt(b ** 3);
@@ -96,7 +96,7 @@ export function mountWhiteboard(onStep: (step: BoardStep) => void) {
     title.textContent = `3x² 从 0 到 ${value} 的定积分是 ${exact}。`;
     caption.textContent =
       b === 1
-        ? '课件原题的面积是 1。向右拖红点，看看多出多少。'
+        ? '课件原题的面积是 1。向右拖圆点，看看多出多少。'
         : `上限从 1 变到 ${value}，面积从 1 增至 ${exact}，多出 ${fmt(b ** 3 - 1)}。`;
   }
 
@@ -411,7 +411,7 @@ export function mountWhiteboard(onStep: (step: BoardStep) => void) {
     markup.reset();
     board.append(lesson);
     board.style.height = '';
-    expand.setAttribute('aria-label', '展开白板，可用红笔批注');
+    expand.setAttribute('aria-label', '展开白板，可手写批注');
     expand.title = '展开白板';
     expand.focus({ preventScroll: true });
   }

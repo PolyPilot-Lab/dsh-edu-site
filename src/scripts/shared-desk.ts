@@ -6,10 +6,10 @@ export function mountSharedDesk() {
   const cue = document.getElementById('cue')!;
   const reply = document.getElementById('desk-reply')!;
   const lines = {
-    intro: ['先看红点怎么走。', '我来盯着它下面的阴影！'],
-    start: ['记住这块金色的面积。', '把红点往右拖一点试试。'],
-    moving: ['红点下方，哪一块在变？', '我把多出的面积涂了斜线。'],
-    double: [cue.textContent!, '比一比，斜线和金色哪块大？'],
+    intro: ['先看圆点怎么走。', '我来盯着它下面的阴影！'],
+    start: ['记住左边这块的面积。', '把圆点往右拖一点试试。'],
+    moving: ['圆点下方，哪一块在变？', '我把多出的面积涂了斜线。'],
+    double: [cue.textContent!, '比一比，左右两块哪块大？'],
     bars: ['矩形越窄，误差会怎样变？', '看看矩形顶边和曲线的空隙。'],
     trying: ['这次，先自己试试看。', '我先放下笔，等你算完。'],
     solved: ['算对了，要再试一道吗？', '这题做完啦，击个掌！'],

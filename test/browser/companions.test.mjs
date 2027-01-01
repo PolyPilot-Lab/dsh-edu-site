@@ -136,7 +136,25 @@ test('the slate mirrors the selected chart and restores it when switching experi
   assert.equal(await wave.getAttribute('d'), await p.getAttribute('#home-wave', 'd'));
 });
 
-test('both eyes and the speech bubble activate Pipi on alternating sides of each scene', async (t) => {
+// The center of each eyelid should cover a dark pupil, with lighter fur at all four edges.
+async function pupilContrast(eye) {
+  const img = eye.closest('.demo-scene').querySelector('img.demo-tutor');
+  await img.decode();
+  const art = img.getBoundingClientRect();
+  const lid = eye.getBoundingClientRect();
+  const sx = img.naturalWidth / art.width;
+  const sy = img.naturalHeight / art.height;
+  const ctx = new OffscreenCanvas(21, 21).getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, (lid.x - art.x) * sx, (lid.y - art.y) * sy, lid.width * sx, lid.height * sy, 0, 0, 21, 21);
+  // Average small patches so a catchlight or a fraction of a CSS pixel won't decide the result.
+  function light(x, y) {
+    const pixels = ctx.getImageData(x, y, 3, 3).data;
+    return pixels.reduce((sum, value, i) => i % 4 === 3 ? sum : sum + value, 0) / 27;
+  }
+  return Math.min(light(0, 9), light(18, 9), light(9, 0), light(9, 18)) - light(9, 9);
+}
+
+test('Pipi’s eyelids align with both eyes and the hint works on either side of the scene', async (t) => {
   for (const width of [320, 1280]) {
     const p = await home(t, { width });
     const scenes = p.locator('#tools .demo-scene');
@@ -151,7 +169,11 @@ test('both eyes and the speech bubble activate Pipi on alternating sides of each
       assert.equal(box.x + box.width / 2 > image.x + image.width / 2, i % 2 === 0, label);
       const eyes = await scene.locator('.buddy-eye').all();
       assert.equal(eyes.length, 2, label);
-      for (const eye of eyes) {
+      const [left, right] = await Promise.all(eyes.map((eye) => eye.boundingBox()));
+      assert.ok(left.x + left.width / 2 < right.x, `${label}, distinct eyes`);
+      for (const [index, eye] of eyes.entries()) {
+        const contrast = await eye.evaluate(pupilContrast);
+        assert.ok(contrast > 40, `${label}, eye ${index + 1}, pupil contrast ${contrast}`);
         for (const [target, pressed] of [[eye, 'true'], [button.locator('.buddy-bubble'), 'false']]) {
           const point = await target.boundingBox();
           await p.mouse.click(point.x + point.width / 2, point.y + point.height / 2);

@@ -20,7 +20,11 @@ export function mountDemo(suspendBoard: () => void) {
   const panel = document.getElementById('home-panel-fourier')!;
   const slider = panel.querySelector<HTMLInputElement>('#home-fourier')!;
   let previousValue = '';
-  let initialValue = '';
+  let edited = false;
+
+  // Preview changes do not bubble. A real edit counts even if the slider
+  // returns to the suggested value before the visitor resumes the film.
+  lab.addEventListener('input', () => { edited = true; });
 
   function setTerms(value: string) {
     if (slider.value === value) return;
@@ -41,12 +45,12 @@ export function mountDemo(suspendBoard: () => void) {
       if (frame >= termFrames[0] && frame < dragEnd) {
         setTerms(String(termFrames.filter((first) => first <= frame).length));
       }
-      initialValue = slider.value;
+      edited = false;
     } else {
-      if (slider.value === initialValue) setTerms(previousValue);
+      if (!edited) setTerms(previousValue);
       panel.replaceChildren(...lab.childNodes);
       // Let the homepage's own player keep a manual adjustment on return.
-      if (slider.value !== previousValue) slider.dispatchEvent(new Event('input', { bubbles: true }));
+      if (edited) slider.dispatchEvent(new Event('input', { bubbles: true }));
     }
     lab.hidden = !active;
     film.hidden = lesson.hidden = active;

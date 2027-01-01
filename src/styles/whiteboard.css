@@ -1,9 +1,3 @@
-#lesson {
-  --focus: var(--mark);
-}
-[data-theme='dark'] #lesson {
-  --focus: #ff9686;
-}
 .transport,
 .lesson-actions,
 .adjust,
@@ -58,7 +52,7 @@
   -webkit-user-select: none;
 }
 #plot .base-area {
-  fill: var(--gold);
+  fill: var(--highlight);
   fill-opacity: 0.6;
 }
 #plot .endpoint {
@@ -71,13 +65,13 @@
 }
 #plot #pointer,
 #mark-layer {
-  color: var(--focus);
+  color: var(--mark);
 }
 #plot #beam stop {
-  stop-color: var(--focus);
+  stop-color: var(--mark);
 }
 #laser {
-  stroke: var(--focus);
+  stroke: var(--mark);
 }
 #written {
   color: var(--ink);
@@ -88,7 +82,7 @@
 }
 #underline,
 .pen-ring {
-  stroke: var(--gold);
+  stroke: var(--highlight);
 }
 #pen {
   fill: var(--canvas);
@@ -101,9 +95,10 @@
   stroke-width: 1;
 }
 #bars .selected {
-  fill: var(--gold);
-  fill-opacity: 0.8;
-  stroke: var(--mark);
+  fill: var(--accent);
+  fill-opacity: .7;
+  stroke: var(--accent);
+  stroke-width: 2;
 }
 #plot:has(#bars rect) #wash {
   opacity: 0.2;
@@ -204,7 +199,7 @@
   height: 46px;
   padding: 0 14px;
   border-radius: 6px;
-  background: var(--field);
+  background: var(--card);
   color: var(--ink);
   border: 1px solid var(--rule);
   font: 16px var(--site-font);
@@ -213,14 +208,14 @@
   color: var(--ink-2);
 }
 #result[aria-invalid='true'] {
-  border-color: var(--mark);
+  border: 2px dashed var(--mark);
 }
 #response:has(:disabled) .primary {
-  background: var(--pale);
+  background: var(--accent-soft);
   color: var(--accent);
 }
 .won #response .primary {
-  background: var(--success);
+  background: var(--accent);
   color: var(--canvas);
 }
 .pen-tools {
@@ -245,7 +240,7 @@
   }
 }
 #theater::backdrop {
-  background: #081c22a8;
+  background: #061c32a8;
 }
 html:has(#theater[open]) {
   overflow: hidden;

@@ -1,21 +1,22 @@
 ---
 import '../styles/nav.css';
+import GitHubButton from './GitHubButton.astro';
 import ThemeIcon from './ThemeIcon.astro';
 const { tools = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
+<a class="skip" href="#top">跳到正文</a>
 <nav class="nav" id="nav" aria-label="主导航">
   <div class="container">
     <div class="nav-inner">
       <a class="brand" href={base} aria-label="DSH-EDU 首页">
         <img src={base + 'favicon.svg'} alt="" width="40" height="40" />DSH-EDU
       </a>
-      {tools && <a href={base + '#practice'}>回到复测</a>}
-      {!tools && <a class="nav-tools" href="#tools">工具<span>示例</span></a>}
-      <a class:list={['history', { secondary: tools }]} href={base + '#records'}>练习记录</a>
-      <a class="secondary" href="https://github.com/PolyPilot-Lab/dsh-edu" aria-label="GitHub 源码">GitHub ↗</a>
-      <a class="small-download" href="#download">下载 ↓</a>
+      <a class="nav-tools" href={tools ? base + '#practice' : '#tools'}>{tools ? '回到复测' : '功能演示'}</a>
+      <a class="history" href={tools ? base + '#records' : '#records'}>练习记录</a>
+      <GitHubButton />
+      <a class="small-download" href="#download">下载<span>客户端</span></a>
       <button type="button" data-theme-toggle aria-label="切换网页深浅色" hidden>
         <ThemeIcon />
       </button>

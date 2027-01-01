@@ -4,7 +4,7 @@
     <svg class="tiles" viewBox="0 0 234 234" role="img" aria-label="边长为 a 加 b 的正方形，切成两个小正方形和两个面积为 ab 的长方形。">
       <defs>
         <pattern id="home-hatching" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <path d="M0 0V8" stroke="var(--amber-text)" opacity=".55" stroke-width="2"/>
+          <path d="M0 0V8" stroke="var(--accent)" opacity=".55" stroke-width="2"/>
         </pattern>
       </defs>
       <g fill="none" stroke="var(--ink-2)" stroke-linecap="round">
@@ -22,17 +22,17 @@
         <text x="91" y="100">a²</text>
       </g>
       <g data-build="3">
-        <rect x="145" y="37" width="68" height="108" fill="var(--gold)" opacity=".36"/>
+        <rect x="145" y="37" width="68" height="108" fill="var(--highlight)" opacity=".36"/>
         <rect x="145" y="37" width="68" height="108" fill="url(#home-hatching)"/>
         <text x="179" y="100">ab</text>
       </g>
       <g data-build="4">
-        <rect x="37" y="145" width="108" height="68" fill="var(--gold)" opacity=".36"/>
+        <rect x="37" y="145" width="108" height="68" fill="var(--highlight)" opacity=".36"/>
         <rect x="37" y="145" width="108" height="68" fill="url(#home-hatching)"/>
         <text x="91" y="188">ab</text>
       </g>
       <g data-build="5">
-        <rect x="145" y="145" width="68" height="68" fill="var(--teal)" opacity=".3"/>
+        <rect x="145" y="145" width="68" height="68" fill="var(--paint)" opacity=".3"/>
         <text x="179" y="188">b²</text>
       </g>
     </svg>
@@ -57,7 +57,7 @@
     <span data-line hidden>先画一个正方形，边长是 a + b。</span>
     <span data-line hidden>沿虚线切成四块，左上角的面积是 a²。</span>
     <span data-line hidden>右上角的长方形，一边是 a，一边是 b，面积是 ab。</span>
-    <span data-line hidden>左下角也有一个 ab。两块金色长方形的面积合起来是 2ab。</span>
+    <span data-line hidden>左下角也有一个 ab。两块带斜线的长方形面积合起来是 2ab。</span>
     <span data-line>最后补上右下角的 b²。四块面积相加，得到 a² + 2ab + b²。</span>
   </div>
   <div class="voice-control" hidden>
@@ -102,7 +102,7 @@
   .sum { white-space: nowrap; }
   .sum i {
     font-style: normal;
-    background: linear-gradient(transparent 65%, color-mix(in srgb, var(--gold) 55%, transparent) 65% 87%, transparent 87%);
+    background: linear-gradient(transparent 65%, color-mix(in srgb, var(--highlight) 55%, transparent) 65% 87%, transparent 87%);
   }
   strong { position: relative; font-weight: inherit; }
   strong svg {
@@ -112,7 +112,7 @@
     max-width: none;
     height: 112%;
     fill: none;
-    stroke: var(--red);
+    stroke: var(--mark);
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-dasharray: 1;
