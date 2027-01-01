@@ -8,16 +8,18 @@ test('the illustrations, credits and lesson copy survive disabled scripting', as
   assert.equal(await p.locator('#practice img.study-pair:visible').count(), 1);
   assert.equal(await p.isVisible('#cue'), true);
   assert.equal(await p.isVisible('#pet'), false);
-  assert.equal(await p.locator('#tools img[src*="/mingyue/"]:visible').count(), 5);
-  const portraits = await p.locator('.demo-row').evaluateAll((rows) =>
-    rows.map((row) => [...row.querySelectorAll('img.demo-tutor')].map((img) => img.src)),
+  const pairs = await p.locator('#tools .demo-row').evaluateAll((rows) =>
+    rows.map((row) => [...row.querySelectorAll('.demo-scene img')].map((img) => img.src)),
   );
-  assert.deepEqual(portraits.map((images) => images.length), [1, 1, 1, 1, 1]);
-  assert.equal(new Set(portraits.flat()).size, 5);
-  assert.equal(await p.locator('.demo-tutor[alt*="溟月"]:visible').count(), 5);
+  assert.deepEqual(pairs.map((images) => images.length), [1, 1, 1, 1, 1]);
+  assert.equal(new Set(pairs.flat()).size, 5);
+  const scenes = p.locator('#tools .demo-scene img.demo-tutor[alt*="溟月"][alt*="皮皮"]:visible');
+  assert.equal(await scenes.count(), 5);
+  assert.ok(await scenes.evaluateAll((images) => images.every((img) => img.naturalWidth > 0)));
   assert.equal(await p.locator('.tutor-slate').isVisible(), false);
   assert.equal(await p.locator('.buddy-guide').isVisible(), false);
-  assert.equal(await p.locator('.demo-buddy:disabled img:visible').count(), 5);
+  assert.equal(await p.locator('.demo-buddy:disabled').count(), 5);
+  assert.equal(await p.locator('.demo-buddy .buddy-bubble:visible').count(), 0);
   assert.equal(await p.locator('.demo-hint:visible').count(), 5);
   assert.match(await p.innerText('footer a[href$="/mingyue/credits.txt"]'), /插画署名/);
   const credits = await readFile(new URL('../../dist/mingyue/credits.txt', import.meta.url), 'utf8');
@@ -134,6 +136,32 @@ test('the slate mirrors the selected chart and restores it when switching experi
   assert.equal(await wave.getAttribute('d'), await p.getAttribute('#home-wave', 'd'));
 });
 
+test('both eyes and the speech bubble activate Pipi on alternating sides of each scene', async (t) => {
+  for (const width of [320, 1280]) {
+    const p = await home(t, { width });
+    const scenes = p.locator('#tools .demo-scene');
+    for (let i = 0; i < 5; i++) {
+      const scene = scenes.nth(i);
+      const button = scene.locator('.demo-buddy');
+      const label = `scene ${i + 1} at ${width}px`;
+      await scene.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const image = await scene.locator('img.demo-tutor').boundingBox();
+      const box = await button.boundingBox();
+      assert.ok(box.width >= 44 && box.height >= 44, label);
+      assert.equal(box.x + box.width / 2 > image.x + image.width / 2, i % 2 === 0, label);
+      const eyes = await scene.locator('.buddy-eye').all();
+      assert.equal(eyes.length, 2, label);
+      for (const eye of eyes) {
+        for (const [target, pressed] of [[eye, 'true'], [button.locator('.buddy-bubble'), 'false']]) {
+          const point = await target.boundingBox();
+          await p.mouse.click(point.x + point.width / 2, point.y + point.height / 2);
+          assert.equal(await button.getAttribute('aria-pressed'), pressed, label);
+        }
+      }
+    }
+  }
+});
+
 test('each companion changes only its own hint without shifting the exercises', async (t) => {
   for (const width of [320, 390, 1280]) {
     const p = await home(t, { width });
@@ -218,14 +246,14 @@ test('Pipi reacts to the active example, completion and a hint request', async (
   const cue = row.locator('.tutor-line:visible');
   const opening = await cue.innerText();
   assert.equal(await motion('.buddy-eye'), 'buddy-blink');
-  assert.equal(await motion('.buddy-body'), 'buddy-peek');
+  assert.equal(await motion('.buddy-bubble'), 'buddy-peek');
   await p.clock.runFor(10000);
   assert.notEqual(await cue.innerText(), opening);
-  assert.equal(await motion('.buddy-body'), 'buddy-hop');
+  assert.equal(await motion('.buddy-bubble'), 'buddy-hop');
   assert.equal(await motion('.buddy-stars'), 'buddy-spark');
   await row.locator('.demo-buddy').click();
   assert.equal(await motion('.buddy-eye'), 'buddy-smile');
-  assert.equal(await motion('.buddy-body'), 'buddy-nod');
+  assert.equal(await motion('.buddy-bubble'), 'buddy-nod');
   await p.locator('#demo-source').evaluate((node) => node.scrollIntoView({ block: 'center' }));
   await p.locator('#demo-labs[data-playback="offscreen"]').waitFor();
   assert.equal(await row.getAttribute('data-finished'), null);

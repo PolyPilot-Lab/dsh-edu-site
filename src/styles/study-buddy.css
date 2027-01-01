@@ -9,15 +9,21 @@
   width: 100%;
   aspect-ratio: 320 / 208;
 }
-.demo-tutor,
+.demo-art {
+  position: absolute;
+  inset: auto 3% 5%;
+}
+.demo-tutor {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(1px 5px 4px rgb(26 63 55 / 12%));
+}
 .tutor-slate {
   position: absolute;
-  left: 10%;
-  bottom: 7%;
-  width: 48%;
-  height: 108%;
-  object-fit: contain;
-  object-position: bottom;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #tools:not([data-ready]) .tutor-slate {
   display: none;
@@ -36,40 +42,26 @@
 }
 .demo-buddy {
   position: absolute;
-  left: 55%;
-  bottom: 7%;
-  width: 37%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 60%;
   min-width: 44px;
+  min-height: 44px;
   padding: 0;
   background: transparent;
   border: 0;
   border-radius: 45%;
   -webkit-tap-highlight-color: transparent;
 }
-.tutor-right .demo-tutor {
-  left: 42%;
-}
-.tutor-right .demo-buddy {
-  left: 8%;
-}
 .demo-buddy:enabled {
   cursor: pointer;
   pointer-events: auto;
 }
-.buddy-body {
-  position: relative;
-  display: block;
-  transform-origin: 50% 95%;
-}
-.buddy-body img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(1px 6px 4px rgb(26 63 55 / 12%));
-}
+/* Eyelids track the drawing even when the touch target reaches its minimum size. */
 .buddy-eye {
   position: absolute;
-  width: 12%;
-  height: 13%;
+  width: 5.2%;
+  height: 10%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   opacity: 0;
@@ -106,8 +98,12 @@
   width: 100%;
   overflow: visible;
 }
+.demo-buddy .buddy-bubble {
+  bottom: 95%;
+  right: -6%;
+}
 .tutor-right .buddy-bubble {
-  left: -10%;
+  left: -6%;
   right: auto;
 }
 .tutor-right .buddy-bubble svg {
@@ -140,26 +136,26 @@ button:is(:focus-visible, :hover, [aria-pressed='true']) .buddy-bubble path + pa
 /* The player supplies the timing. Nothing loops or animates between exercises. */
 @media (prefers-reduced-motion: no-preference) {
   :root:is([data-motion-tier='2'], [data-motion-tier='3']) {
-    .demo-row[data-playback='playing'] .buddy-body {
+    .demo-row[data-playback='playing'] .buddy-bubble {
       animation: buddy-peek 780ms ease-in-out;
     }
     .demo-row[data-playback='playing'] .buddy-eye {
       animation: buddy-blink 3.6s 2;
     }
-    .demo-row[data-finished] .buddy-body {
+    .demo-row[data-finished] .buddy-bubble {
       animation: buddy-hop 650ms ease-out;
     }
-    .demo-buddy[aria-pressed='true'] .buddy-body {
+    .demo-buddy[aria-pressed='true'] .buddy-bubble {
       animation: buddy-nod 620ms ease-in-out;
     }
-    .demo-buddy[aria-pressed='true'] .buddy-eye {
+    .demo-buddy[aria-pressed='true'] ~ .buddy-eye {
       animation: buddy-smile 720ms;
     }
     .demo-row[data-finished] .buddy-stars,
     .demo-buddy[aria-pressed='true'] .buddy-stars {
       animation: buddy-spark 860ms ease-out;
     }
-    .demo-buddy:is(:hover, :focus-visible) .buddy-bubble {
+    .demo-buddy[aria-pressed='false']:is(:hover, :focus-visible) .buddy-bubble {
       animation: buddy-peek 420ms ease-in-out;
     }
   }
