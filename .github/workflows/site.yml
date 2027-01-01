@@ -39,9 +39,11 @@ jobs:
         run: |
           node tools/release.mjs
           if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             curl --fail --silent --show-error --max-time 15 "${SITE_URL%/}/site-revision.txt" -o "$RUNNER_TEMP/live-revision.txt" &&
+             [[ "$(<"$RUNNER_TEMP/live-revision.txt")" == "$GITHUB_SHA" ]] &&
              curl --fail --silent --show-error --max-time 15 "${SITE_URL%/}/release.json" -o "$RUNNER_TEMP/live.json" &&
              jq -es 'length == 2 and .[0] == .[1]' src/data/release.json "$RUNNER_TEMP/live.json" >/dev/null; then
-            echo 'The published manifest is current.'
+            echo 'The published site and manifest are current.'
             echo 'publish=false' >> "$GITHUB_OUTPUT"
           else
             echo 'publish=true' >> "$GITHUB_OUTPUT"
@@ -53,6 +55,7 @@ jobs:
           npm test
           npm run build
           node tools/check-site.mjs
+          printf '%s\n' "$GITHUB_SHA" > dist/site-revision.txt
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.sync.outputs.publish == 'true'
         with:
