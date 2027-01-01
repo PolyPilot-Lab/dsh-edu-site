@@ -1,15 +1,17 @@
 ---
 import headline from '../data/headline.json';
-import { variants, integral } from '../lib/practice';
+import { variants } from '../lib/practice';
 import Whiteboard from './Whiteboard.astro';
 import SharedDesk from './SharedDesk.astro';
 import PracticeGraph from './PracticeGraph.astro';
+import StarLink from './StarLink.astro';
 import '../styles/practice.css';
-import ToolShowcase from './ToolShowcase.astro';
+import ChalkWaves from './ChalkWaves.astro';
 const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
 ---
 
 <section id="top" class="practice" aria-labelledby="practice-title">
+  <ChalkWaves />
   <div class="container">
     <div class="study-grid">
       <div class="study-copy">
@@ -20,9 +22,9 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
           大学生的 AI 练习册
         </p>
         <h1 id="practice-title"><span>{headline.lead}</span><span class="finals">{headline.emphasis}<svg viewBox="0 0 222 22" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M5 16 Q95 0 216 10 Q163 10 78 18" />
+          <path pathLength="1" d="M5 16 Q95 0 216 10 Q163 10 78 18" />
         </svg></span></h1>
-        <p class="deck">导入课件，让 AI 照着例题出新题。<br/>练到不用提示也能做对。</p>
+        <p class="deck">导入老师的课件，AI 照着例题出新题。<br/>练到不用提示，也能独立做对。</p>
       </div>
 
       <div class="study-actions">
@@ -39,35 +41,39 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
           </svg>
           看 42 秒演示
         </a>
-        <span>macOS · Android　免费开源</span>
+        <span class="platforms">macOS · Android　免费开源</span>
+        <StarLink />
       </div>
 
       <article class="exercise" id="practice" aria-label="例 03 · 互动白板和独立复测">
         <SharedDesk />
-        <Whiteboard />
-        <section id="retest" hidden aria-label="换一道自己算">
-          <div class="ledger">
-            <span><span class="example">例 03</span><i aria-hidden="true"></i><b id="previous">独立复测</b></span>
-            <button type="button" id="back-board">← 回白板</button>
-          </div>
-          {variants.map((v, i) => (
-            <div class="problem" hidden={i !== 0}>
-              <PracticeGraph index={i}/>
+        <div class="practice-book">
+          <div class="binding" aria-hidden="true">{Array.from({ length: 12 }, () => <i />)}</div>
+          <Whiteboard />
+          <section id="retest" hidden aria-label="换一道自己算">
+            <div class="ledger">
+              <span><span class="example">例 03</span><i aria-hidden="true"></i><b id="previous">独立复测</b></span>
+              <button type="button" id="back-board">← 回白板</button>
             </div>
-          ))}
-          <div class="ask">
-            <label for="result">阴影部分的面积是多少？</label>
-            <button class="hint" type="button">看提示</button>
-          </div>
-          <form id="response" autocomplete="off">
-            <input id="result" name="answer" type="text" inputmode="decimal" enterkeyhint="done" maxlength="48" placeholder="输入计算结果" aria-describedby="attempt"/>
-            <button class="primary" type="submit">核对答案</button>
-          </form>
-          <div class="feedback">
-            <span id="attempt" role="status">第一次就答对，才能划掉原题。</span>
-            <button type="button" id="another">换一道 →</button>
-          </div>
-        </section>
+            {variants.map((v, i) => (
+              <div class="problem" hidden={i !== 0}>
+                <PracticeGraph index={i}/>
+              </div>
+            ))}
+            <div class="ask">
+              <label for="result">阴影部分的面积是多少？</label>
+              <button class="hint" type="button">看提示</button>
+            </div>
+            <form id="response" autocomplete="off">
+              <input id="result" name="answer" type="text" inputmode="decimal" enterkeyhint="done" maxlength="48" placeholder="输入计算结果" aria-describedby="attempt"/>
+              <button class="primary" type="submit">核对答案</button>
+            </form>
+            <div class="feedback">
+              <span id="attempt" role="status">第一次就答对，才能划掉原题。</span>
+              <button type="button" id="another">换一道 →</button>
+            </div>
+          </section>
+        </div>
         <dialog id="original" aria-labelledby="original-title">
           <form method="dialog">
             <strong id="original-title">例 03　·　课件原题</strong>
@@ -79,7 +85,14 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
         </dialog>
       </article>
     </div>
-    <div class="footline"><span>高等数学　/　定积分</span><span id="sheet-number">互动白板　/　网页示例</span></div>
+    <div class="footline">
+      <a href="#records">往下看，换题复测
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M8 1v13m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </a>
+      <span id="sheet-number">高等数学 · 互动白板　/　网页示例</span>
+    </div>
   </div>
 </section>
 
@@ -98,30 +111,6 @@ const demo = import.meta.env.BASE_URL + 'demo/dsh-edu-';
   </form>
   <video preload="none" playsinline controls aria-label="DSH-EDU 客户端演示，内嵌中文字幕"></video>
 </dialog>
-
-<ToolShowcase />
-
-<section id="records" class="container journal" aria-labelledby="records-title">
-  <div class="study-grid">
-    <header>
-      <p class="eyeline">练习记录　/　网页示例</p>
-      <h2 id="records-title">上次卡住的题，<br/>还在这里。</h2>
-      <p class="deck">看过提示或算错过，答对后原题仍在「待独立过」里。换一道同类题，第一次就答对，才能划掉它。</p>
-      <a class="more-tools" href="#tools">回到工具示例 ↑</a>
-    </header>
-    <div class="log">
-      <div class="ledger">
-        <span><span class="example">例 03</span><i aria-hidden="true"></i>高等数学</span>
-        <b id="record">待独立过</b>
-      </div>
-      <div class="entry"><span>课件原题</span><span class="math">∫₀¹ 3x² dx</span><small>上次看过提示</small></div>
-      <div class="entry"><span>换题复测</span><span class="math" id="current">{integral(variants[0])}</span><small id="reason">尚未作答</small></div>
-      <div class="summary"><span id="outcome">独立答对后划掉原题</span><a href="#practice">回到例 03 ↑</a></div>
-      <details><summary>线性代数 · 矩阵的秩 <span>独立过</span></summary><p>练习 07　第一次作答就算对了矩阵的秩。</p></details>
-      <details><summary>认知心理学 · 工作记忆 <span>已自核</span></summary><p>简答 02　对照讲义要点自行核对，单独记为「已自核」。</p></details>
-    </div>
-  </div>
-</section>
 
 <script>
   import { mountPractice } from '../scripts/practice';

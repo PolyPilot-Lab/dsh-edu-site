@@ -1,0 +1,48 @@
+---
+import { integral, variants } from '../lib/practice';
+import '../styles/record.css';
+const base = import.meta.env.BASE_URL;
+const alt = '客户端讲义原页，第 3 题展开了定积分的结果和解析，第 2、4 题的答案仍然遮挡。';
+---
+
+<section id="records" class="journal" aria-labelledby="records-title">
+  <div class="container review-spread">
+    <header>
+      <p class="eyeline">从课件原题到独立复测</p>
+      <h2 id="records-title">换道题，还会做吗？</h2>
+      <p class="deck">只揭开讲义里例 03 的答案，旁边的题留着自己算。看过提示或算错过，就再换一道同类题。不看提示、一次答对，才划掉原题。</p>
+      <a href="#demo-source" data-demo-source>试试先查公式，再揭开答案 <span aria-hidden="true">→</span></a>
+    </header>
+    <figure>
+      <img
+        id="client-source"
+        src={base + 'client/source-light.png'}
+        data-dark={base + 'client/source-dark.png'}
+        width="780" height="1428" loading="lazy" decoding="async" fetchpriority="low"
+        alt={alt}
+      />
+      <figcaption>客户端讲义 · 高等数学第 12 页</figcaption>
+    </figure>
+    <div class="log">
+      <div class="ledger">
+        <span><span class="example">例 03</span><i aria-hidden="true"></i>练习记录 · 网页示例</span>
+        <b id="record">待独立过</b>
+      </div>
+      <div class="entry"><span>课件原题</span><span class="math">∫₀¹ 3x² dx</span><small>上次看过提示</small></div>
+      <div class="entry"><span>换题复测</span><span class="math" id="current">{integral(variants[0])}</span><small id="reason">尚未作答</small></div>
+      <div class="summary"><span id="outcome">独立答对后划掉原题</span><a href="#practice">回到例 03 ↑</a></div>
+      <details><summary>线性代数 · 矩阵的秩 <span>独立过</span></summary><p>练习 07　第一次作答就算对了矩阵的秩。</p></details>
+      <details><summary>认知心理学 · 工作记忆 <span>已自核</span></summary><p>简答 02　对照讲义要点自行核对，单独记为「已自核」。</p></details>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Keep a single accessible image, including when script execution is disabled.
+  const shot = document.querySelector<HTMLImageElement>('#client-source')!;
+  const root = document.documentElement;
+  const light = shot.src;
+  const sync = () => { shot.src = root.dataset.theme === 'dark' ? shot.dataset.dark! : light; };
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+</script>
