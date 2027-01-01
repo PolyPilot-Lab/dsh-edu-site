@@ -1,0 +1,62 @@
+---
+import { sketch, variants } from '../lib/practice';
+
+interface Props { index: number }
+const { index } = Astro.props;
+const problem = variants[index];
+const { start, end, formula } = problem;
+const { origin, descending, ticks, heights, curve, area, extension, rightY } = sketch(problem);
+const id = (name: string) => name + '-' + index;
+const fill = (name: string) => `url(#${id(name)})`;
+---
+
+<svg viewBox="0 6 520 273" class="graph" role="img" aria-labelledby={id('diagram')}>
+  <title id={id('diagram')}>求函数 {formula} 从 {start} 到 {end} 的定积分，即图中阴影部分的面积。</title>
+  <defs>
+    <pattern id={id('ruling')} width="25" height="25" patternUnits="userSpaceOnUse" x={origin} y="14">
+      <path d="M25 0H0V25" fill="none" stroke="currentColor" stroke-opacity=".14"/>
+    </pattern>
+    <pattern id={id('hatch')} width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <path d="M1 0V8" class="hatch" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id={id('wash')} x1="0" y1="0" x2="0" y2="1">
+      <stop stop-opacity=".7"/><stop offset="1" stop-opacity=".13"/>
+    </linearGradient>
+  </defs>
+  <rect class="ruling" x={origin} y="14" width={475 - origin} height="225" fill={fill('ruling')}/>
+  <path d={area} fill={fill('wash')}/>
+  <path d={area} fill={fill('hatch')}/>
+  <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+    <path d={`M${origin-19} 239H499l-7-3.5m7 3.5-7 3.5M${origin} 252V15l-3.5 7m3.5-7 3.5 7`}/>
+  </g>
+  <g class="axes"><text x={origin-21} y="25">y</text><text x="495" y="261">x</text></g>
+  {ticks.map(({ x, label }) => (
+    <g><path d={`M${x} 239v6`} stroke="currentColor"/><text x={x} y="268" text-anchor="middle">{label}</text></g>
+  ))}
+  {heights.map(({ x, y, height }) => (
+    <g>
+      <path d={`M${origin} ${y}H${x}`} stroke="currentColor" stroke-dasharray="2 5" opacity=".6"/>
+      <text x={origin-10} y={y+6} text-anchor="end">{height}</text>
+      {x !== origin && <path d={`M${x} 239V${y}`} fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>}
+    </g>
+  ))}
+  <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+    <path d={curve}/><path d={extension} opacity=".48"/>
+  </g>
+  <circle class="endpoint" cx="435" cy={rightY} r="6.1" stroke-width="2.4"/>
+  <g class="formula" transform={descending ? 'translate(19 67)' : index === 0 ? 'translate(110 66)' : 'translate(90 32)'}>
+    <path d="M23 6C20 -1 13 1 12 10L8 51C7 60 0 62 -2 55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="3.3"/>
+    <text x="29" y="11">{end}</text><text x="-16" y="68">{start}</text>
+    <text x="39" y="44" class="expression">{formula} dx</text>
+  </g>
+  {index === 0 && (
+    <g aria-hidden="true">
+      <circle class="prior" cx={ticks[1].x} cy={ticks[1].y} r="4" stroke="currentColor" stroke-width="2"/>
+      <g class="annotation" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M443 248c-14-4-27 2-26 14 1 16 35 17 36-1 0-8-10-14-23-14"/>
+        <path d="M404 261q-9-5-24-1m19-6 5 7-8 2"/>
+        <text x="373" y="270" text-anchor="end" stroke="none">上限改为</text>
+      </g>
+    </g>
+  )}
+</svg>

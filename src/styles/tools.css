@@ -1050,3 +1050,23 @@
   font-size: 13px;
   color: var(--ink-3);
 }
+
+/* These controls belong to the whiteboard, independent of the site navigation. */
+.board-bar .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.board-bar .icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--outline);
+}
