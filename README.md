@@ -36,7 +36,7 @@ npm run dev
 [Website 工作流](.github/workflows/site.yml) 负责 GitHub Pages。Pages 的发布来源选 GitHub Actions，部署环境为 `github-pages`，仅允许 `main` 发布。
 
 - 向 `feat/**` 推送或提交 PR 时运行测试、构建和站内资源检查，不部署。
-- 网站改动合入 `main` 后，同步正式版并构建发布。应用仓库发版后，工作流计划在每小时第 17 和 47 分钟检查一次，实际执行可能延迟。线上清单没有变化时跳过重复构建和发布。
+- 网站改动合入 `main` 后，同步正式版并构建发布。应用仓库发版后，工作流计划在每小时第 17 和 47 分钟检查一次，实际执行可能延迟。只有线上 `site-revision.txt` 与当前 `main` 提交一致、且 `release.json` 与最新正式版一致时，定时检查才跳过发布。这样即使上一次网站更新未能上线，也会在后续检查时重试。
 - 需要立即刷新时，在 [Actions → Website](https://github.com/PolyPilot-Lab/dsh-edu-site/actions/workflows/site.yml) 选择 Run workflow 和 `main`。同步、测试或构建失败时保留现有部署。排除问题后再运行即可。
 - 自动更新只修改构建产物，不回写分支。同步的是正式版下载信息，页面内容通过本站 PR 维护。应用代码和安装包留在应用仓库。
 
