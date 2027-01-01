@@ -1,0 +1,48 @@
+<section class="section" id="branch">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow">01 / 120fps 无限白板 · 空间分支</p>
+      <h2>追问不冲掉旧板书，<br />在旁边拉出一条支线。</h2>
+      <p class="sec-lead">
+        讲到一半卡住了？直接问。DSH-EDU 不会擦掉主线重讲，而是在旁边拉出一条支线，讲完带你回到原来那一步。
+      </p>
+    </header>
+
+    <div class="branch-stage" id="branchStage">
+      <!-- hand -->
+<article class="step-card card paper" id="branchMain">
+        <h3>主线 · 为什么 d/db ∫ f(x)dx = f(b)</h3>
+        <div class="step"><span class="n">1</span><span class="hand-zh">把上限 b 往右挪一点点 Δb</span></div>
+        <div class="step asked" id="askedStep">
+          <span class="n">2</span><span class="hand-zh">面积多出一条窄条 ≈ f(b)·Δb</span>
+          <svg class="ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+            <path id="branchRing" d="M22 8 C120 -6 272 0 292 24 C306 46 200 60 110 56 C30 54 0 40 12 20 C18 12 32 8 48 7"></path>
+          </svg>
+          <span class="q">为什么是 f(b)？</span>
+        </div>
+        <div class="step"><span class="n">3</span><span class="hand-zh">两边除以 Δb，令 Δb → 0，得 f(b)</span></div>
+      </article>
+
+      <svg class="branch-arrow" viewBox="0 0 120 160" aria-hidden="true">
+        <path class="dash" id="branchArrow" d="M4 96 C30 30 86 26 112 74"></path>
+        <path id="branchHead" d="M100 70 L113 76 L110 62"></path>
+      </svg>
+
+      <aside class="step-card side" id="branchSide">
+        <h3>支线 · 窄条的高为什么是 f(b)</h3>
+        <div class="step"><span class="n">a</span><span class="hand-zh">窄条宽 Δb，高夹在 f(b) 与 f(b+Δb) 之间</span></div>
+        <div class="step"><span class="n">b</span><span class="hand-zh">Δb 越小，两个高度越接近</span></div>
+        <div class="step"><span class="n">c</span><span class="hand-zh">极限下都等于 f(b)，所以面积 ≈ f(b)·Δb</span></div>
+        <a class="back-link" href="#askedStep">↩ 回到主线第 2 步</a>
+      </aside>
+<!-- /hand -->
+    </div>
+
+    <div class="board-kinds reveal">
+      <span class="kind"><i style="background:#FFFFFF"></i>暖白板</span>
+      <span class="kind"><i style="background:#fff;background-image:linear-gradient(#DFD9CC 1px,transparent 1px),linear-gradient(90deg,#DFD9CC 1px,transparent 1px);background-size:5px 5px"></i>方格纸</span>
+      <span class="kind"><i style="background:#1A2A24"></i>深黑板</span>
+      <span class="kind">↳ 离线导出 Markdown / 矢量 SVG 笔记</span>
+    </div>
+  </div>
+</section>

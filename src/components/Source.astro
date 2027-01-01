@@ -1,0 +1,66 @@
+---
+const SPINES = [
+  ['高等数学', '#1F5E7A'],
+  ['线性代数', '#B8731E'],
+  ['概率统计', '#2B7A5B'],
+  ['大学物理', '#3F5296'],
+  ['有机化学', '#B84A39'],
+  ['马克思主义原理', '#74457A'],
+  ['数据结构', '#4E6070'],
+  ['大学英语', '#587439'],
+];
+---
+
+<section class="section" id="source">
+  <div class="container source">
+    <div class="reveal">
+      <header class="sec-head" style="margin-bottom:36px">
+        <p class="eyebrow">05 / 离线进卷 · 原页溯源</p>
+        <h2>整本讲义离线拆题，<br />每一问都能回到原页。</h2>
+        <p class="sec-lead">
+          TXT、Markdown、CSV、Word、PPT、Excel、PDF 都能在本机解析，不上传。拆题时参考答案默认遮住，按科目放上书架。
+        </p>
+      </header>
+      <div class="shelf" id="shelf" aria-label="科目书架">
+        {SPINES.map(([name, c], i) => (
+          <div class="spine" style={`--c:${c};height:${[92, 80, 96, 86, 74, 100, 84, 90][i]}%`}>{name}</div>
+        ))}
+      </div>
+    </div>
+
+    <article class="qcard card paper reveal">
+      <span class="tag blue">高等数学 · 第 5 章</span>
+      <div class="qtitle">例 3　求 <span class="mono">∫₀¹ x·eˣ dx</span></div>
+      <!-- hand -->
+<div class="mask" id="answerMask">
+        <span class="hand-zh">分部积分：∫ x·eˣ dx = x·eˣ − eˣ + C，代入上下限得 1</span>
+        <button class="cover" type="button" id="answerCover">答案已遮住 · 先自己做（点开会记为「已看答案」）</button>
+      </div>
+      <div class="qcard-row">
+        <button class="src-btn" type="button" id="srcBtn" aria-expanded="false" aria-controls="srcDrawer">📄 讲义 P.42</button>
+        <span class="tag amber" id="viewedTag" hidden>◐ 已看答案</span>
+      </div>
+      <div class="drawer" id="srcDrawer">
+        <div>
+          <div class="page">高数讲义.pdf · 第 42 页</div>
+          §5.3 分部积分法　若 u、v 可导，则 <mark>∫ u dv = uv − ∫ v du</mark>。例 3 中取 u = x，dv = eˣ dx，则 du = dx，v = eˣ……
+        </div>
+      </div>
+    </article>
+<!-- /hand -->
+  </div>
+</section>
+
+<script>
+  const mask = document.getElementById('answerMask')!;
+  document.getElementById('answerCover')!.addEventListener('click', () => {
+    mask.classList.add('open');
+    document.getElementById('viewedTag')!.hidden = false;
+  });
+  const btn = document.getElementById('srcBtn')!;
+  const drawer = document.getElementById('srcDrawer')!;
+  btn.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

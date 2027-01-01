@@ -1,2 +1,23 @@
-# dsh-edu-site
-DSH-EDU website · dsh-edu.com · Astro and automated GitHub Releases updates
+# DSH-EDU 官网
+
+[dsh-edu.com](https://dsh-edu.com) 的独立 Astro 源码。应用开发、安装包和历史版本保留在 [PolyPilot-Lab/dsh-edu](https://github.com/PolyPilot-Lab/dsh-edu)。
+
+## 本地开发
+
+在仓库根目录使用 Node.js 22.24.0 和 npm 10。
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run build` 将页面生成到 `dist/`，可由静态服务器直接托管。提交前运行 `node tools/check-site.mjs` 检查构建产物。静态资源与字体同站提供，首页无需访问 GitHub API。脚本不可用时保留服务端生成的内容。
+
+## 维护
+
+- 在 `src/pages/` 组织页面，在 `src/components/` 修改文案和交互，在 `src/styles/` 修改样式。
+- 动效按设备能力、省流量设置和减少动态效果偏好分档。
+- 修改手写区域用字后，按 [脚本说明](tools/subset-fonts.py) 重新生成字体子集。普通构建直接使用仓库内的 WOFF2。
+- 首版取自 [dsh-edu 的公开站点目录](https://github.com/PolyPilot-Lab/dsh-edu/tree/37da866eac5ad354d78a2420c569d31b70b19c6c/site)。在本仓库通过分支和 PR 独立维护，原应用仓库的目录不会覆盖这里的变更。
+
+站点源码及品牌素材采用 [AGPL-3.0](LICENSE)。字体及第三方依赖的许可见 [NOTICE](NOTICE)。

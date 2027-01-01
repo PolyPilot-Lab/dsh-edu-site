@@ -1,0 +1,77 @@
+<section class="section alt" id="scratch">
+  <div class="container">
+    <header class="sec-head reveal">
+      <p class="eyebrow">06 / 步骤演算纸 · 错因首诊</p>
+      <h2>写下你的草稿，<br />只点破第一处真正的错。</h2>
+      <p class="sec-lead">
+        黑板上的手写草稿会自动裁成高对比的浅色纸面再交给模型批改。先肯定写对的部分，再只指出第一处实质错误，并画上红圈。
+      </p>
+    </header>
+
+    <!-- hand -->
+<div class="compare reveal" id="compare">
+      <div class="layer chalk" aria-hidden="true"><div class="sheet">
+        <div class="ln">解方程 −2(x − 3) = 4</div>
+        <div class="ln">① −2x + 6 = 4</div>
+        <div class="ln">② −2x = −2</div>
+        <div class="ln">③ x = −1</div>
+        <p class="diag" style="visibility:hidden">先肯定：前两步都对。第 ③ 步两边同除以 −2 时符号丢了，−2 ÷ (−2) = 1，所以 x = 1。</p>
+      </div></div>
+      <div class="layer clean"><div class="sheet">
+        <div class="ln">解方程 −2(x − 3) = 4</div>
+        <div class="ln">① −2x + 6 = 4 <span class="mark ok">✓ 展开正确</span></div>
+        <div class="ln">② −2x = −2 <span class="mark ok">✓ 移项正确</span></div>
+        <div class="ln">
+          <svg class="circle" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+            <path id="scratchRing" pathLength="1" d="M30 10 C110 -4 196 8 192 40 C188 72 90 80 40 70 C4 62 2 30 26 16 C40 9 56 7 70 7"></path>
+          </svg>
+          ③ x = −1 <span class="mark bad">第一处实质错误</span>
+        </div>
+        <p class="diag">先肯定：前两步都对。第 ③ 步两边同除以 −2 时符号丢了，−2 ÷ (−2) = 1，所以 x = 1。</p>
+      </div></div>
+      <div class="handle" id="compareHandle">
+<!-- /hand -->
+        <button type="button" aria-label="拖动对比手写草稿与批改结果">⇆</button>
+      </div>
+    </div>
+    <div class="compare-labels"><span>← 裁切成浅色纸面后的首诊</span><span>学生在深黑板上的手写草稿 →</span></div>
+  </div>
+</section>
+
+<style>
+  #scratchRing {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  :global(html.motion) #scratchRing {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.6s var(--ease-ink);
+  }
+  :global(html.motion) #scratchRing.shown {
+    stroke-dashoffset: 0;
+  }
+</style>
+
+<script>
+  const box = document.getElementById('compare')!;
+  const handle = document.getElementById('compareHandle')!;
+  let drag = false;
+  const set = (clientX: number) => {
+    const r = box.getBoundingClientRect();
+    const p = Math.min(96, Math.max(4, ((clientX - r.left) / r.width) * 100));
+    box.style.setProperty('--split', `${p}%`);
+    box.dataset.user = '1';
+  };
+  handle.addEventListener('pointerdown', (e) => { drag = true; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', (e) => { if (drag) set(e.clientX); });
+  handle.addEventListener('pointerup', () => { drag = false; });
+  box.addEventListener('click', (e) => { if (e.target === box || (e.target as HTMLElement).closest('.layer')) set(e.clientX); });
+  handle.querySelector('button')!.addEventListener('keydown', (e) => {
+    const cur = parseFloat(getComputedStyle(box).getPropertyValue('--split')) || 50;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      box.style.setProperty('--split', `${Math.min(96, Math.max(4, cur + (e.key === 'ArrowLeft' ? -5 : 5)))}%`);
+      box.dataset.user = '1';
+    }
+  });
+</script>

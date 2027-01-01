@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'DSH-EDU · 在白板上边画边讲，直到你真懂',
+  description = 'DSH-EDU 是开源个人学伴：120fps 互动白板手写讲题、词级声画同步、全学科可动实验与闭卷复测，拒绝假懂。',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-motion-tier="3">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141D1A" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lxgw-hand.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Runs before first paint: pick theme and motion tier so nothing flashes.
+      (() => {
+        const root = document.documentElement;
+        try {
+          const saved = localStorage.getItem('dsh-edu-theme');
+          if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+          else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+        } catch {}
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = navigator.connection?.saveData === true;
+        const lowEnd = (navigator.deviceMemory ?? 4) <= 2 || (navigator.hardwareConcurrency ?? 4) <= 4;
+        const coarse = matchMedia('(pointer: coarse)').matches || /MicroMessenger/i.test(navigator.userAgent);
+        const tier = reduced ? 0 : saveData || lowEnd ? 1 : coarse ? 2 : 3;
+        root.dataset.motionTier = String(tier);
+        if (tier > 0) {
+          root.classList.add('motion');
+          // If the hero script never starts (blocked, offline), show the finished board.
+          setTimeout(() => { if (!root.dataset.heroReady) root.classList.remove('motion'); }, 3500);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

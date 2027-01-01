@@ -1,0 +1,14 @@
+DSH-EDU website
+Copyright (c) 2026–2027 PolyPilot-Lab / DSH-EDU Contributors
+
+This site is adapted from the site/ directory in PolyPilot-Lab/dsh-edu,
+commit 37da866eac5ad354d78a2420c569d31b70b19c6c, under AGPL-3.0.
+The DSH-EDU emblem and cover artwork follow the same license.
+The DSH-EDU application is derived from DSH Go by ccch1mneyyy and uses
+DeepSeek Harness. This community project is not affiliated with DeepSeek.
+
+The bundled subsets of LXGW WenKai, Caveat and JetBrains Mono retain their
+copyright notices and SIL Open Font License 1.1 in public/fonts/OFL.txt.
+Astro and Lenis use the MIT license. GSAP is distributed under its own
+Standard License (https://gsap.com/standard-license/). These dependencies
+are installed with npm and are not relicensed under the site license.
