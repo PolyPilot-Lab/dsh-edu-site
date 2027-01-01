@@ -148,9 +148,15 @@
 }
 @media (scripting: none) {
   .tool-page .interactive-hint,
-  .tool-page .lab,
+  .tool-page .lab-tabs,
+  .tool-page .lab-panel > :not(noscript),
   .tool-page .board-controls,
-  .tool-page [data-theme-toggle] {
+  [data-theme-toggle] {
     display: none;
   }
+  .tool-page .lab,
+  .tool-page .lab-panel[hidden] {
+    display: block !important;
+  }
+  .tool-page .lab-panel { padding-block: 6px; }
 }

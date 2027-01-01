@@ -36,7 +36,7 @@ def hand_text() -> str:
     return ''.join(text)
 
 
-def run(src: str, dst: str, chars: str) -> None:
+def run(src: str, dst: str, chars: str, family: str = "") -> None:
     opts = subset.Options()
     opts.flavor = 'woff2'
     opts.layout_features = ['kern', 'liga', 'calt']
@@ -46,6 +46,11 @@ def run(src: str, dst: str, chars: str) -> None:
     sub = subset.Subsetter(opts)
     sub.populate(text=chars)
     sub.subset(font)
+    # Avoid carrying a reserved family name into a modified font.
+    if family:
+        for name in font['name'].names:
+            if name.nameID in (1, 3, 4, 6, 16, 18, 21, 25):
+                name.string = family.encode(name.getEncoding())
     subset.save_font(font, dst, opts)
     print(f'{os.path.basename(dst)}: {os.path.getsize(dst) / 1024:.1f} KiB')
 
@@ -58,7 +63,7 @@ def main() -> None:
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     cjk = ''.join(sorted(set(re.findall(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', hand_text()))))
-    run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH)
+    run(a.lxgw, os.path.join(OUT, 'lxgw-hand.woff2'), cjk + ASCII + MATH, 'StudyNotes')
     run(a.caveat, os.path.join(OUT, 'caveat.woff2'), ASCII + MATH)
     run(a.mono, os.path.join(OUT, 'jbmono.woff2'), ASCII + MATH)
 

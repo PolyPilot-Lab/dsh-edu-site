@@ -6,13 +6,6 @@
       <p class="sec-lead interactive-hint">拖动滑杆合成方波、调整概率，或点「下一步」查看矩阵的行变换。</p>
     </header>
 
-    <noscript>
-      <ul>
-        <li>傅里叶合成时，谐波项数增加，方波跳变处的过冲变窄，仍然存在。</li>
-        <li>贝叶斯示例中，患病率为 1%，灵敏度和特异度均为 95%，阳性样本中约有 16.1% 为真阳性。</li>
-        <li>高斯消元时，用第二行减去第一行 x + y + z = 6 的两倍，2x + 3y + z = 11 就变成了 y − z = −1。</li>
-      </ul>
-    </noscript>
     <div class="lab card">
       <div class="lab-tabs" role="tablist" aria-label="实验">
         <button class="lab-tab" role="tab" aria-selected="true" aria-controls="lab-fourier" id="tab-fourier">
@@ -27,6 +20,7 @@
       </div>
 
       <div class="lab-panel" role="tabpanel" id="lab-fourier" aria-labelledby="tab-fourier">
+        <noscript><p>傅里叶合成时，谐波项数增加，方波跳变处的过冲变窄，仍然存在。</p></noscript>
         <div class="lab-head">
           <h3>奇次谐波叠加</h3>
           <span class="predict">叠到 15 项，跳变处的过冲会消失吗？</span>
@@ -41,6 +35,7 @@
       </div>
 
       <div class="lab-panel" role="tabpanel" id="lab-bayes" aria-labelledby="tab-bayes" hidden>
+        <noscript><p>贝叶斯示例中，患病率为 1%，灵敏度和特异度均为 95%，阳性样本中约有 16.1% 为真阳性。</p></noscript>
         <div class="lab-head">
           <h3>阳性样本中有多少是真阳性？</h3>
           <span class="predict">只调高患病率，红色面积占阳性样本的比例会变大吗？</span>
@@ -61,6 +56,7 @@
       </div>
 
       <div class="lab-panel" role="tabpanel" id="lab-matrix" aria-labelledby="tab-matrix" hidden>
+        <noscript><p>高斯消元时，用第二行减去第一行 x + y + z = 6 的两倍，2x + 3y + z = 11 就变成了 y − z = −1。</p></noscript>
         <div class="lab-head">
           <h3>增广矩阵 → 行最简形</h3>
           <span class="predict">用第一行消去第二行的 x，第二行会变成什么？</span>
@@ -87,9 +83,12 @@
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-tab'));
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => {
+      const hash = '#' + tab.getAttribute('aria-controls');
+      if (location.hash !== hash) history.replaceState(history.state, '', hash);
       tabs.forEach((item) => { item.tabIndex = item === tab ? 0 : -1; });
     });
     tab.addEventListener('keydown', (event) => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
       const keys: Record<string, number> = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 };
       const next = keys[event.key];
       if (next == null) return;
