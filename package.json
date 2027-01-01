@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync:release": "node tools/release.mjs"
   },
   "dependencies": {
     "astro": "^7.5.8",

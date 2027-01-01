@@ -1,7 +1,6 @@
 ---
-const REL = 'https://github.com/PolyPilot-Lab/dsh-edu/releases';
-const version = '2.1.0';
-const V = 'v' + version;
+import release from '../data/release.json';
+const mib = (bytes: number) => Math.round(bytes / 1024 ** 2);
 const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
 ---
 
@@ -21,25 +20,26 @@ const GH = 'https://github.com/PolyPilot-Lab/dsh-edu';
       <polygon class="star" points="54,21.5 58,32 68.5,36 58,40 54,50.5 50,40 39.5,36 50,32" fill="#FFD97D"></polygon>
     </svg>
     <header class="sec-head center reveal" style="margin-bottom:0">
-      <p class="eyebrow">DSH-EDU · {V} · AGPL-3.0</p>
+      <p class="eyebrow">DSH-EDU · {release.tag} · AGPL-3.0</p>
       <h2>从自己的第一道题开始。</h2>
       <p class="sec-lead">客户端免费开源。AI 讲题和手写批改需联网，自备模型 API Key，费用按所选服务商的标准计算。默认朗读无需额外的语音密钥。</p>
     </header>
 
     <div class="dl-grid">
-      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-${version}-macos-arm64.zip`}>
-        <b>macOS</b><span>Apple 芯片（arm64）· 约 146 MB</span><span class="go">下载 .zip →</span>
+      <a class="dl card reveal" href={release.macos.url}>
+        <b>macOS</b><span>Apple 芯片（arm64）· 约 {mib(release.macos.bytes)} MiB</span><span class="go">下载 .zip →</span>
       </a>
-      <a class="dl card reveal" href={`${REL}/download/${V}/DSH-EDU-${version}-android-arm64.apk`}>
-        <b>Android</b><span>arm64 侧载 APK · 约 271 MB</span><span class="go">下载 .apk →</span>
+      <a class="dl card reveal" href={release.android.url}>
+        <b>Android</b><span>arm64 侧载 APK · 约 {mib(release.android.bytes)} MiB</span><span class="go">下载 .apk →</span>
       </a>
-      <a class="dl card reveal" href={REL}>
+      <a class="dl card reveal" href={`${GH}/releases`}>
         <b>全部版本</b><span>发行说明与历史安装包</span><span class="go">查看 GitHub Releases →</span>
       </a>
     </div>
 
     <p class="download-links">
-      <a href={`${REL}/download/${V}/SHA256SUMS.txt`}>校验安装包</a>
+      <a href={release.checksums.url}>校验安装包</a>
+      · <a href={release.notes}>本版更新</a>
       · <a href={GH}>查看源码</a>
     </p>
     <details class="honest card reveal">
