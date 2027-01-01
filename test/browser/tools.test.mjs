@@ -5,6 +5,9 @@ import { home, mount } from './home.mjs';
 const motion = { reducedMotion: 'no-preference' };
 const state = (page, value) =>
   page.locator(`#tools[data-playback="${value}"]`).waitFor({ state: 'attached' });
+const currentTool = (p) => p.locator('.demo-picker [aria-selected="true"]').getAttribute('data-demo');
+const autoTurn = (p) => p.getAttribute('#demo-auto', 'aria-checked');
+
 async function show(page, status = 'waiting') {
   await page.evaluate(() => document.getElementById('demo-stage').scrollIntoView({ block: 'center' }));
   await state(page, status);
@@ -42,7 +45,9 @@ test('dragging holds one experiment across idle time, tab changes and scrolling 
   await p.mouse.up();
   await state(p, 'paused');
   assert.equal(await p.inputValue('#home-fourier'), '8');
+  assert.equal(await autoTurn(p), 'false');
   await p.clock.runFor(19000);
+  assert.equal(await currentTool(p), 'labs');
   assert.equal(await p.inputValue('#home-fourier'), '8');
   await p.click('#home-tab-bayes');
   await p.clock.runFor(4500);
@@ -119,6 +124,7 @@ test('without JavaScript the tool links still lead to the complete examples', as
     assert.equal(href, new URL('tools/#' + id, p.url()).pathname + '#' + id);
   }
   assert.equal(await p.isVisible('#demo-play'), false);
+  assert.equal(await p.isVisible('#demo-auto'), false);
   assert.equal(await p.isVisible('#home-fourier'), false);
 });
 
@@ -129,6 +135,7 @@ test('reduced motion interrupts autoplay and low-power devices can still play on
   await state(p, 'playing');
   await p.emulateMedia({ reducedMotion: 'reduce' });
   await state(p, 'paused');
+  assert.equal(await p.isVisible('#demo-auto'), false);
   const chosen = await p.inputValue('#home-fourier');
   await p.clock.runFor(12000);
   assert.equal(await p.inputValue('#home-fourier'), chosen);
@@ -137,10 +144,172 @@ test('reduced motion interrupts autoplay and low-power devices can still play on
   await low.evaluate(() => (document.documentElement.dataset.motionTier = '1'));
   await mount(low);
   await show(low, 'paused');
+  assert.equal(await low.isVisible('#demo-auto'), false);
   await low.clock.runFor(6000);
   assert.equal(await low.inputValue('#home-fourier'), '3');
   await low.click('#demo-play');
   await low.clock.runFor(16500);
   assert.equal(await low.inputValue('#home-fourier'), '15');
   await state(low, 'paused');
+});
+
+test('idle paging shows each tool, waits on the result and varies the experiment each lap', async (t) => {
+  const p = await home(t, { ...motion, width: 390, height: 844 });
+  await show(p);
+  const position = () =>
+    p.evaluate(() => [
+      scrollY,
+      document.querySelector('#records').offsetTop,
+      document.querySelector('#demo-stage').offsetHeight,
+      location.href,
+      document.activeElement.tagName,
+    ]);
+  const start = await position();
+  assert.equal(await autoTurn(p), 'true');
+  await p.clock.runFor(13000);
+  assert.equal(await p.inputValue('#home-fourier'), '15');
+  assert.equal(await p.textContent('#demo-state'), '下一页 · 逐句板书');
+  await p.clock.runFor(1800);
+  assert.equal(await currentTool(p), 'labs');
+  await p.clock.runFor(1100);
+  // The first experiment starts at three terms. Later laps start from the beginning.
+  for (const [lab, duration] of [
+    ['bayes', 10000],
+    ['matrix', 12000],
+    ['fourier', 11000],
+  ]) {
+    for (const [name, ms] of [
+      ['voice', 12000],
+      ['branch', 9300],
+      ['scratch', 10000],
+      ['source', 11500],
+    ]) {
+      assert.equal(await currentTool(p), name);
+      assert.deepEqual(await position(), start);
+      await p.clock.runFor(ms);
+      assert.equal(await currentTool(p), name);
+      assert.equal(await p.locator('#demo-source details').evaluate((node) => node.open), false);
+      await p.clock.runFor(3000);
+    }
+    assert.equal(await currentTool(p), 'labs');
+    assert.equal(await p.getAttribute('#home-tab-' + lab, 'aria-selected'), 'true');
+    assert.deepEqual(await position(), start);
+    await p.clock.runFor(duration + 3000);
+  }
+});
+
+test('the reading pause can be pinned, and automatic paging is explicitly reversible', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(13000);
+  assert.equal(await p.innerText('#demo-play'), '留在本页');
+  await p.click('#demo-play');
+  await p.clock.runFor(24000);
+  assert.equal(await currentTool(p), 'labs');
+  assert.equal(await p.inputValue('#home-fourier'), '15');
+  assert.equal(await autoTurn(p), 'false');
+  await p.click('#demo-auto');
+  await p.clock.runFor(3500);
+  assert.equal(await currentTool(p), 'voice');
+  await p.click('#demo-auto');
+  await p.clock.runFor(19000);
+  assert.equal(await currentTool(p), 'voice');
+  await p.press('#home-voice-step', 'Home');
+  await p.clock.runFor(18000);
+  assert.equal(await p.inputValue('#home-voice-step'), '1');
+});
+
+test('leaving during the reading pause cancels the pending turn and restores reading time', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(14000);
+  await p.evaluate(() => scrollTo(0, 0));
+  await state(p, 'offscreen');
+  await p.clock.runFor(30000);
+  await show(p);
+  await p.clock.runFor(2300);
+  assert.equal(await currentTool(p), 'labs');
+  await p.clock.runFor(1100);
+  assert.equal(await currentTool(p), 'voice');
+});
+
+test('keyboard navigation and direct links keep the chosen tool instead of moving focus', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(13000);
+  await p.press('#choose-labs', 'ArrowDown');
+  await p.clock.runFor(25000);
+  assert.equal(await currentTool(p), 'voice');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'choose-voice');
+  assert.equal(await autoTurn(p), 'false');
+  await p.click('#demo-auto');
+  await p.click('[data-demo-source]');
+  await p.clock.runFor(23000);
+  assert.equal(await currentTool(p), 'source');
+  assert.equal(await autoTurn(p), 'false');
+  assert.ok(p.url().endsWith('#demo-source'));
+  assert.equal(await p.locator('#demo-source details').evaluate((node) => node.open), false);
+});
+
+test('adjusting a later page cancels its imminent turn and preserves the chosen step', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(28500);
+  assert.equal(await currentTool(p), 'voice');
+  assert.equal(await p.textContent('#demo-state'), '下一页 · 分支追问');
+  await p.click('#home-voice-step');
+  await p.clock.runFor(30000);
+  assert.equal(await currentTool(p), 'voice');
+  assert.equal(await autoTurn(p), 'false');
+  assert.equal(await p.inputValue('#home-voice-step'), '3');
+  await p.click('#choose-scratch');
+  await p.click('#choose-voice');
+  await p.clock.runFor(16000);
+  assert.equal(await p.inputValue('#home-voice-step'), '3');
+});
+
+test('the turning page stays within the viewport throughout its entrance', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  // Sample the animation timeline directly, independently of the CI machine's frame rate.
+  await p.evaluate(() => {
+    const panel = document.querySelector('#demo-voice');
+    new MutationObserver(() => {
+      if (!panel.hidden) panel.getAnimations().forEach((animation) => animation.pause());
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  });
+  await p.clock.runFor(15800);
+  assert.equal(await currentTool(p), 'voice');
+  const overflow = await p.locator('#demo-voice').evaluate((panel) => {
+    const [turn] = panel.getAnimations();
+    const end = turn.effect.getComputedTiming().endTime;
+    return Array.from({ length: 11 }, (_, i) => {
+      turn.currentTime = (end * i) / 10;
+      const rect = panel.getBoundingClientRect();
+      return Math.max(
+        0,
+        -rect.left,
+        rect.right - innerWidth,
+        document.documentElement.scrollWidth - innerWidth,
+      );
+    });
+  });
+  assert.equal(Math.max(...overflow), 0);
+});
+
+test('replay works on the first click when only the toolbar is in view', async (t) => {
+  const p = await home(t, motion);
+  await show(p);
+  await p.clock.runFor(13000);
+  assert.equal(await p.innerText('#demo-play'), '留在本页');
+  await p.evaluate(() => {
+    const stage = document.getElementById('demo-stage').getBoundingClientRect();
+    scrollBy(0, stage.top - innerHeight + 120);
+  });
+  await state(p, 'offscreen');
+  assert.equal(await p.innerText('#demo-play'), '重播演示');
+  await p.click('#demo-play');
+  await p.clock.runFor(1100);
+  assert.equal(await p.getAttribute('#tools', 'data-playback'), 'playing');
+  assert.ok(+(await p.inputValue('#home-fourier')) < 5);
 });

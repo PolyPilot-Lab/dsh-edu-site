@@ -7,28 +7,37 @@ export function mountHomeTools() {
   const section = byId('tools');
   const stage = byId('demo-stage');
   const play = byId('demo-play');
+  const turn = byId('demo-auto');
   const bar = byId('demo-progress');
   const picker = section.querySelector<HTMLElement>('.demo-picker')!;
   const tabs = [...picker.querySelectorAll<HTMLAnchorElement>('[data-demo]')];
   const panels = tabs.map((tab) => byId('demo-' + tab.dataset.demo));
   const narrow = matchMedia('(max-width: 930px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const automatic = Number(document.documentElement.dataset.motionTier) >= 2;
+  const automatic =
+    Number(document.documentElement.dataset.motionTier) >= 2 && 'IntersectionObserver' in window;
+  const labels = tabs.map((tab) => tab.querySelector('strong')!.textContent);
+  let page = 0;
+  let touring = false;
   const examples = {
-    labs: mountHomeLab(byId('demo-labs'), select),
+    labs: mountHomeLab(byId('demo-labs'), () => {
+      setTour(false);
+      select();
+    }),
     voice: mountHomeVoice(byId('demo-voice')),
     branch: mountBranch(byId('demo-branch')),
     scratch: mountHomeScratch(byId('demo-scratch')),
     source: mountReference(byId('demo-source')),
   };
   // A hand-adjusted value belongs to its own lesson, including each experiment.
-  // Only an explicit press of Play can advance that lesson again, once.
+  // Play advances that lesson once. Turning the tour back on releases the holds.
   const held = new Set<HTMLInputElement>();
-  let example = examples.labs;
+  let example: (typeof examples)[keyof typeof examples] = examples.labs;
   let slider: HTMLInputElement;
   let visible = false;
   let frame = 0;
   let timer = 0;
+  let transition: Animation | undefined;
   let progress = 0;
   let pending: {
     start: PointerEvent;
@@ -38,22 +47,40 @@ export function mountHomeTools() {
     pinch?: boolean;
   } | null = null;
 
+  function setTour(enabled: boolean) {
+    turn.hidden = !automatic || reduced.matches;
+    touring = enabled && !turn.hidden;
+    turn.setAttribute('aria-checked', String(touring));
+  }
+  function nextPage() {
+    return (page + 1) % tabs.length;
+  }
+  function awaitingTurn() {
+    return touring && section.dataset.playback === 'waiting' && progress >= 1;
+  }
   function display(state: 'paused' | 'playing' | 'waiting' | 'offscreen') {
     section.dataset.playback = state;
     const playing = state === 'playing';
+    const turning = awaitingTurn();
     const end = progress >= 1;
     const manual = held.has(slider);
     const action = end ? '重播演示' : manual && progress > 0 ? '继续演示' : '播放演示';
-    play.querySelector('span')!.textContent = playing ? '暂停演示' : action;
-    play.querySelector('path')!.setAttribute('d', playing ? 'M7 3v14M13 3v14' : 'M5 3l11 7-11 7Z');
+    play.querySelector('span')!.textContent = turning ? '留在本页' : playing ? '暂停演示' : action;
+    play.querySelector('path')!.setAttribute('d', playing || turning ? 'M7 3v14M13 3v14' : 'M5 3l11 7-11 7Z');
     const status = byId('demo-state');
-    if (playing) status.textContent = '拖动即可暂停';
+    if (turning) {
+      const next = nextPage();
+      const name = tabs[next].dataset.demo === 'labs' ? examples.labs.nextLabel() : labels[next];
+      status.textContent = '下一页 · ' + name;
+    } else if (playing) status.textContent = '拖动即可暂停';
     else if (state === 'waiting') status.textContent = end ? '稍后自动重播' : '静置后自动播放，拖动即停';
     else if (manual) status.textContent = end ? '演示结束' : '已暂停，保留当前进度';
     else status.textContent = '拖动试试，或点播放演示';
   }
   function stop() {
     clearTimeout(timer);
+    transition?.cancel();
+    transition = undefined;
     cancelAnimationFrame(frame);
     timer = frame = 0;
   }
@@ -75,7 +102,22 @@ export function mountHomeTools() {
   }
   function waitForIdle() {
     clearTimeout(timer);
-    timer = window.setTimeout(start, progress >= 1 ? 5500 : 2800);
+    if (awaitingTurn()) timer = window.setTimeout(advance, 3000);
+    else timer = window.setTimeout(start, progress >= 1 ? 5500 : 2800);
+  }
+  function advance() {
+    if (!touring || !available() || pending || reduced.matches) return schedule();
+    // One experiment per pass keeps all five tools in view during the first lap.
+    const next = nextPage();
+    if (tabs[next].dataset.demo === 'labs') examples.labs.advance();
+    choose(next, 'tour');
+    transition = panels[next].animate(
+      [
+        { opacity: 0.25, transform: 'perspective(1000px) translateX(10px) rotateY(5deg)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+    );
   }
   function start() {
     stop();
@@ -94,14 +136,21 @@ export function mountHomeTools() {
     tick(last);
   }
   function hold() {
+    setTour(false);
     held.add(slider);
     stop();
     sync();
     display('paused');
   }
+  turn.addEventListener('click', () => {
+    setTour(!touring);
+    // Only an explicit opt-in can release a previous manual stop.
+    if (touring) held.clear();
+    if (!frame) schedule();
+  });
   play.addEventListener('click', () => {
-    held.add(slider);
-    if (frame) return hold();
+    if (frame || awaitingTurn()) return hold();
+    if (!touring) held.add(slider);
     if (!visible) stage.scrollIntoView({ block: 'center' });
     start();
   });
@@ -151,8 +200,20 @@ export function mountHomeTools() {
   stage.addEventListener('input', (event) => {
     if (event.target === slider) hold();
   });
-  stage.addEventListener('focusin', (event) => {
-    if (!pending && event.target === slider && slider.matches(':focus-visible')) hold();
+  // Home, End or an arrow at a limit may not emit input. Still honour the key.
+  stage.addEventListener('keydown', (event) => {
+    if (event.target === slider && /^(Arrow(Left|Right|Up|Down)|Home|End|PageUp|PageDown)$/.test(event.key))
+      hold();
+  });
+  section.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (pending || !(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
+    if (target === slider || target.tagName === 'SUMMARY') hold();
+    // Never hide a focused tab or its panel beneath keyboard navigation.
+    else if (touring && target.matches('[role="tab"]')) {
+      setTour(false);
+      if (!frame) schedule();
+    }
   });
   stage.querySelector('summary')!.addEventListener('click', hold);
 
@@ -165,13 +226,22 @@ export function mountHomeTools() {
     { passive: true },
   );
 
-  function select() {
+  function select(advanceNow = false) {
     pending = null;
     slider = [...stage.querySelectorAll('input')].find((input) => !input.closest('[hidden]'))!;
-    schedule();
+    if (advanceNow) {
+      progress = 0;
+      start();
+    } else schedule();
   }
-  function choose(index: number) {
-    if (location.hash.startsWith('#demo-') && location.hash !== '#' + panels[index].id) {
+  function choose(index: number, source: 'manual' | 'initial' | 'tour' = 'manual') {
+    page = index;
+    setTour(source !== 'manual');
+    if (
+      source === 'manual' &&
+      location.hash.startsWith('#demo-') &&
+      location.hash !== '#' + panels[index].id
+    ) {
       history.replaceState(null, '', '#' + panels[index].id);
     }
     tabs.forEach((tab, i) => {
@@ -181,9 +251,9 @@ export function mountHomeTools() {
       panels[i].hidden = i !== index;
     });
     byId('demo-number').textContent = '0' + (index + 1);
-    byId('demo-name').textContent = tabs[index].querySelector('strong')!.textContent;
+    byId('demo-name').textContent = labels[index];
     example = examples[tabs[index].dataset.demo as keyof typeof examples];
-    select();
+    select(source === 'tour');
   }
   const orientation = () =>
     picker.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
@@ -236,7 +306,7 @@ export function mountHomeTools() {
   }
   window.addEventListener('hashchange', openLink);
   if (panels.some((panel) => '#' + panel.id === location.hash)) openLink();
-  else choose(0);
+  else choose(0, 'initial');
   section.dataset.ready = '';
   if ('IntersectionObserver' in window)
     new IntersectionObserver(
@@ -249,7 +319,10 @@ export function mountHomeTools() {
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', schedule);
-  reduced.addEventListener('change', schedule);
+  reduced.addEventListener('change', () => {
+    setTour(false);
+    schedule();
+  });
   const modal = new MutationObserver(schedule);
   document
     .querySelectorAll('dialog')

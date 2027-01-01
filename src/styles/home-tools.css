@@ -90,6 +90,8 @@
   opacity: 1;
 }
 #demo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-area: stage;
   min-width: 0;
   align-self: start;
@@ -142,6 +144,32 @@
   background: none;
   padding: 0;
 }
+#demo-auto {
+  gap: 7px;
+  font-weight: 500;
+}
+#demo-auto span {
+  width: 29px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--ink-3);
+  transition: background 0.2s;
+}
+#demo-auto span::after {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--canvas);
+  transition: transform 0.24s var(--ease-ink);
+}
+#demo-auto[aria-checked='true'] span {
+  background: var(--accent);
+}
+#demo-auto[aria-checked='true'] span::after {
+  transform: translateX(12px);
+}
 #demo-progress {
   position: absolute;
   left: 0;
@@ -152,7 +180,15 @@
   transform: scaleX(0);
   background: var(--gold);
 }
+/* Share one grid cell so changing tools cannot displace the page below. */
+#demo-stage .demo-panel[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
 .demo-panel {
+  grid-area: 2 / 1;
+  min-width: 0;
+  transform-origin: left center;
   padding: 22px 0 18px;
   min-height: 415px;
   scroll-margin-top: 70px;
@@ -286,6 +322,22 @@
   }
   .demo-caption {
     font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .demo-bar > div,
+  .demo-bar button,
+  #demo-auto {
+    gap: 6px;
+  }
+  #demo-transport {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The next tab and its controls must be focusable in the same keystroke. */
+  #demo-stage * {
+    transition-property: none;
   }
 }
 @media (scripting: none) {
