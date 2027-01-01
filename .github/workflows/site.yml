@@ -31,19 +31,22 @@ jobs:
         with:
           node-version: 22.24.0
           cache: npm
-      - name: Sync the latest complete application release
+      - name: Sync the application release and GitHub project counts
         id: sync
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           node tools/release.mjs
+          curl --fail --silent --show-error --max-time 10 "${SITE_URL%/}/credits.json" -o "$RUNNER_TEMP/live-credits.json" || rm -f "$RUNNER_TEMP/live-credits.json"
+          node tools/credits.mjs "$RUNNER_TEMP/live-credits.json"
           if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
              curl --fail --silent --show-error --max-time 15 "${SITE_URL%/}/site-revision.txt" -o "$RUNNER_TEMP/live-revision.txt" &&
              [[ "$(<"$RUNNER_TEMP/live-revision.txt")" == "$GITHUB_SHA" ]] &&
              curl --fail --silent --show-error --max-time 15 "${SITE_URL%/}/release.json" -o "$RUNNER_TEMP/live.json" &&
-             jq -es 'length == 2 and .[0] == .[1]' src/data/release.json "$RUNNER_TEMP/live.json" >/dev/null; then
-            echo 'The published site and manifest are current.'
+             jq -es 'length == 2 and .[0] == .[1]' src/data/release.json "$RUNNER_TEMP/live.json" >/dev/null &&
+             jq -es 'length == 2 and .[0] == .[1]' src/data/credits.json "$RUNNER_TEMP/live-credits.json" >/dev/null; then
+            echo 'The published site, release and credits are current.'
             echo 'publish=false' >> "$GITHUB_OUTPUT"
           else
             echo 'publish=true' >> "$GITHUB_OUTPUT"

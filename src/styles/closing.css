@@ -140,6 +140,7 @@
   justify-content: space-between;
   gap: 10px 24px;
 }
+.footer > .container > span a { white-space: nowrap; }
 .footer a {
   color: var(--ink-2);
   text-underline-offset: 3px;
