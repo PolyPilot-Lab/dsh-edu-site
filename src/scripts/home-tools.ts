@@ -17,9 +17,32 @@ export function mountHomeTools() {
   const section = document.getElementById('tools')!;
   const nav = document.getElementById('nav')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const automatic = Number(document.documentElement.dataset.motionTier) >= 2;
+  const capable = Number(document.documentElement.dataset.motionTier) >= 2;
+  const toggle = section.querySelector<HTMLButtonElement>('.guide-switch')!;
+  const guided = () => capable && !reduced.matches && toggle.getAttribute('aria-checked') === 'true';
   type Player = ReturnType<typeof mountPlayer>;
   let active: Player | undefined;
+  let touchPan = false;
+  // On short screens the illustration may scroll above the nav. Keep the
+  // actual experiment in view rather than pinning only the chapter footer.
+  const sizes = 'ResizeObserver' in window ? new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const scene = entry.target as HTMLElement;
+      const stage = scene.querySelector<HTMLElement>('.demo-stage')!;
+      scene.style.setProperty('--frame-size', scene.offsetHeight + 'px');
+      scene.style.setProperty('--stage-start', stage.offsetTop + 'px');
+    }
+  }) : null;
+
+  // A vertical swipe begun on a range is page navigation. A pinch can also
+  // produce scroll events after the browser cancels the original pointers.
+  document.addEventListener('touchstart', (event) => {
+    touchPan = event.touches.length > 1 || event.target instanceof HTMLInputElement;
+  }, { passive: true });
+  const resetPan = () => { touchPan = false; };
+  document.addEventListener('scrollend', resetPan);
+  document.addEventListener('wheel', resetPan, { passive: true });
+  document.addEventListener('keydown', resetPan);
 
   function activate(player?: Player) {
     if (player === active) return;
@@ -30,6 +53,8 @@ export function mountHomeTools() {
   }
 
   function mountPlayer(row: HTMLElement) {
+    const scene = row.querySelector<HTMLElement>('.demo-frame')!;
+    sizes?.observe(scene);
     const stage = row.querySelector<HTMLElement>('.demo-stage')!;
     const buddy = row.querySelector<HTMLButtonElement>('.demo-buddy')!;
     const teacher = row.querySelector<HTMLElement>('.tutor-speech')!;
@@ -39,6 +64,7 @@ export function mountHomeTools() {
     const play = row.querySelector<HTMLButtonElement>('.demo-play')!;
     const status = row.querySelector<HTMLElement>('.demo-state')!;
     const bar = row.querySelector<HTMLElement>('.demo-progress')!;
+    const meter = row.querySelector<HTMLElement>('.chapter-meter .current')!;
     const selected = () => sliders.find((input) => !input.closest('[hidden]'))!;
     // Each slider retains its own manual stop, even across lab switches and scrolling.
     const held = new Set<HTMLInputElement>();
@@ -46,6 +72,7 @@ export function mountHomeTools() {
     const lesson: Lesson = lessons[row.id as keyof typeof lessons](stage, () => {
       rotateLabs = false;
       pending = null;
+      position = undefined;
       slider = selected();
       showHint(false);
       schedule();
@@ -54,6 +81,8 @@ export function mountHomeTools() {
     let frame = 0;
     let timer = 0;
     let progress = 0;
+    let position: number | undefined;
+    let anchor: { at: number; value: number } | undefined;
     let pending: {
       start: PointerEvent;
       value: string;
@@ -83,6 +112,7 @@ export function mountHomeTools() {
       timer = frame = 0;
     }
     function updateProgress() {
+      meter.style.setProperty('--scene-progress', String(progress));
       bar.style.transform = 'scaleX(' + progress + ')';
       const cue = tutorLine(slider.id, slider.valueAsNumber);
       if (cue && line.textContent !== cue) line.textContent = cue;
@@ -95,16 +125,56 @@ export function mountHomeTools() {
       stop();
       progress = lesson.sync();
       updateProgress();
-      if (!available()) return display('offscreen');
-      if (held.has(slider) || !automatic || reduced.matches || pending) return display('paused');
+      anchor = undefined;
+      if (!available()) {
+        position = undefined;
+        return display('offscreen');
+      }
+      if (held.has(slider) || !guided() || pending) return display('paused');
       display('waiting');
       waitForIdle();
+    }
+    function scrub() {
+      if (!guided() || held.has(slider) || pending || !available()) return;
+      const travel = row.offsetHeight - scene.offsetHeight;
+      const top = parseFloat(getComputedStyle(scene).top);
+      if (travel <= 0 || !Number.isFinite(top)) return;
+      const last = position;
+      position = Math.max(0, Math.min(1, (top - row.getBoundingClientRect().top) / travel));
+      if (last === position) return;
+      if (touchPan || (window.visualViewport?.scale ?? 1) > 1) {
+        anchor = undefined;
+        return;
+      }
+      // A link or restored scroll position enters the scene without seeking.
+      // After idle playback, map both remaining stretches through the current
+      // frame, so the first wheel tick doesn't jump back to an older value.
+      if (last === undefined) return;
+      if (!anchor) {
+        // Idle playback can finish halfway down the track. Keep the last frame
+        // until a reversal, then rewind from the reader's latest position.
+        if (progress === 1 && position > last) return;
+        // Entering an unplayed scene from below starts at the track position.
+        const enteringBackwards = progress === 0 && position < last;
+        anchor = { at: last, value: enteringBackwards ? last : progress };
+      }
+      const { at, value } = anchor;
+      const next = position === at ? value : position < at
+        ? value * position / at
+        : value + (1 - value) * (position - at) / (1 - at);
+      if (next === progress) return;
+      const stateChanged = frame || (progress === 1) !== (next === 1);
+      stop();
+      progress = next;
+      lesson.frame(progress);
+      updateProgress();
+      if (stateChanged) display('waiting');
     }
     function waitForIdle() {
       if (row.dataset.playback !== 'waiting') return;
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        if (!available() || pending || reduced.matches) return schedule();
+        if (!available() || pending || !guided()) return schedule();
         if (progress >= 1 && rotateLabs && 'advance' in lesson) {
           lesson.advance();
           slider = selected();
@@ -115,6 +185,7 @@ export function mountHomeTools() {
     function start() {
       if (!available() || pending) return schedule();
       stop();
+      anchor = undefined;
       if (progress >= 1) progress = 0;
       display('playing');
       let last = performance.now();
@@ -213,7 +284,7 @@ export function mountHomeTools() {
       if (target.matches('[role="tab"]')) rotateLabs = false;
     });
     stage.querySelector('summary')?.addEventListener('click', hold);
-    const player = { row, stage, schedule, stop, waitForIdle };
+    const player = { row, stage, schedule, stop, scrub, waitForIdle };
     schedule();
     return player;
   }
@@ -235,7 +306,8 @@ export function mountHomeTools() {
       // On tall screens the next example may be closer to center even though
       // the reader has just navigated to this one via a fragment link.
       if (player.row.matches(':target')) {
-        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) +
+          parseFloat(getComputedStyle(player.row).scrollMarginTop);
         if (Math.abs(player.row.getBoundingClientRect().top - inset) < 2) return activate(player);
       }
       const delta = Math.abs(rect.top + rect.height / 2 - center);
@@ -251,6 +323,7 @@ export function mountHomeTools() {
   }
   document.addEventListener('scroll', () => {
     pickStage();
+    active?.scrub();
     active?.waitForIdle();
   }, { passive: true });
   window.addEventListener('resize', pickStage);
@@ -261,11 +334,20 @@ export function mountHomeTools() {
     refresh();
   });
   document.addEventListener('visibilitychange', refresh);
-  reduced.addEventListener('change', refresh);
+  function updateMode() {
+    section.toggleAttribute('data-guided', guided());
+    pickStage();
+    refresh();
+  }
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-checked', String(toggle.getAttribute('aria-checked') !== 'true'));
+    updateMode();
+  });
+  reduced.addEventListener('change', updateMode);
   const modal = new MutationObserver(refresh);
   document.querySelectorAll('dialog').forEach((dialog) =>
     modal.observe(dialog, { attributes: true, attributeFilter: ['open'] }),
   );
   if ('ResizeObserver' in window) new ResizeObserver(pickStage).observe(section);
-  pickStage();
+  updateMode();
 }

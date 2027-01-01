@@ -13,6 +13,7 @@ const examples = [
   {
     id: 'labs',
     label: '互动实验',
+    headline: '先猜，再动手验证。',
     hint: '波形、概率、矩阵，挑一个实验。先猜结果，再拖动滑杆验证。',
     icon: 'M2 12h20M2 12C6 -7 10 31 14 12S21 12 22 12',
     tips: [
@@ -25,6 +26,7 @@ const examples = [
   {
     id: 'voice',
     label: '逐句板书',
+    headline: '漏听了？退一句。',
     hint: '跟着讲解拼出一个正方形。没看清哪一块，就往回拖一句。',
     icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
     tips: [
@@ -35,6 +37,7 @@ const examples = [
   {
     id: 'branch',
     label: '分支追问',
+    headline: '追问这一步。',
     hint: '例 03 已经算出了面积。如果上限再往右挪一点，面积会多出多少？',
     icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
     tips: [
@@ -45,6 +48,7 @@ const examples = [
   {
     id: 'scratch',
     label: '草稿批注',
+    headline: '找到出错的那一行。',
     hint: '先读一遍草稿，再拉开批注。看看你找到的错和红笔圈出的是不是同一处。',
     icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
     tips: [
@@ -55,6 +59,7 @@ const examples = [
   {
     id: 'source',
     label: '讲义原页',
+    headline: '先做，再揭答案。',
     hint: '跟着高亮逐项核对公式。答案先遮住，等你算完再揭开。',
     icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
     tips: [
@@ -66,34 +71,40 @@ const examples = [
 ---
 
 <section id="tools" aria-labelledby="tools-title">
-  <div class="container">
-    <header class="demo-heading">
-      <div>
-        <p class="eyeline">工具示例</p>
-        <h2 id="tools-title">卡在哪一步？</h2>
-        <p class="buddy-guide">跟溟月学，点皮皮看提示。</p>
-      </div>
-      <nav class="demo-index" aria-label="跳到工具示例">
-        {examples.map(({ id, label, icon }) => (
-          <a href={'#demo-' + id} id={'choose-' + id}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d={icon} />
-            </svg>
-            {label}
-          </a>
-        ))}
-      </nav>
-    </header>
-    <Bamboo />
-    {examples.map(({ id, label, hint, tips, Demo }, i) => (
-      <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
+  <header class="container demo-heading">
+    <div>
+      <p class="eyeline">五种工具 · 七个示例</p>
+      <h2 id="tools-title">卡在哪一步？</h2>
+      <p class="buddy-guide">跟溟月学，点皮皮看提示。</p>
+      <button class="guide-switch" type="button" role="switch" aria-checked="true" aria-label="滚动与自动演示">
+        <span aria-hidden="true"></span>
+        <span class="on">滚动看变化，停下接着播</span>
+        <span class="off">已关闭滚动与自动演示</span>
+      </button>
+    </div>
+    <nav class="demo-index" aria-label="跳到工具示例">
+      {examples.map(({ id, label, icon }) => (
+        <a href={'#demo-' + id} id={'choose-' + id}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+          {label}
+        </a>
+      ))}
+    </nav>
+  </header>
+  <Bamboo />
+  {examples.map(({ id, label, headline, hint, tips, Demo }, i) => (
+    <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
+      <div class="container demo-frame">
         <header class="demo-intro">
           <StudyBuddy id={id} label={label} />
           <div>
-            <p class="demo-title" id={'title-' + id}>
-              <span aria-hidden="true">0{i + 1}</span>{label}
-            </p>
+            <div class="demo-title" id={'title-' + id}>
+              <span class="lesson-number">0{i + 1}　/　{label}</span>
+              <strong>{headline}</strong>
+            </div>
             <p class="demo-hint" id={'hint-' + id}>
               <span class="demo-summary">{hint}</span>
               <span class="tutor-speech"><b>溟月</b><span class="tutor-line"></span></span>
@@ -119,9 +130,18 @@ const examples = [
             <Demo />
           </div>
         </div>
-      </section>
-    ))}
-  </div>
+        <nav class="chapter-links" aria-label={label + '的章节导航'}>
+          <a href="#tools">↑ 演示目录</a>
+          <div class="chapter-meter" aria-hidden="true">
+            {examples.map((_, j) => <i class:list={{ seen: j < i, current: j === i }} />)}
+          </div>
+          <a href={i === examples.length - 1 ? '#download' : '#demo-' + examples[i + 1].id}>
+            {i === examples.length - 1 ? '下载客户端' : examples[i + 1].label} ↓
+          </a>
+        </nav>
+      </div>
+    </section>
+  ))}
 </section>
 
 <script>
