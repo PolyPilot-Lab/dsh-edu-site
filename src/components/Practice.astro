@@ -35,7 +35,7 @@ import GitHubButton from './GitHubButton.astro';
           </svg>
         </a>
         <GitHubButton />
-        <span class="platforms">Android 手机和平板 · Mac <a href="#demo-labs">网页试学 →</a></span>
+        <span class="platforms">Android 手机和平板 · Mac <a href="#trial">网页试学 →</a></span>
         <StarLink />
       </div>
 
@@ -92,5 +92,7 @@ import GitHubButton from './GitHubButton.astro';
 
 <script>
   import { mountPractice } from '../scripts/practice';
+  import { mountTangentTrial } from '../scripts/tangent';
   mountPractice();
+  mountTangentTrial();
 </script>

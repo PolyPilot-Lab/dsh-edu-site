@@ -1,0 +1,99 @@
+.tangent {
+  padding-block: clamp(46px, 6.4vw, 92px);
+  border-top: 1px solid var(--hairline);
+  background: radial-gradient(ellipse 46% 72% at 73% 56%, var(--glow-bloom-a), transparent),
+    linear-gradient(145deg, var(--canvas), var(--canvas-bottom));
+}
+.trial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 22px clamp(26px, 6vw, 84px);
+}
+.trial-grid header { align-self: end; }
+.trial-grid .eyeline { margin-bottom: 12px; }
+.trial-grid .deck { margin: 14px 0 0; font-size: clamp(15px, 1.32vw, 18px); }
+.tangent-sheet {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-board);
+}
+.trial-label, .trial-controls label, .trial-actions, .trial-stamp, .trial-about summary {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.trial-label { font-size: 14px; color: var(--ink-2); }
+.trial-label strong { color: var(--ink); font-size: clamp(18px, 2vw, 24px); }
+#trial-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 14px 6px;
+  background: radial-gradient(circle, var(--dot) 1px, transparent 1.2px) 50% 50% / 17px 17px;
+  font-size: 21px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.tangent-sheet:has(#trial-x:enabled) #trial-plot { cursor: ew-resize; }
+.trial-controls label { font-size: 17px; color: var(--accent); }
+#trial-coord { width: 5em; font-variant-numeric: tabular-nums; }
+#trial-x { height: 44px; flex: 1; min-width: 0; margin: 0; accent-color: var(--mark); cursor: ew-resize; touch-action: pan-y pinch-zoom; }
+#trial-feedback { min-height: 3.3em; margin: 6px 0 10px; color: var(--ink-2); }
+.trial-actions button {
+  cursor: pointer;
+  min-height: 44px;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0 1.25em;
+  border-radius: 100px;
+  font-weight: 600;
+  border: 0;
+}
+#trial-hint { color: var(--accent); background: var(--surface-low); }
+.trial-actions button:disabled, #trial-x:disabled { cursor: default; opacity: .65; }
+.trial-actions button:enabled:hover { text-decoration: underline; text-underline-offset: .22em; }
+.trial-about { color: var(--ink-2); }
+.trial-about p { margin: 0; }
+.trial-about .trial-stamp {
+  border-block: 1px solid var(--rule);
+  padding: 10px 0;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+#trial-state {
+  color: var(--accent);
+  padding: 0 .25em;
+  background: linear-gradient(transparent 65%, var(--accent-soft) 65%);
+}
+.trial-about summary, .trial-about a {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--accent);
+}
+.trial-about details { margin-block: 5px; }
+.trial-about summary::-webkit-details-marker { display: none; }
+.trial-about summary::after { content: '+'; font-size: 21px; }
+.trial-about details[open] summary::after { content: '−'; }
+.trial-about a { display: inline-flex; align-items: center; text-underline-offset: 4px; }
+.trial-about small { color: var(--ink-3); font-size: 13px; }
+@media (max-width: 840px) {
+  .trial-grid { grid-template-columns: minmax(0, 1fr); max-width: 636px; gap: 18px; }
+  .tangent-sheet { grid-area: auto; }
+  .trial-grid .deck { margin-top: 8px; }
+}
+@media (max-width: 520px) {
+  .trial-grid .eyeline { margin-bottom: 6px; }
+  .trial-label, .trial-about, #trial-feedback { font-size: 14px; }
+  #trial-plot { font-size: 24px; }
+  .trial-actions button { font-size: 14px; padding-inline: 1em; }
+  #trial-feedback { margin-block: 2px 10px; }
+}
+@media (max-height: 630px) and (max-width: 520px) {
+  .tangent { padding-top: 20px; }
+  .trial-grid { gap: 12px; }
+  #trial-plot { margin-block: 4px; }
+}

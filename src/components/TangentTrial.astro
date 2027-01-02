@@ -1,0 +1,78 @@
+---
+import { tangents, construction, curve, px } from '../lib/tangent';
+import '../styles/tangent.css';
+const first = tangents[0];
+const { cx, cy, line, target } = construction(first, first.start);
+---
+<section id="trial" class="tangent" aria-labelledby="trial-title" tabindex="-1">
+  <div class="container trial-grid">
+    <header>
+      <p class="eyeline">网页试学　/　微积分</p>
+      <h2 id="trial-title">切线在哪儿变平？</h2>
+      <p class="deck">拖动蓝点，让蓝色切线和水平虚线重合。</p>
+    </header>
+
+    <div class="tangent-sheet">
+      <div class="trial-label">
+        <strong id="trial-formula">y = {first.formula}</strong>
+        <span id="trial-count">第 1 题 / 共 {tangents.length} 题</span>
+      </div>
+      <svg id="trial-plot" viewBox="0 0 520 272" width="520" height="272" role="img" aria-labelledby="trial-chart-title">
+        <title id="trial-chart-title">函数曲线与蓝点处的切线</title>
+        <defs>
+          <clipPath id="trial-frame"><rect x="14" y="6" width="492" height="230" /></clipPath>
+          <linearGradient id="trial-wash" x2="0" y2="1">
+            <stop stop-color="var(--paint)" stop-opacity=".25"/>
+            <stop offset="1" stop-color="var(--paint)" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="var(--outline)" stroke-width="1.4">
+          <path d="M22 236H501l-6-4m6 4-6 4M260 246V8l-4 6m4-6 4 6"/>
+          {[-2,-1,0,1,2].map((x) => (
+            <g>
+              <path d={`M${px(x)} 236v5`}/>
+              <text x={px(x)} y="263" text-anchor="middle" fill="var(--ink-2)" stroke="none">{x}</text>
+            </g>
+          ))}
+        </g>
+        <g fill="var(--ink-2)"><text x="498" y="261">x</text><text x="239" y="22">y</text></g>
+        <path id="trial-area" d={curve(first) + 'V236H52Z'} fill="url(#trial-wash)" />
+        <path id="trial-curve" d={curve(first)} fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+        <g clip-path="url(#trial-frame)" stroke="var(--mark)" stroke-width="3.5" fill="none">
+          <path id="trial-target" d={target} stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="9 7"/>
+          <path id="trial-line" d={line} />
+          <path id="trial-drop" d={`M${cx} ${cy} V236`} stroke-width="2" stroke-dasharray="4 6"/>
+        </g>
+        <g id="trial-point" transform={`translate(${cx} ${cy})`}>
+          <circle r="23" fill="var(--mark)" opacity=".14"/>
+          <circle r="10" stroke="var(--card)" stroke-width="3" fill="var(--mark)"/>
+        </g>
+      </svg>
+      <div class="trial-controls" hidden>
+        <label for="trial-x"><span id="trial-coord">x = {first.start}</span>
+          <input type="range" id="trial-x" min="-2" max="2" step="0.25" value={first.start}
+            aria-label="切点的横坐标 x" aria-describedby="trial-title trial-feedback" />
+        </label>
+        <p id="trial-feedback" role="status">这一次，目标斜率是 0。</p>
+        <div class="trial-actions">
+          <button type="button" id="trial-hint">看一步提示</button>
+          <button type="button" id="trial-check">核对切线</button>
+        </div>
+      </div>
+      <noscript>
+        <p>令导数 2x − 1 等于 0，得到 x = 0.5。开启 JavaScript 后即可拖动蓝点试做。</p>
+      </noscript>
+    </div>
+
+    <div class="trial-about">
+      <p class="trial-stamp"><span>本次练习</span><strong id="trial-state">尚未作答</strong></p>
+      <p>看过提示或答错后再做对，会记为「待独立过」。换一道题，第一次就独立答对，才记为「独立过」。</p>
+      <details>
+        <summary>教学 Harness 怎么判断？</summary>
+        <p>客户端用本机工具验算，单独记录你看过的提示和答案。即使 AI 说你答对了，学习账本也会拦住把受助原题直接记成「独立过」的请求。</p>
+        <a href="https://github.com/PolyPilot-Lab/dsh-edu/blob/main/app/assets/skills/dsh-edu/ledger.mjs">查看学习账本源码 ↗</a>
+      </details>
+      <small>预设题目，本机核对。刷新网页后重置。</small>
+    </div>
+  </div>
+</section>
