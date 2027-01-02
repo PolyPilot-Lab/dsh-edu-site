@@ -1,5 +1,5 @@
 import { evaluate, type Attempt } from '../lib/practice';
-import { at, construction, curve, snapX, tangents } from '../lib/tangent';
+import { at, construction, curve, formula, px, snapX, type Challenge } from '../lib/tangent';
 
 export function mountTangentTrial() {
   const root = document.querySelector<HTMLElement>('#trial')!;
@@ -9,31 +9,32 @@ export function mountTangentTrial() {
   const check = get<HTMLButtonElement>('check');
   const hint = get<HTMLButtonElement>('hint');
   const feedback = get('feedback');
+  const tangents: Challenge[] = JSON.parse(root.dataset.challenges!);
   let index = 0;
   let attempt: Attempt = 'fresh';
   let q = tangents[0];
   const heading = get('title');
   const intro = root.querySelector<HTMLElement>('.deck')!;
-  const initial = { heading: heading.textContent, intro: intro.textContent };
+  const fmt = (value: number) => String(value).replace('-', '−');
 
   function draw() {
     const x = slider.valueAsNumber;
-    const { cx, cy, line, target } = construction(q, x);
+    const { cx, cy, line, slope, stiffness } = construction(q, x);
     get('point').setAttribute('transform', `translate(${cx} ${cy})`);
-    get('target').setAttribute('d', target);
+    get('slope').textContent = fmt(slope);
+    get('stiffness').textContent = fmt(stiffness);
+    slider.setAttribute('aria-valuetext', `x = ${x}，斜率 ${slope}，刚度 ${stiffness}`);
     get('line').setAttribute('d', line);
     get('drop').setAttribute('d', `M${cx} ${cy} V236`);
     get('coord').textContent = `x = ${x}`;
-    get('chart-title').textContent = `y = ${q.formula}，切点横坐标 ${x}`;
-    feedback.textContent = attempt === 'hinted'
-      ? `令导数 ${q.derivative} = ${q.slope}，算一算 x。`
-      : `这一次，目标斜率是 ${q.slope}。`;
+    get('chart-title').textContent = `${formula(q)}，切点横坐标 ${x}`;
+    feedback.textContent = attempt === 'hinted' ? q.hint : '蓝线是切线。合力等于势能斜率的相反数。';
   }
 
   // A tap adjusts the graph. A vertical swipe or a pinch should only move the page.
   let drag: { pointerId: number; clientX: number; clientY: number; range: boolean } | null = null;
   let pending: number | undefined;
-  let initialX = q.start;
+  let initialX: number = q.start;
   function start(event: PointerEvent) {
     if (!event.isPrimary) {
       drag = null;
@@ -98,16 +99,15 @@ export function mountTangentTrial() {
       index = (index + 1) % tangents.length;
       q = tangents[index];
       attempt = 'fresh';
-      heading.textContent = q.slope === 0 ? initial.heading : `哪里斜率是 ${q.slope}？`;
-      intro.textContent = q.slope === 0
-        ? initial.intro
-        : `让切线和虚线重合。x 增加 1，y 就${q.slope > 0 ? '增加' : '减少'} ${Math.abs(q.slope)}。`;
-      get('count').textContent = `第 ${index + 1} 题 / 共 ${tangents.length} 题`;
+      heading.textContent = q.title;
+      intro.textContent = q.prompt;
+      get('count').textContent = `${index + 1} / ${tangents.length}`;
       get('state').textContent = '尚未作答';
-      get('formula').textContent = `y = ${q.formula}`;
-      get('curve').setAttribute('d', curve(q));
-      get('area').setAttribute('d', curve(q) + 'V236H52Z');
-      check.textContent = '核对切线';
+      get('formula').textContent = formula(q);
+      const path = curve(q);
+      get('curve').setAttribute('d', path);
+      get('area').setAttribute('d', path + `V236H${px(-2.25)}Z`);
+      check.textContent = '核对位置';
       slider.disabled = hint.disabled = false;
       slider.valueAsNumber = q.start;
       draw();
@@ -119,15 +119,16 @@ export function mountTangentTrial() {
     attempt = evaluate(attempt, correct ? 'correct' : 'wrong');
     if (!correct) {
       get('state').textContent = '待独立过';
-      feedback.textContent = `这里的斜率是 ${slope}。向${(q.slope - slope) * q.a > 0 ? '右' : '左'}移一点，试着调到 ${q.slope}。`;
+      feedback.textContent = slope !== 0
+        ? `合力是 ${fmt(-slope)}，小球会向${slope > 0 ? '左' : '右'}加速。先找合力为零的位置。`
+        : '这里的刚度大于零，仍是稳定平衡点。再找一个刚度也为零的位置。';
       return;
     }
     const independent = attempt === 'independent';
     slider.disabled = hint.disabled = true;
     check.textContent = index === tangents.length - 1 ? '再练一轮' : '换一道题';
     get('state').textContent = independent ? '独立过' : '待独立过';
-    feedback.textContent = `答对了！代入 x = ${slider.value}，导数 ${q.derivative} = ${slope}。` +
-      (independent ? '独立过。' : '下题再独立试一次。');
+    feedback.textContent = q.solution + (independent ? '独立过。' : '待独立过。');
   });
 
   draw();
