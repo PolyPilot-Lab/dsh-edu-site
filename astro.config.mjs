@@ -11,7 +11,8 @@ export default defineConfig({
     build: {
       // Keep the two small homepage demos local. The full tools page and fonts stay cacheable.
       assetsInlineLimit(path, bytes) {
-        if (/(^|\/)(Practice|ToolShowcase)\.astro.*\.js$/.test(path)) return bytes.length <= 18 * 1024;
+        if (/(^|\/)Practice\.astro.*\.js$/.test(path)) return bytes.length <= 22 * 1024;
+        if (/(^|\/)ToolShowcase\.astro.*\.js$/.test(path)) return bytes.length <= 18 * 1024;
       },
       rolldownOptions: {
         output: {
