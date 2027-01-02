@@ -55,7 +55,7 @@ test('scrolling to each tool animates its own example without scrolling, changin
   for (const [id, slider] of [
     ['labs', '#home-fourier'],
     ['voice', '#home-voice-step'],
-    ['branch', '#home-delta'],
+    ['branch', '#home-incidence'],
     ['scratch', '#home-scratch-split'],
     ['source', '#home-reference'],
   ]) {
@@ -130,12 +130,12 @@ test('all five tools and three experiments can be explored by keyboard with moti
   assert.match(await p.textContent('#home-matrix-note'), /x = 1，y = 2，z = 3/);
   await p.press('#home-voice-step', 'End');
   assert.equal(await p.locator('#demo-voice [data-pending]').count(), 0);
-  await p.press('#home-delta', 'Home');
-  assert.equal(await p.textContent('#query-rate'), '3.0301');
+  await p.press('#home-incidence', 'Home');
+  assert.equal(await p.textContent('#water-angle'), '0.0°');
   await p.press('#home-scratch-split', 'End');
-  assert.match(await p.innerText('#demo-scratch .diagnosis'), /÷ \(−2\) = 1/);
+  assert.match(await p.innerText('#demo-scratch .diagnosis'), /120 − 50 − 30 = 40 元/);
   await p.press('#home-reference', 'ArrowRight');
-  assert.equal(await p.textContent('#demo-source mark.lit'), 'dv');
+  assert.equal(await p.textContent('#demo-source mark.lit'), 'starts at 19:00');
   await p.press('#choose-labs', 'Enter');
   assert.ok(p.url().endsWith('#demo-labs'));
   await state(p, 'labs', 'paused');
@@ -232,12 +232,12 @@ test('holding a later lesson preserves its step while other tools continue to pl
 
 test('keyboard control at a range limit cancels autoplay even without an input event', async (t) => {
   const p = await home(t, motion);
-  await show(p, 'branch');
-  await p.press('#home-delta', 'End');
-  await state(p, 'branch', 'paused');
+  await show(p, 'voice');
+  await p.press('#home-voice-step', 'Home');
+  await state(p, 'voice', 'paused');
   await p.clock.runFor(8000);
-  assert.equal(await p.inputValue('#home-delta'), '1');
-  assert.equal(await p.evaluate(() => document.activeElement.id), 'home-delta');
+  assert.equal(await p.inputValue('#home-voice-step'), '1');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'home-voice-step');
 });
 
 test('replay works on the first click when only the toolbar is in view', async (t) => {
@@ -261,7 +261,7 @@ test('the chosen example plays alone in a tall viewport and waits while a dialog
   await p.clock.runFor(5000);
   assert.equal(await p.locator('#tools [data-playback="playing"]').count(), 1);
   assert.ok(+(await p.inputValue('#home-voice-step')) > 1);
-  assert.equal(await p.inputValue('#home-delta'), '1');
+  assert.equal(await p.inputValue('#home-incidence'), '20');
   const step = await p.inputValue('#home-voice-step');
   await p.evaluate(() => document.getElementById('original').showModal());
   await state(p, 'voice', 'offscreen');

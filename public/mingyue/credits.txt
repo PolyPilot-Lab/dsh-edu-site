@@ -18,8 +18,8 @@ shared-desk.webp 在此基础上参考 PolyPilot 的 Pipi Studio 握笔造型
 此后以首屏的皮皮为参考，局部调整了六幅图中皮皮低头看题时的表情，
 保留黑色眼睛上的白色高光和蓝色反光。网页上的眨眼位置与插图对应。
 互动实验 lab-partners.webp 参考 pipi-mint-growing.webp，网页在黑板上实时绘制图表。
-逐句板书 tile-partners.webp 参考 pipi-blue-pencil.webp。
-分支追问 question-partners.webp 参考 pipi-white-thinking.webp。
+逐句板书 queue-partners.webp 参考 pipi-blue-pencil.webp，教具改为广度优先遍历的节点与连线。
+分支追问 optics-partners.webp 参考 pipi-white-thinking.webp，场景改为水槽折射实验。
 草稿批注 markup-partners.webp 参考 pipi-purple-discovery.webp。
 讲义原页 book-partners.webp 参考 pipi-white-reading.webp。
 

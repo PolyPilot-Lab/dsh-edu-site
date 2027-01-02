@@ -13,6 +13,7 @@ const base = import.meta.env.BASE_URL;
 const examples = [
   {
     id: 'labs',
+    subject: '大学数学',
     label: '互动实验',
     headline: '先猜，再动手验证。',
     hint: '波形、概率、矩阵，挑一个实验。先猜结果，再拖动滑杆验证。',
@@ -26,45 +27,49 @@ const examples = [
   },
   {
     id: 'voice',
+    subject: '数据结构',
     label: '逐句板书',
-    headline: '漏听了？退一句。',
-    hint: '跟着讲解拼出一个正方形。没看清哪一块，就往回拖一句。',
+    headline: '下一个轮到谁？',
+    hint: '跟着板书看广度优先遍历。没看清谁先入队，就往回拖一步。',
     icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
     tips: [
-      '把板书拖到第 4 步。两块带斜线的长方形能重合吗？',
+      '退到第 2 步。C 比 D 先入队，谁该先出来？',
     ],
     Demo: HomeVoice,
   },
   {
     id: 'branch',
+    subject: '大学物理',
     label: '分支追问',
-    headline: '追问这一步。',
-    hint: '例 03 已经算出了面积。如果上限再往右挪一点，面积会多出多少？',
+    headline: '换个角度再试。',
+    hint: '沿着光路追问一步。入射角变大时，水里的光线怎么走？',
     icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
     tips: [
-      '慢慢缩窄阴影区域。虚线框的顶边离左侧圆点还有多远？',
+      '看水里的虚线。如果没有折射，光会沿着它继续走。',
     ],
     Demo: HomeBranch,
   },
   {
     id: 'scratch',
+    subject: '经济学',
     label: '草稿批注',
-    headline: '找到出错的那一行。',
-    hint: '先读一遍草稿，再拉开批注。看看你找到的错和批注圈出的是不是同一处。',
+    headline: '少算了哪笔钱？',
+    hint: '读一遍咖啡摊的账，再拉开批注，看看哪一步少算了成本。',
     icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
     tips: [
-      '看第②步。要让 x 的系数变成 1，两边都得除以几？',
+      '就算一杯咖啡都没卖，哪笔钱也得付？',
     ],
     Demo: HomeScratch,
   },
   {
     id: 'source',
+    subject: '大学英语',
     label: '讲义原页',
-    headline: '先做，再揭答案。',
-    hint: '跟着高亮逐项核对公式。答案先遮住，等你算完再揭开。',
+    headline: '答案藏在哪句？',
+    hint: '读一遍天文台的英文通知。先从原文找依据，再揭开答案。',
     icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
     tips: [
-      '先遮住答案。哪一项求导后会变简单？把它选作 u 试试看。',
+      '找找 last entry。它和讲座开始的时间一样吗？',
     ],
     Demo: HomeSource,
   },
@@ -79,7 +84,7 @@ const examples = [
         <p class="eyeline">客户端实录 · 傅里叶级数</p>
         <h2 id="tools-title">一页课件，怎么练？</h2>
         <p class="film-intro">跟着板书看例题，拖动滑杆，把正弦波叠成方波。再换道题，试试自己能不能做对。</p>
-        <p class="buddy-guide">下方有五组互动示例，点皮皮看提示。</p>
+        <p class="buddy-guide">下方五门课，点皮皮看解题提示。</p>
         <button class="guide-switch" type="button" role="switch" aria-checked="true" aria-label="滚动与自动演示">
           <span aria-hidden="true"></span>
           <span class="on">滚动看变化，停下接着播</span>
@@ -88,27 +93,28 @@ const examples = [
       </div>
       <FilmPreview />
       <nav class="demo-index" aria-label="跳到工具示例">
-        {examples.map(({ id, label, icon }) => (
+        {examples.map(({ id, label, icon, subject }) => (
           <a href={'#demo-' + id} id={'choose-' + id}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d={icon} />
             </svg>
             {label}
+            <span class="index-subject">{subject}</span>
           </a>
         ))}
       </nav>
     </header>
   </div>
   <Bamboo />
-  {examples.map(({ id, label, headline, hint, tips, Demo }, i) => (
+  {examples.map(({ id, subject, label, headline, hint, tips, Demo }, i) => (
     <section class="demo-row" id={'demo-' + id} aria-labelledby={'title-' + id} tabindex="-1">
       <div class="container demo-frame">
         <header class="demo-intro">
           <StudyBuddy id={id} label={label} />
           <div>
             <div class="demo-title" id={'title-' + id}>
-              <span class="lesson-number">0{i + 1}　/　{label}</span>
+              <span class="lesson-number">0{i + 1} / {label} · {subject}</span>
               <strong>{headline}</strong>
             </div>
             <p class="demo-hint" id={'hint-' + id}>
@@ -129,7 +135,7 @@ const examples = [
               <span>播放演示</span>
             </button>
             <span class="demo-state"></span>
-            <a href={base + 'tools/#' + id}>完整示例<span class="sr-only"> · {label}</span> <span aria-hidden="true">↗</span></a>
+            <a href={base + 'tools/#' + id}>{i === 0 ? '完整示例' : '数学示例'}<span class="sr-only"> · {label}</span> <span aria-hidden="true">↗</span></a>
             <div class="demo-progress" aria-hidden="true"></div>
           </div>
           <div class="demo-panel" id={'panel-' + id}>

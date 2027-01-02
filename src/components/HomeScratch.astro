@@ -1,22 +1,48 @@
 <div class="scratch-work">
-  <h3>哪一步丢了负号？</h3>
+  <header>
+    <div>
+      <h3>校园咖啡摊赚了 70 元吗？</h3>
+      <p>每杯售价 12 元，可变成本 5 元。<br/>售出 10 杯，固定摊位费 30 元。</p>
+    </div>
+    <svg class="coffee" viewBox="0 0 132 104" aria-hidden="true" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--surface-low)" stroke="none" d="M17 63C7 32 43 13 76 17C129 23 130 86 82 91Q27 99 17 63"/>
+      <ellipse cx="60" cy="86" rx="51" ry="9" fill="var(--surface-high)" stroke="none"/>
+      <path d="M5 77Q54 68 115 77Q108 93 60 93Q12 93 5 77Z" fill="var(--card)"/>
+      <path d="M6 78Q52 91 114 78M24 85Q39 90 63 89" stroke="var(--outline)" stroke-width="1.4"/>
+      <path d="M94 43C124 31 118 65 88 67L91 60C106 60 113 43 94 50Z" fill="var(--card)"/>
+      <path d="M21 38Q22 69 45 80Q59 85 74 80Q96 67 97 38Z" fill="var(--accent-soft)"/>
+      <path d="M75 49Q86 50 95 43Q91 68 73 79Q61 84 49 80Q76 78 75 49Z" fill="var(--paint)" opacity=".25" stroke="none"/>
+      <path d="M29 51Q31 62 40 68" stroke="var(--card)" stroke-width="4"/>
+      <ellipse cx="59" cy="38" rx="38" ry="12" fill="var(--card)"/>
+      <ellipse cx="59" cy="39" rx="32" ry="8" fill="var(--accent)" stroke="none"/>
+      <path d="M59 45C54 40 44 41 46 37Q48 33 59 38Q68 33 72 37C74 41 64 40 59 45Z" fill="var(--on-accent)" stroke="none"/>
+      <path d="M39 38L42 36M78 37L81 38" stroke="var(--on-accent)"/>
+      <path d="M48 24C51 17 41 18 46 11M60 22C66 15 52 13 60 4M72 23C76 18 67 16 73 11" stroke="var(--paint)" stroke-width="2.6"/>
+      <g transform="rotate(-26 108 87)">
+        <ellipse cx="108" cy="87" rx="11" ry="7" fill="var(--accent)"/>
+        <path d="M98 87C106 82 109 92 118 87" stroke="var(--on-accent)" stroke-width="1.4"/>
+      </g>
+      <path d="M95 10V22M89 16H101M14 47v8M10 51h8" stroke="var(--mark)"/>
+    </svg>
+  </header>
   <div class="notebook">
     <div class="lines">
-      <div><small>题</small>−2(x − 3) = 4</div>
-      <div><small>①</small>−2x + 6 = 4</div>
-      <div><small>②</small>−2x = −2</div>
-      <div><small>③</small>x = −1</div>
+      <div><small class="heading">学生草稿（元）</small></div>
+      <div><small>①</small><span>12 × 10 =</span><strong>120</strong></div>
+      <div><small>②</small><span>5 × 10 =</span><strong>50</strong></div>
+      <div><small>③</small><span>120 − 50 =</span><strong>70</strong></div>
     </div>
     <div class="corrections" aria-hidden="true">
       <div class="lines">
-        <div></div>
-        <div><span>✓ 展开正确</span></div>
-        <div><span>✓ 移项正确</span></div>
+        <div><span>批注</span></div>
+        <div><span>✓ 收入</span></div>
+        <div><span>✓ 可变成本</span></div>
         <div>
-          <svg viewBox="0 0 155 59" preserveAspectRatio="none">
-            <path d="M86 10C55 -2 6 6 3 28S43 60 78 48C109 36 98 3 62 7M101 32Q125 15 148 27L139 19M148 27L138 32"/>
+          <svg viewBox="0 0 150 64" preserveAspectRatio="none">
+            <path d="M76 10C40 -3 5 9 5 32S46 64 79 53C111 40 95 3 59 7M99 33Q118 18 145 27L135 17M145 27L132 32"/>
           </svg>
-          <b>x = 1</b>
+          <b>40</b>
         </div>
       </div>
     </div>
@@ -29,9 +55,9 @@
   </div>
   <div class="ends" aria-hidden="true"><span>批注</span><span>原稿</span></div>
   <div class="diagnosis">
-    <span data-line hidden>向右拖动分隔线，逐步核对草稿。</span>
-    <span data-line hidden>前两步都对。最后一步，两边同时除以几？</span>
-    <span data-line>第 ③ 步两边同除以 −2，所以 x = (−2) ÷ (−2) = 1。</span>
+    <span data-line hidden>向右拖动分隔线，看看哪一步漏算了成本。</span>
+    <span data-line hidden>前两步都对。每杯的可变成本里包含摊位费吗？</span>
+    <span data-line>第③步漏减了摊位费。利润为 <strong>120 − 50 − 30 = 40 元。</strong></span>
   </div>
 </div>
 
@@ -39,12 +65,27 @@
   .scratch-work {
     container-type: inline-size;
     display: grid;
-    grid-template-rows: auto 230px 32px minmax(3.3em, auto);
+    grid-template-rows: auto 196px auto minmax(3.3em, auto);
     gap: 8px;
     font-size: clamp(14px, 1.1vw, 16px);
   }
-  h3 {
-    margin: 0;
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24%;
+    gap: 6px;
+    align-items: center;
+    width: min(100%, 510px);
+    margin-inline: auto;
+  }
+  h3 { margin: 0; }
+  p {
+    margin: 4px 0 0;
+    color: var(--ink-2);
+    font-size: clamp(13px, 3.5cqi, 16px);
+  }
+  .coffee { width: 100%; color: var(--accent); }
+  @container (width < 300px) {
+    header { grid-template-columns: minmax(0, 1fr) 20%; }
   }
   .notebook {
     position: relative;
@@ -57,20 +98,24 @@
   .lines {
     width: min(100% - 48px, 480px);
     margin-inline: auto;
-    font: 700 clamp(20px, 6.6cqi, 33px)/1 var(--site-font);
+    font: 700 clamp(15px, 5.8cqi, 28px)/1 var(--site-font);
     height: 100%;
   }
   .lines > div {
     height: 25%;
-    display: flex;
+    display: grid;
+    grid-template-columns: 10% 40% 16% 34%;
     align-items: center;
     position: relative;
+    white-space: nowrap;
   }
   small {
     font: 500 clamp(13px, 3cqi, 16px)/1 var(--site-font);
-    width: 12%;
     color: var(--ink-2);
   }
+  .heading { grid-column: 1 / 4; }
+  .lines span { text-align: right; }
+  .lines strong { text-align: center; }
   .corrections,
   #home-scratch-split {
     position: absolute;
@@ -81,7 +126,8 @@
   }
   .corrections span,
   .corrections b {
-    margin-left: 66%;
+    grid-column: 4;
+    text-align: center;
     color: var(--ink-2);
     font: 600 clamp(12px, 3cqi, 16px)/1.4 var(--site-font);
     white-space: nowrap;
@@ -89,14 +135,14 @@
   .corrections b { color: var(--mark); font: inherit; }
   .corrections svg {
     position: absolute;
-    left: 9%;
-    width: 54%;
-    height: 1.7em;
+    left: 49%;
+    width: 27%;
+    height: 1.55em;
     stroke: var(--mark);
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: 2;
+    stroke-width: 3;
   }
   .seam {
     position: absolute;
@@ -140,5 +186,7 @@
     font-size: 13px;
     color: var(--ink-2);
   }
+  .scratch-work:has(#home-scratch-split[hidden]) .ends { visibility: hidden; }
   .diagnosis { align-self: start; }
+  .diagnosis strong { white-space: nowrap; color: var(--mark); }
 </style>

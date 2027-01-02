@@ -7,22 +7,21 @@ const matrix = [
   '现在回头看第二行。',
   '把这组解代回原式试试。',
 ];
-const square = [
-  '先看一条边，哪段是 a？',
-  '左上角的两条边一样长吗？',
-  '右上角这块，长和宽各是多少？',
-  '左下角这块，你见过吗？',
-  '最后一块补上了。数数有几个 ab？',
+const traversal = [
+  'A 的两个邻点，谁先入队？',
+  '刚发现 D，为什么先轮到 C？',
+  '第 1 层走完了。现在队首是谁？',
+  'D 的邻点 B 还要入队吗？',
+  '队列空了。这张图一共有几层？',
 ];
-const integral = [
-  '哪个因子求导后更简单？',
-  '剩下的部分记得带上 dx。',
-  '对照公式，v 是怎么来的？',
-  '找到 du 了吗？先自己算一遍。',
+const notice = [
+  '开门和开讲是同一时间吗？',
+  '讲座几点开始？',
+  '哪两个词说的是最晚入场？',
+  'before 表示往前还是往后推？',
 ];
 
-// Use slider values, not elapsed time. The area exercise runs backwards and
-// the scratch demo holds its last frame for reading.
+// Use slider values so reversing a lesson also restores the corresponding cue.
 export function tutorLine(id: string, value: number) {
   switch (id) {
     case 'home-fourier':
@@ -36,16 +35,18 @@ export function tutorLine(id: string, value: number) {
     case 'home-matrix':
       return matrix[value];
     case 'home-voice-step':
-      return square[value - 1];
-    case 'home-delta':
-      if (value > 0.5) return '上限往右挪，多出来的是哪一块？';
-      if (value > 0.1) return '把阴影窄条摊平，会有多高？';
-      return '虚线越来越靠近哪个点？';
+      return traversal[value - 1];
+    case 'home-incidence':
+      if (value === 0) return '垂直入水时，光线转弯了吗？';
+      if (value <= 25) return '沿着光线看，入水后偏向哪边？';
+      if (value === 40) return '折射角比起始读数的两倍大还是小？';
+      if (value < 40) return '调到 40°，和起始读数比一比。';
+      return '水里的光线更靠近哪条虚线？';
     case 'home-scratch-split':
-      if (value < 40) return '先别看批注，你觉得哪一步可疑？';
-      if (value < 86) return '从②到③，负号去哪儿了？';
-      return '把改完的结果代回去，等式成立吗？';
+      if (value < 40) return '先算一算，每杯能留下多少钱？';
+      if (value < 86) return '看第③步，草稿少减了哪一笔？';
+      return '扣掉摊位费，每杯实际赚多少？';
     case 'home-reference':
-      return integral[value - 1];
+      return notice[value - 1];
   }
 }

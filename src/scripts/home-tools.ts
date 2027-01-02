@@ -68,6 +68,7 @@ export function mountHomeTools() {
     const selected = () => sliders.find((input) => !input.closest('[hidden]'))!;
     // Each slider retains its own manual stop, even across lab switches and scrolling.
     const held = new Set<HTMLInputElement>();
+    const played = new Set<HTMLInputElement>();
     let rotateLabs = true;
     const lesson: Lesson = lessons[row.id as keyof typeof lessons](stage, () => {
       rotateLabs = false;
@@ -117,6 +118,12 @@ export function mountHomeTools() {
       const cue = tutorLine(slider.id, slider.valueAsNumber);
       if (cue && line.textContent !== cue) line.textContent = cue;
     }
+    function renderFrame(next: number) {
+      played.add(slider);
+      progress = next;
+      lesson.frame(progress);
+      updateProgress();
+    }
     function available() {
       return active?.stage === stage && !document.hidden && !document.querySelector('dialog[open]');
     }
@@ -154,8 +161,8 @@ export function mountHomeTools() {
         // Idle playback can finish halfway down the track. Keep the last frame
         // until a reversal, then rewind from the reader's latest position.
         if (progress === 1 && position > last) return;
-        // Entering an unplayed scene from below starts at the track position.
-        const enteringBackwards = progress === 0 && position < last;
+        // A fresh slider can start above zero (e.g. 20° in the optics lesson).
+        const enteringBackwards = position < last && (progress === 0 || !played.has(slider));
         anchor = { at: last, value: enteringBackwards ? last : progress };
       }
       const { at, value } = anchor;
@@ -165,9 +172,7 @@ export function mountHomeTools() {
       if (next === progress) return;
       const stateChanged = frame || (progress === 1) !== (next === 1);
       stop();
-      progress = next;
-      lesson.frame(progress);
-      updateProgress();
+      renderFrame(next);
       if (stateChanged) display('waiting');
     }
     function waitForIdle() {
@@ -190,10 +195,9 @@ export function mountHomeTools() {
       display('playing');
       let last = performance.now();
       function tick(now: number) {
-        progress = Math.min(1, progress + Math.max(0, Math.min(100, now - last)) / lesson.duration());
+        const elapsed = Math.max(0, Math.min(100, now - last));
         last = now;
-        lesson.frame(progress);
-        updateProgress();
+        renderFrame(Math.min(1, progress + elapsed / lesson.duration()));
         if (progress >= 1) schedule();
         else frame = requestAnimationFrame(tick);
       }

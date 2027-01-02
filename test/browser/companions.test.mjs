@@ -88,7 +88,7 @@ test('Mingyue follows all seven sliders in both directions without shifting the 
   const labStarts = new Set();
   for (const [id, slider] of [
     ['labs', 'fourier'], ['labs', 'bayes'], ['labs', 'matrix'], ['voice', 'voice-step'],
-    ['branch', 'delta'], ['scratch', 'scratch-split'], ['source', 'reference'],
+    ['branch', 'incidence'], ['scratch', 'scratch-split'], ['source', 'reference'],
   ]) {
     if (id === 'labs') await p.click('#home-tab-' + slider);
     const row = p.locator('#demo-' + id);
