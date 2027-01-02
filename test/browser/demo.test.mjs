@@ -137,6 +137,7 @@ for (const [width, height, cut] of [[1280, 800, 'wide'], [320, 568, 'tall']]) {
     await page.getByRole('button', { name: '动手试试' }).click();
     await page.locator('#home-fourier').press('Home');
     assert.equal(await page.inputValue('#home-fourier'), '1');
+    assert.equal(await page.innerText('#home-overshoot'), '过冲 13.66%');
     await page.getByRole('button', { name: '重播演示' }).click();
     await page.waitForFunction(() => {
       const v = document.querySelector('#client-demo video');

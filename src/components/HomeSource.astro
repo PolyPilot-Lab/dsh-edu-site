@@ -1,10 +1,10 @@
 <div class="reading">
-  <h3>周五 18:45 到天文台，还能入场吗？</h3>
-  <article class="ticket" lang="en" aria-label="Campus Observatory admission notice">
+  <h3>凌日测量 · 行星半径是主星的几成？</h3>
+  <article class="ticket" lang="en" aria-label="Transit photometry data and model">
     <header>
       <div>
-        <span>Campus Observatory</span>
-        <strong>Friday Open Night</strong>
+        <span>Stellar Photometry</span>
+        <strong>Transit depth</strong>
       </div>
       <svg viewBox="0 0 174 98" aria-hidden="true">
         <g fill="var(--moon)">
@@ -27,12 +27,11 @@
       </svg>
     </header>
     <div class="notice">
-      <p><mark data-note="open 在这里指开始入场。">Doors open</mark> at 18:00.</p>
-      <p>The talk <mark data-note="19:00 是讲座开始的时间。">starts at 19:00</mark>.</p>
-      <p><mark data-note="last entry 指最晚入场时间。">Last entry</mark> is <mark data-note="从讲座开始的时间往前推 30 分钟。">30 minutes before</mark> the talk.</p>
+      <p>A dark planet crosses a <mark data-note="主星表面均匀，忽略临边昏暗。">uniform stellar disk</mark> in a <mark data-note="凌日中段，行星完全落在星盘内。">non-grazing transit</mark>.</p>
+      <p>The <mark data-note="总光度含伴星，下降比例为 0.008。">combined light dips by 0.8%</mark>. A constant companion supplies <mark data-note="凌日前，主星只贡献总光度的 80%。">20% of the baseline flux</mark>.</p>
     </div>
   </article>
-  <p id="lecture-tip">open 在这里指开始入场。</p>
+  <p id="lecture-tip">主星表面均匀，忽略临边昏暗。</p>
   <div class="control">
     <label for="home-reference">定位原文</label>
     <input id="home-reference" type="range" min="1" max="4" value="1" step="1" class="demo-range" />
@@ -40,7 +39,7 @@
   </div>
   <details>
     <summary><span>揭开本题答案</span><span>收起本题答案</span></summary>
-    <p>不能。讲座 19:00 开始，提前 30 分钟停止入场。最晚 18:30 入场，18:45 已经晚了 15 分钟。</p>
+    <p>把凌日前的总光度设为 1，主星占 0.8。行星挡住主星的比例为 0.008 / 0.8 = 1%。忽略行星自身的光，遮挡面积比等于半径比的平方，所以半径比为 √0.01 = 10%。</p>
   </details>
 </div>
 <style>
@@ -66,7 +65,7 @@
   .notice {
     position: relative;
     padding: 12px clamp(12px, 4cqi, 26px);
-    font-size: clamp(16px, 3.4cqi, 21px);
+    font-size: clamp(15px, 3.4cqi, 20px);
     line-height: 1.64;
     color: var(--ink);
     border-top: 1px dashed var(--outline);
@@ -92,7 +91,14 @@
   mark.lit { background-size: 100% 76%; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   #lecture-tip, details, .control { font-size: clamp(14px, 2.6cqi, 16px); color: var(--ink-2); }
   #lecture-tip { line-height: 1.8; min-height: 1.8em; }
-  @container (max-width: 320px) {
+  @container (max-width: 340px) {
+    .ticket { margin: 7px 0; }
+    .notice { padding-block: 8px; line-height: 1.47; }
+    header div { padding-block: 6px; }
+    header svg { max-height: 54px; }
+    summary { line-height: 44px; }
+  }
+  @container (max-width: 385px) {
     #lecture-tip { min-height: 3.6em; }
   }
   details { border-top: 1px dashed var(--rule); margin-top: 6px; }

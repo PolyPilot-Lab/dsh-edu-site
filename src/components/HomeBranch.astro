@@ -1,13 +1,13 @@
 ---
-import { waterAngle } from '../lib/refraction';
+import { airAngle, criticalTick, snellRatio } from '../lib/refraction';
 const start = 20;
-const refracted = waterAngle(start);
+const refracted = airAngle(start)!;
 ---
 <div class="optics">
-  <h3>入射角翻倍，折射角也翻倍吗？</h3>
-  <p>光从空气射入水中。把入射角从 {start}° 调到 {start * 2}°。</p>
+  <h3>光从水射向空气，何时全反射？</h3>
+  <p>由 (4/3) sin θ₁ = sin θ₂，求折射角为 90° 时的入射角。</p>
   <figure>
-    <svg viewBox="-234 -130 468 260" role="img" aria-label="光线从空气射入水，斜入射时水中的光线向法线偏折。虚线延长入射方向，供比较。">
+    <svg viewBox="-234 -130 468 260" role="img" aria-label="光从水下射向空气，折射光偏离法线。入射角超过临界角后，只剩水中的反射光线。">
       <defs>
         <linearGradient id="pond" x2="0" y2="1">
           <stop stop-color="var(--highlight)" stop-opacity=".45"/>
@@ -25,52 +25,64 @@ const refracted = waterAngle(start);
         ))}
         <g stroke="var(--paint)" opacity=".55" stroke-width="2">
           <path d="M-219 91h29m7 0h9m-34 12h48m300-80h34m7 0h14m-41 11h21"/>
-          <circle cx="117" cy="57" r="5"/><circle cx="129" cy="45" r="2"/>
+          <circle cx="144" cy="46" r="5"/><circle cx="152" cy="37" r="2"/>
           <circle cx="-140" cy="42" r="4"/><circle cx="-149" cy="32" r="2"/>
         </g>
-        <path id="ray-extension" d="M0 0V122" transform={'rotate(-'+start+')'} stroke-dasharray="5 5" stroke-width="2" opacity=".6"/>
-        <g stroke="var(--mark)" stroke-width="2.5">
-          <path id="incident-arc" d="M0 -51A51 51 0 0 0 -51 0" pathLength="90" stroke-dasharray={start + ' 100'}/>
-          <path id="bent-arc" d="M0 45A45 45 0 0 0 45 0" pathLength="90" stroke-dasharray={refracted + ' 100'}/>
-        </g>
-        <g id="incident-ray" transform={'rotate(-'+start+')'}>
-          <path d="M0 -118V0" stroke="var(--paint)" stroke-width="12" opacity=".2"/>
-          <path d="M0 -118V0m-6-80 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
-          <circle cy="-118" r="5" fill="var(--accent)"/>
-        </g>
-        <g id="bent-ray" transform={'rotate(-'+refracted+')'}>
+        <g id="reflected-ray" transform={'rotate(-'+start+')'} opacity=".45">
           <path d="M0 0V119" stroke="var(--paint)" stroke-width="12" opacity=".25"/>
           <path d="M0 0V119m-6-53 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
+        </g>
+        <g transform="scale(1 -1)">
+          <path id="ray-extension" d="M0 0V122" transform={'rotate(-'+start+')'} stroke-dasharray="5 5" stroke-width="2" opacity=".45"/>
+          <g stroke="var(--mark)" stroke-width="2.5">
+            <path id="incident-arc" d="M0 -51A51 51 0 0 0 -51 0" pathLength="90" stroke-dasharray={start + ' 100'}/>
+            <path id="bent-arc" d="M0 45A45 45 0 0 0 45 0" pathLength="90" stroke-dasharray={refracted + ' 100'}/>
+          </g>
+          <g id="incident-ray" transform={'rotate(-'+start+')'}>
+            <path d="M0 -118V0" stroke="var(--paint)" stroke-width="12" opacity=".2"/>
+            <path d="M0 -118V0m-6-80 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
+            <circle cy="-118" r="5" fill="var(--accent)"/>
+          </g>
+          <g id="bent-ray" transform={'rotate(-'+refracted+')'}>
+            <path d="M0 0V119" stroke="var(--paint)" stroke-width="12" opacity=".25"/>
+            <path d="M0 0V119m-6-53 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
+          </g>
         </g>
         <circle r="5" fill="var(--card)" stroke-width="2.5"/>
       </g>
       <g class="media">
         <text x="-214" y="-82">空气</text><text x="-214" y="-53">n ≈ 1</text>
         <text x="-214" y="37">水</text><text x="-214" y="66">n ≈ 4/3</text>
-        <text x="18" y="-104">法线</text>
+        <text x="-68" y="-102">法线</text>
       </g>
       <g class="readout" text-anchor="end">
-        <text x="212" y="-80">入射角</text>
-        <text x="212" y="-37" id="incident-angle">{start}°</text>
-        <text x="212" y="72">折射角</text>
-        <text x="212" y="113" id="water-angle">{refracted.toFixed(1)}°</text>
+        <text x="218" y="-76">折射角 θ₂</text>
+        <text x="218" y="-34" id="water-angle">{refracted.toFixed(1)}°</text>
+        <text x="218" y="72">入射角 θ₁</text>
+        <text x="218" y="113" id="incident-angle">{start}°</text>
       </g>
     </svg>
   </figure>
   <div class="control">
     <label for="home-incidence">入射角</label>
-    <input type="range" class="demo-range" id="home-incidence" min="0" max="80" step="1" value={start} style="--fill:25%"/>
+    <input type="range" class="demo-range" id="home-incidence" min="0" max="80" step="0.1" value={start} style="--fill:25%"/>
     <span id="incidence-value">{start}°</span>
   </div>
-  <p>从法线量角。入射角 {start}° 时，折射角约 {refracted.toFixed(1)}°。</p>
-  <noscript><p>入射角增至 {start * 2}° 时，折射角约为 {waterAngle(start * 2).toFixed(1)}°，没有翻倍。</p></noscript>
+  <p class="result">
+    <span id="snell-value">(4/3) sin θ₁ ≈ {snellRatio(start).toFixed(3)} &lt; 1</span>
+    <span id="ray-note">折射光远离法线。</span>
+  </p>
+  <noscript><p>临界角 θc = arcsin(3/4) ≈ {criticalTick}°。超过临界角时，(4/3) sin θ₁ 大于 1，发生全反射。</p></noscript>
 </div>
 <style>
   h3 { margin: 0 0 5px; text-wrap: balance; }
   p { margin: 0; text-wrap: balance; font-size: clamp(13px, 1.15vw, 15px); color: var(--ink-2); }
+  .result { min-height: 3.3em; display: flex; flex-wrap: wrap; column-gap: 1em; align-content: start; }
+  .result span { white-space: nowrap; }
+  #ray-note { color: var(--accent); }
   figure {
     width: min(100%, 454px);
-    margin: 16px auto 4px;
+    margin: 12px auto 4px;
     overflow: hidden;
     border-radius: var(--r-md);
     background: linear-gradient(var(--surface-low) 50%, var(--accent-soft) 50%);
@@ -81,7 +93,7 @@ const refracted = waterAngle(start);
   .control {
     display: grid;
     align-items: center;
-    grid-template-columns: auto minmax(0, 1fr) 3em;
+    grid-template-columns: auto minmax(0, 1fr) 4em;
     gap: 14px;
     color: var(--ink-2);
     font-size: 14px;

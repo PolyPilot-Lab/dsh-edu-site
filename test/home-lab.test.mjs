@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { waveY, positives, elimination } from '../src/lib/home-lab.ts';
+import { waveY, firstPeak, positives, elimination } from '../src/lib/home-lab.ts';
 
 test('all 15 Fourier partial sums cross the target at every jump and preserve half-wave symmetry', () => {
   for (let n = 1; n <= 15; n++) {
@@ -28,9 +28,21 @@ test('each displayed matrix preserves the solution, changing only its highlighte
     for (let i = 0; i < 3; i++) {
       const read = (m) => m.slice(4 * i, 4 * i + 4);
       const [x,y,z,b] = read(values);
-      assert.equal(x + 2*y + 3*z, b);
+      for (const t of [-1, 0, 2.5, 3, 5]) {
+        assert.equal((7 - 2*t)*x + (t - 1)*y + t*z, b);
+      }
       if (step && i !== row) assert.deepEqual(read(values), read(elimination[step - 1].values));
     }
   });
-  assert.deepEqual(elimination.at(-1).values, [1,0,0,1,0,1,0,2,0,0,1,3]);
+  assert.deepEqual(elimination.at(-1).values, [1,0,2,7,0,1,-1,-1,0,0,0,0]);
+});
+
+test('first Gibbs peak is a local maximum measured relative to a full jump', () => {
+  for (let n = 1; n <= 15; ++n) {
+    const { fraction, y, overshoot } = firstPeak(n);
+    assert.ok(waveY(fraction - 0.0001, n) > y && waveY(fraction + 0.0001, n) > y);
+    assert.equal(overshoot, (36 - y) * 100 / (164 - 36));
+  }
+  assert.equal(firstPeak(15).overshoot.toFixed(2), '8.97');
+  assert.deepEqual(positives(5), { trueCount: 190, falseCount: 190, percent: 50 });
 });

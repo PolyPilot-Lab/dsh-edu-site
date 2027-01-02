@@ -92,7 +92,7 @@
   align-items: center;
 }
 .home-key {
-  gap: 24px;
+  gap: clamp(8px, 3cqi, 24px);
   justify-content: center;
 }
 .home-key span::before {
@@ -199,4 +199,20 @@
   .home-probability {
     padding-inline: 2%;
   }
+}
+
+#home-peak {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+#home-overshoot { color: var(--accent); font-variant-numeric: tabular-nums; }
+.posterior-title { font-size: 14px; text-align: center; color: var(--ink-2); }
+@container (width < 340px) {
+  .home-key span::before { width: 14px; margin-right: 4px; }
+  .home-probability { gap: 5px; }
 }

@@ -147,7 +147,10 @@ export function mountHomeTools() {
       const top = parseFloat(getComputedStyle(scene).top);
       if (travel <= 0 || !Number.isFinite(top)) return;
       const last = position;
-      position = Math.max(0, Math.min(1, (top - row.getBoundingClientRect().top) / travel));
+      // A CSS pixel of rounding at the sticky edges must still mean fully
+      // rewound / finished when the reader returns from the next chapter.
+      const offset = top - row.getBoundingClientRect().top;
+      position = offset <= 1 ? 0 : offset >= travel - 1 ? 1 : offset / travel;
       if (last === position) return;
       if (touchPan || (window.visualViewport?.scale ?? 1) > 1) {
         anchor = undefined;

@@ -160,60 +160,62 @@ test('the first scroll into an unplayed scene from below still reveals the later
   assert.equal(await page.inputValue('#home-voice-step'), '1');
 });
 
-test('first upward pass through optics reaches the comparison before normal incidence', async (t) => {
+test('first upward pass through optics reaches the critical angle before normal incidence', async (t) => {
   const page = await home(t, { ...motion, width: 390, height: 844 });
   const read = () => page.inputValue('#home-incidence');
   await seek(page, 'branch', 1);
   assert.equal(await read(), '20');
   await seek(page, 'branch', 0.9);
-  assert.ok(Number(await read()) > 40, 'entering from below should show the larger angles');
+  assert.ok(Number(await read()) > 48.6, 'entering from below should show the larger angles');
   await seek(page, 'branch', 0.5);
-  assert.equal(await read(), '40');
-  assert.equal(await page.textContent('#water-angle'), '28.8°');
+  assert.equal(await read(), '48.6');
+  assert.equal(await page.textContent('#water-angle'), '90.0°');
   await seek(page, 'branch', 0);
   assert.equal(await read(), '0');
   // Returning from another chapter after a full rewind must still allow reverse playback.
   await seek(page, 'scratch', 0.5);
   await seek(page, 'branch', 1);
   await seek(page, 'branch', 0.5);
-  assert.equal(await read(), '40');
+  assert.equal(await read(), '48.6');
 });
 
-test('optics holds the 40° comparison long enough to read, then continues', async (t) => {
+test('optics holds the grazing ray long enough to read, then continues', async (t) => {
   const page = await home(t, motion);
   const cue = page.locator('#demo-branch .tutor-line');
   await seek(page, 'branch', 0);
-  await page.clock.runFor(4300);
-  assert.equal(await page.inputValue('#home-incidence'), '40');
-  assert.match(await cue.innerText(), /两倍/);
+  await page.clock.runFor(5550);
+  assert.equal(await page.inputValue('#home-incidence'), '48.6');
+  assert.match(await cue.innerText(), /临界|界面/);
   await page.clock.runFor(2200);
-  assert.equal(await page.inputValue('#home-incidence'), '40');
-  assert.equal(await page.textContent('#water-angle'), '28.8°');
-  assert.match(await cue.innerText(), /两倍/);
+  assert.equal(await page.inputValue('#home-incidence'), '48.6');
+  assert.equal(await page.textContent('#water-angle'), '90.0°');
+  assert.match(await cue.innerText(), /临界|界面/);
   await page.clock.runFor(1000);
-  assert.ok(Number(await page.inputValue('#home-incidence')) > 40);
-  assert.doesNotMatch(await cue.innerText(), /调到 40°/);
+  assert.ok(Number(await page.inputValue('#home-incidence')) > 48.6);
+  assert.equal(await page.textContent('#water-angle'), '全反射');
+  assert.equal(await page.getAttribute('#bent-ray', 'display'), 'none');
+  assert.equal(await page.getAttribute('#reflected-ray', 'opacity'), '1');
 });
 
-test('pausing at 40° preserves the remaining reading time and manual changes resume in place', async (t) => {
+test('pausing at the critical angle preserves the remaining reading time and manual changes resume in place', async (t) => {
   const page = await home(t, motion);
   const play = page.locator('#demo-branch .demo-play');
   const read = () => page.inputValue('#home-incidence');
   await seek(page, 'branch', 0);
-  await page.clock.runFor(6000);
-  assert.equal(await read(), '40');
+  await page.clock.runFor(6800);
+  assert.equal(await read(), '48.6');
   await play.click();
   await page.clock.runFor(4000);
-  assert.equal(await read(), '40');
+  assert.equal(await read(), '48.6');
   await play.click();
-  await page.clock.runFor(1400);
-  assert.ok(Number(await read()) > 40);
+  await page.clock.runFor(1900);
+  assert.ok(Number(await read()) > 48.6);
   await page.press('#home-incidence', 'End');
   await page.press('#home-incidence', 'ArrowLeft');
   await page.clock.runFor(1500);
-  assert.equal(await read(), '79');
+  assert.equal(await read(), '79.9');
   await play.click();
-  assert.equal(await read(), '79');
+  assert.equal(await read(), '79.9');
   await page.clock.runFor(300);
   assert.equal(await read(), '80');
 });

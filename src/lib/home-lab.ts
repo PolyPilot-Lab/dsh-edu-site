@@ -17,8 +17,16 @@ export function wavePath(terms: number) {
   return path;
 }
 
-// In the 4,000-person example a half percentage point is 20 people.
-// Both 95% sensitivity and 95% specificity then give whole-person counts.
+// The derivative of the odd-harmonic sum first vanishes at phase π/(2N).
+// Divide the excess over the upper plateau by the full jump, not its amplitude.
+export function firstPeak(terms: number) {
+  const fraction = 1 / 8 + 1 / (8 * terms);
+  const y = waveY(fraction, terms);
+  return { fraction, y, overshoot: (36 - y) * 100 / 128 };
+}
+
+// For 4,000 chips, each half percentage point is 20 chips. A 95% detection
+// rate and a 5% false alarm rate therefore give integer counts at every step.
 export function positives(prevalence: number) {
   const trueCount = 38 * prevalence;
   const falseCount = 2 * (100 - prevalence);
@@ -27,11 +35,11 @@ export function positives(prevalence: number) {
 
 // Each snapshot represents the row operation beside it.
 export const elimination = [
-  { op: '初始增广矩阵', row: -1, values: [1, 1, 1, 6, 2, 3, 1, 11, 1, 2, 3, 14] },
-  { op: 'R₂ ← R₂ − 2R₁', row: 1, values: [1, 1, 1, 6, 0, 1, -1, -1, 1, 2, 3, 14] },
-  { op: 'R₃ ← R₃ − R₁', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 1, 2, 8] },
-  { op: 'R₃ ← R₃ − R₂', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 0, 3, 9] },
-  { op: 'R₃ ← R₃ ÷ 3', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 0, 1, 3] },
-  { op: 'R₂ ← R₂ + R₃', row: 1, values: [1, 1, 1, 6, 0, 1, 0, 2, 0, 0, 1, 3] },
-  { op: 'R₁ ← R₁ − R₂ − R₃', row: 0, values: [1, 0, 0, 1, 0, 1, 0, 2, 0, 0, 1, 3] },
+  { op: '初始增广矩阵', row: -1, values: [2, 2, 2, 12, 2, 3, 1, 11, 3, 5, 1, 16] },
+  { op: 'R₁ ← R₁ ÷ 2', row: 0, values: [1, 1, 1, 6, 2, 3, 1, 11, 3, 5, 1, 16] },
+  { op: 'R₂ ← R₂ − 2R₁', row: 1, values: [1, 1, 1, 6, 0, 1, -1, -1, 3, 5, 1, 16] },
+  { op: 'R₃ ← R₃ − 3R₁', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 2, -2, -2] },
+  { op: 'R₃ ← R₃ ÷ 2', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 1, -1, -1] },
+  { op: 'R₃ ← R₃ − R₂', row: 2, values: [1, 1, 1, 6, 0, 1, -1, -1, 0, 0, 0, 0] },
+  { op: 'R₁ ← R₁ − R₂', row: 0, values: [1, 0, 2, 7, 0, 1, -1, -1, 0, 0, 0, 0] },
 ];
