@@ -1,130 +1,94 @@
-<div class="query">
-  <h3>上限刚过 1，面积增长有多快？</h3>
-  <p>沿用例 03 的曲线 3x²。把新增的窄条越切越细，观察它的平均高度。</p>
-  <svg
-    viewBox="0 0 560 244"
-    role="img"
-    aria-label="宽度从 1 缩至 0.01 时，窄条的平均高度趋近曲线在 1 处的高度 3。"
-  >
-    <defs>
-      <pattern id="query-grid" width="24" height="22" patternUnits="userSpaceOnUse" x="40" y="12">
-        <path d="M24 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".12" />
-      </pattern>
-    </defs>
-    <rect x="40" y="12" width="480" height="198" fill="url(#query-grid)" />
-    <path d="M40 210Q160 210 280 166V210Z" fill="var(--accent)" opacity=".12" />
-    <path id="query-strip" d="M280 166Q400 122 520 34V210H280Z" fill="var(--highlight)" fill-opacity=".63" />
-    <path
-      d="M28 210H540l-8-4m8 4-8 4M40 220V9l-4 8m4-8 4 8"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-    />
-    <path d="M40 166H280V210" stroke="var(--ink-2)" stroke-dasharray="4 4" fill="none" />
-    <path d="M40 210Q280 210 520 34" stroke="var(--accent)" stroke-width="3.5" fill="none" />
-    <path
-      id="query-average"
-      d="M280 107.333H520V210H280Z"
-      stroke="var(--mark)"
-      stroke-dasharray="6 3"
-      stroke-width="2"
-      fill="none"
-    />
-    <circle cx="280" cy="166" r="5.5" fill="var(--mark)" stroke="var(--canvas)" stroke-width="2" />
-    <circle id="query-point" cx="520" cy="34" r="5" fill="var(--accent)" />
-    <g text-anchor="middle">
-      <text x="40" y="236">
-        0
-      </text>
-      <text x="280" y="236">
-        1
-      </text>
-      <text x="520" y="236">
-        2
-      </text>
-      <text x="24" y="172">
-        3
-      </text>
-    </g>
-    <text class="math" x="65" y="70">
-      ΔS / Δx ={' '}
-      <tspan id="query-rate" fill="var(--mark)">
-        7
-      </tspan>
-    </text>
-    <text class="note" x="68" y="112">
-      平均高度 → 3
-    </text>
-  </svg>
+---
+import { waterAngle } from '../lib/refraction';
+const start = 20;
+const refracted = waterAngle(start);
+---
+<div class="optics">
+  <h3>入射角翻倍，折射角也翻倍吗？</h3>
+  <p>光从空气射入水中。把入射角从 {start}° 调到 {start * 2}°。</p>
+  <figure>
+    <svg viewBox="-234 -130 468 260" role="img" aria-label="光线从空气射入水，斜入射时水中的光线向法线偏折。虚线延长入射方向，供比较。">
+      <defs>
+        <linearGradient id="pond" x2="0" y2="1">
+          <stop stop-color="var(--highlight)" stop-opacity=".45"/>
+          <stop offset="1" stop-color="var(--paint)" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+      <rect x="-234" y="0" width="468" height="130" fill="url(#pond)"/>
+      <g fill="none" stroke="var(--accent)" stroke-linecap="round">
+        <path d="M-234 0H234" stroke-width="2"/>
+        <path d="M0 -126V126" stroke-dasharray="4 5" stroke-width="1.5"/>
+        <circle r="99" opacity=".26"/>
+        {Array.from({ length: 72 }, (_, i) => (
+          <path d={'M0 -99V' + (i % 6 ? -95 : -88)} transform={'rotate('+ i * 5 +')'}
+            stroke-width={i % 6 ? 1 : 2} opacity={i % 6 ? .38 : .7}/>
+        ))}
+        <g stroke="var(--paint)" opacity=".55" stroke-width="2">
+          <path d="M-219 91h29m7 0h9m-34 12h48m300-80h34m7 0h14m-41 11h21"/>
+          <circle cx="117" cy="57" r="5"/><circle cx="129" cy="45" r="2"/>
+          <circle cx="-140" cy="42" r="4"/><circle cx="-149" cy="32" r="2"/>
+        </g>
+        <path id="ray-extension" d="M0 0V122" transform={'rotate(-'+start+')'} stroke-dasharray="5 5" stroke-width="2" opacity=".6"/>
+        <g stroke="var(--mark)" stroke-width="2.5">
+          <path id="incident-arc" d="M0 -51A51 51 0 0 0 -51 0" pathLength="90" stroke-dasharray={start + ' 100'}/>
+          <path id="bent-arc" d="M0 45A45 45 0 0 0 45 0" pathLength="90" stroke-dasharray={refracted + ' 100'}/>
+        </g>
+        <g id="incident-ray" transform={'rotate(-'+start+')'}>
+          <path d="M0 -118V0" stroke="var(--paint)" stroke-width="12" opacity=".2"/>
+          <path d="M0 -118V0m-6-80 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
+          <circle cy="-118" r="5" fill="var(--accent)"/>
+        </g>
+        <g id="bent-ray" transform={'rotate(-'+refracted+')'}>
+          <path d="M0 0V119" stroke="var(--paint)" stroke-width="12" opacity=".25"/>
+          <path d="M0 0V119m-6-53 6 9 6-9" stroke-width="3.8" stroke-linejoin="round"/>
+        </g>
+        <circle r="5" fill="var(--card)" stroke-width="2.5"/>
+      </g>
+      <g class="media">
+        <text x="-214" y="-82">空气</text><text x="-214" y="-53">n ≈ 1</text>
+        <text x="-214" y="37">水</text><text x="-214" y="66">n ≈ 4/3</text>
+        <text x="18" y="-104">法线</text>
+      </g>
+      <g class="readout" text-anchor="end">
+        <text x="212" y="-80">入射角</text>
+        <text x="212" y="-37" id="incident-angle">{start}°</text>
+        <text x="212" y="72">折射角</text>
+        <text x="212" y="113" id="water-angle">{refracted.toFixed(1)}°</text>
+      </g>
+    </svg>
+  </figure>
   <div class="control">
-    <label for="home-delta">窄条宽度 Δx</label>
-    <input
-      type="range"
-      class="demo-range"
-      id="home-delta"
-      min="0.01"
-      max="1"
-      step="0.01"
-      value="1"
-      style="--fill:100%"
-    />
-    <span id="query-width">1.00</span>
+    <label for="home-incidence">入射角</label>
+    <input type="range" class="demo-range" id="home-incidence" min="0" max="80" step="1" value={start} style="--fill:25%"/>
+    <span id="incidence-value">{start}°</span>
   </div>
-  <p>虚线框与阴影窄条面积相等。宽度趋近 0 时，平均高度就趋近 f(1) = 3。</p>
+  <p>从法线量角。入射角 {start}° 时，折射角约 {refracted.toFixed(1)}°。</p>
+  <noscript><p>入射角增至 {start * 2}° 时，折射角约为 {waterAngle(start * 2).toFixed(1)}°，没有翻倍。</p></noscript>
 </div>
 <style>
-  .query {
-    color: var(--ink);
+  h3 { margin: 0 0 5px; text-wrap: balance; }
+  p { margin: 0; text-wrap: balance; font-size: clamp(13px, 1.15vw, 15px); color: var(--ink-2); }
+  figure {
+    width: min(100%, 454px);
+    margin: 16px auto 4px;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: linear-gradient(var(--surface-low) 50%, var(--accent-soft) 50%);
   }
-  h3 {
-    margin: 0 0 5px;
-  }
-  p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: clamp(13px, 1.15vw, 15px);
-    line-height: 1.7;
-  }
-  svg {
-    display: block;
-    margin: 12px auto 6px;
-    width: 100%;
-    max-height: 233px;
-    color: var(--accent);
-  }
-  text {
-    fill: currentColor;
-    font: 600 20px var(--site-font);
-  }
-  text.math {
-    font: 700 36px var(--site-font);
-  }
-  text.note {
-    font: 18px var(--site-font);
-  }
+  svg { display: block; width: 100%; }
+  text { font-size: 20px; fill: var(--ink-2); }
+  .readout text[id] { fill: var(--accent); font-weight: 700; font-size: 34px; }
   .control {
-    display: flex;
+    display: grid;
     align-items: center;
-    gap: 16px;
-    font-size: 14px;
+    grid-template-columns: auto minmax(0, 1fr) 3em;
+    gap: 14px;
     color: var(--ink-2);
-    margin: 4px 0;
-    white-space: nowrap;
+    font-size: 14px;
+    margin-bottom: 4px;
   }
-  .control span {
-    color: var(--mark);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-  @media (max-width: 560px) {
-    text {
-      font-size: 24px;
-    }
-    text.note {
-      font-size: 22px;
-    }
-    .control {
-      font-size: 13px;
-    }
+  .control span { color: var(--accent); text-align: end; }
+  @container (max-width: 400px) {
+    text { font-size: 22px; }
   }
 </style>
