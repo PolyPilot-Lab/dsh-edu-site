@@ -10,7 +10,15 @@ export function mountBranch(root: HTMLElement) {
   const bent = root.querySelector('#bent-ray')!;
   const incidentArc = root.querySelector('#incident-arc')!;
   const bentArc = root.querySelector('#bent-arc')!;
+  // Scrubbing and autoplay share the same reading interval. Remember the
+  // exact position within it so that pausing at 40° doesn't restart the hold.
+  const target = 2 * Number(slider.defaultValue);
   const maximum = +slider.max;
+  const sweepMs = 11000;
+  const holdMs = 3000;
+  const duration = sweepMs + holdMs;
+  const arrival = sweepMs * target / maximum;
+  let progress = 0;
   let last = -1;
   function update() {
     const angle = slider.valueAsNumber;
@@ -27,13 +35,21 @@ export function mountBranch(root: HTMLElement) {
     slider.setAttribute('aria-valuetext', '入射角 ' + incidence.textContent + '，折射角 ' + refraction.textContent);
     slider.style.setProperty('--fill', angle / maximum * 100 + '%');
   }
-  slider.addEventListener('input', update);
-  update();
+  function readSlider() {
+    const angle = slider.valueAsNumber;
+    progress = (sweepMs * angle / maximum + (angle > target ? holdMs : 0)) / duration;
+    update();
+  }
+  slider.addEventListener('input', readSlider);
+  readSlider();
   return {
-    duration: () => 11000,
-    sync: () => slider.valueAsNumber / maximum,
+    duration: () => duration,
+    sync: () => progress,
     frame(t: number) {
-      slider.valueAsNumber = t * maximum;
+      progress = t;
+      const elapsed = t * duration;
+      const held = Math.max(0, Math.min(holdMs, elapsed - arrival));
+      slider.valueAsNumber = (elapsed - held) * maximum / sweepMs;
       update();
     },
   };

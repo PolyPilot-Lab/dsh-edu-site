@@ -40,7 +40,7 @@ export function tutorLine(id: string, value: number) {
       if (value === 0) return '垂直入水时，光线转弯了吗？';
       if (value <= 25) return '沿着光线看，入水后偏向哪边？';
       if (value === 40) return '折射角比起始读数的两倍大还是小？';
-      if (value <= 50) return '调到 40°，和起始读数比一比。';
+      if (value < 40) return '调到 40°，和起始读数比一比。';
       return '水里的光线更靠近哪条虚线？';
     case 'home-scratch-split':
       if (value < 40) return '先算一算，每杯能留下多少钱？';
