@@ -1,0 +1,50 @@
+---
+// Small line drawing for the download panel. Reuse the Fourier experiment's curve.
+import { wavePath } from '../lib/home-lab';
+---
+<svg class="study-devices" aria-hidden="true" viewBox="0 0 468 178" width="468" height="178"
+  fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <defs>
+    <linearGradient id="screen-tint" x2=".8" y2="1">
+      <stop stop-color="#174571"/><stop offset="1" stop-color="#081e37"/>
+    </linearGradient>
+    <pattern id="screen-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" stroke="currentColor" opacity=".16" stroke-width="1.5" />
+    </pattern>
+  </defs>
+  <g stroke="currentColor">
+    <path d="M5 155H452M44 163h64m218 4h105" opacity=".35"/>
+    <rect x="22" y="9" width="237" height="141" rx="9" fill="#071c33"/>
+    <rect x="29" y="16" width="223" height="127" rx="4" fill="url(#screen-tint)" stroke="none"/>
+    <path d="M30 36h221M44 49h178v80H44z" opacity=".28"/>
+    <path d="M39 26h1m7 0h1m7 0h1" stroke-width="4"/>
+    <path d="M44 49h178v80H44z" fill="url(#screen-grid)" stroke="none"/>
+    <path d="M44 89h178M133 49v80" opacity=".55" stroke-width="1"/>
+    <path d={wavePath(5)} transform="translate(46 57) scale(.27 .32)" stroke="#d9f0ff" stroke-width="7"/>
+    <path d="M6 148h269l-6 7H13z" fill="#4874a0"/>
+    <path d="M121 148h37" stroke="#0a2239" stroke-width="4"/>
+    <g transform="translate(216 55) rotate(-3 83 55)">
+      <rect width="170" height="112" rx="9" fill="#081b33"/>
+      <rect x="6" y="6" width="158" height="100" rx="4" fill="url(#screen-tint)" stroke="none"/>
+      <path d="M22 22h30m6 0h16" stroke-width="4" opacity=".55"/>
+      <text x="19" y="61" fill="#f4fbff" stroke="none" font-size="20">2x + 1 = 5</text>
+      <path d="M22 76q36-3 67 0m-66 5 40-1" opacity=".7"/>
+      <path d="M106 38c-31-3-36 31-4 31 33 0 27-31-3-29" stroke="#79bfff" stroke-width="2.6"/>
+    </g>
+    <path d="m348 145 42-74q4-4 7 3l-42 74-10 8z" fill="#d9eaff"/>
+    <g transform="translate(397 43)">
+      <rect width="60" height="112" rx="10" fill="#061b2c"/>
+      <rect x="5" y="5" width="50" height="102" rx="6" stroke="none" fill="url(#screen-tint)"/>
+      <path d="M24 9h12M15 30h29m-29 8h20m-20 8h25" opacity=".65"/>
+      <circle cx="30" cy="75" r="14" stroke="#7ec0ff"/>
+      <path d="m23 75 5 5 10-11" stroke="#f4fbff" stroke-width="3"/>
+    </g>
+    <path d="m290 21 4 7 7 3-7 3-4 7-3-7-7-3 7-3zM321 9v9m-5-4h10" />
+  </g>
+</svg>
+<style>
+  .study-devices { display: block; width: min(93%, 410px); height: auto; margin: 26px 0 0; color: var(--moon); }
+  @media (max-width: 840px) {
+    .study-devices { width: min(76%, 310px); margin: 18px auto 0; }
+  }
+</style>

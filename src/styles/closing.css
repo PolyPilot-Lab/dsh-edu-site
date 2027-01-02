@@ -66,14 +66,17 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.dl b { font-size: 21px; }
+.dl b { font-size: clamp(17px, 1.65vw, 21px); }
 .dl small {
   display: block;
   margin-top: 2px;
   font-size: 14px;
   color: var(--ink-2);
 }
-.dl small span { white-space: nowrap; }
+.dl small span, .download-action { white-space: nowrap; }
+.dl small + small { color: var(--moon); font-size: 13px; }
+.web-trial small { max-width: 25em; }
+.download-help code { overflow-wrap: anywhere; }
 .download-action {
   gap: 8px;
   color: var(--accent);
@@ -156,11 +159,14 @@
   .download-terms { font-size: 15px; }
   .dl {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-    padding: 18px 0;
+    gap: 4px 8px;
+    padding: 16px 0;
   }
   .dl .device { display: none; }
-  .dl b { font-size: 19px; }
+  .dl .dl-copy { display: contents; }
+  .dl small { grid-column: 1 / -1; margin: 0; }
+  .dl .download-action { grid-area: 1 / 2; }
+  .dl b { font-size: clamp(16px, 4.8vw, 19px); }
   .dl small { font-size: 13px; }
   .download-action { font-size: 14px; gap: 4px; }
   .download-links { gap: 0 16px; }
