@@ -1,4 +1,4 @@
-import { elimination, positives, wavePath, waveY } from '../lib/home-lab';
+import { elimination, firstPeak, positives, wavePath, waveY } from '../lib/home-lab';
 
 export function mountHomeLab(root: HTMLElement, onChange: () => void) {
   const one = (selector: string) => root.querySelector<HTMLElement>(selector)!;
@@ -7,7 +7,10 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
   const ranges = [...root.querySelectorAll<HTMLInputElement>('.home-adjust input')];
   const readings = [...root.querySelectorAll<HTMLElement>('.home-reading')];
   const wave = root.querySelector<SVGPathElement>('#home-wave')!;
+  // FilmPreview temporarily moves this panel outside the chapter's DOM.
   const trace = one('.home-trace');
+  const peak = one('#home-peak');
+  const ratio = one('#home-overshoot');
   const cells = [...root.querySelectorAll<HTMLElement>('.home-matrix span')];
   // The small slate beside the experiment shares the full chart's data.
   const slate = root.closest('.demo-row')!.querySelector<SVGSVGElement>('.tutor-slate')!;
@@ -65,6 +68,10 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
       const curve = wavePath(value);
       wave.setAttribute('d', curve);
       chalk.setAttribute('d', curve);
+      const { fraction, y, overshoot } = firstPeak(value);
+      peak.style.left = 100 * fraction + '%';
+      peak.style.top = y / 2 + '%';
+      ratio.textContent = '过冲 ' + overshoot.toFixed(2) + '%';
     } else if (i === 1) {
       const { trueCount, falseCount, percent } = positives(value);
       one('#home-posterior').textContent = percent.toFixed(1) + '%';
@@ -83,8 +90,8 @@ export function mountHomeLab(root: HTMLElement, onChange: () => void) {
       });
       one('#home-operation').textContent = step.op;
       one('#home-matrix-note').textContent = value === elimination.length - 1
-        ? '由最后一列读出解，x = 1，y = 2，z = 3。'
-        : '竖线左边是三个未知数的系数，右边是常数项。';
+        ? '秩为 2。令 z = t，则 x = 7 − 2t，y = t − 1。'
+        : '左边是各传感器的响应系数，右边是读数。';
     }
   }
 

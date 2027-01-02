@@ -99,7 +99,7 @@ test('handwriting leaves room for the formula and keeps the lecture slider still
     }, step);
     assert.equal(await top(), initial);
     const lit = page.locator('#demo-source mark.lit');
-    assert.equal(await lit.textContent(), ['Doors open', 'starts at 19:00', 'Last entry', '30 minutes before'][step - 1]);
+    assert.equal(await lit.textContent(), ['uniform stellar disk', 'non-grazing transit', 'combined light dips by 0.8%', '20% of the baseline flux'][step - 1]);
     assert.equal(await page.textContent('#lecture-tip'), await lit.getAttribute('data-note'));
   }
 });

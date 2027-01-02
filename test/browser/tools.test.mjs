@@ -127,15 +127,15 @@ test('all five tools and three experiments can be explored by keyboard with moti
   assert.equal(await p.textContent('#home-posterior'), '95.0%');
   await p.press('#home-tab-bayes', 'ArrowRight');
   await p.press('#home-matrix', 'End');
-  assert.match(await p.textContent('#home-matrix-note'), /x = 1，y = 2，z = 3/);
+  assert.match(await p.textContent('#home-matrix-note'), /秩为 2.*x = 7 − 2t，y = t − 1/);
   await p.press('#home-voice-step', 'End');
   assert.equal(await p.locator('#demo-voice [data-pending]').count(), 0);
   await p.press('#home-incidence', 'Home');
   assert.equal(await p.textContent('#water-angle'), '0.0°');
   await p.press('#home-scratch-split', 'End');
-  assert.match(await p.innerText('#demo-scratch .diagnosis'), /120 − 50 − 30 = 40 元/);
+  assert.match(await p.innerText('#demo-scratch .diagnosis'), /甲产 24，乙就该产 42/);
   await p.press('#home-reference', 'ArrowRight');
-  assert.equal(await p.textContent('#demo-source mark.lit'), 'starts at 19:00');
+  assert.equal(await p.textContent('#demo-source mark.lit'), 'non-grazing transit');
   await p.press('#choose-labs', 'Enter');
   assert.ok(p.url().endsWith('#demo-labs'));
   await state(p, 'labs', 'paused');

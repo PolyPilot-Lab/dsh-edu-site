@@ -65,6 +65,20 @@ export function mountHomeScratch(root: HTMLElement) {
   show(0);
   slider.hidden = false;
   root.querySelector<HTMLElement>('.seam')!.hidden = false;
+  const choices = root.querySelector<HTMLElement>('.capacity')!;
+  const buttons = choices.querySelectorAll('button');
+  const markers = root.querySelectorAll<SVGGElement>('[data-cap]');
+  const results = root.querySelectorAll<HTMLElement>('[data-result]');
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((other, i) => {
+        other.setAttribute('aria-pressed', String(i === index));
+        markers[i].style.display = i === index ? '' : 'none';
+        results[i].hidden = i !== index;
+      });
+    });
+  });
+  choices.hidden = false;
   return {
     frame(value: number) {
       progress = value;

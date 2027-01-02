@@ -1,48 +1,35 @@
+---
+import { equilibrium, symmetric, netDemand } from '../lib/cournot';
+const cap = 24;
+const answer = equilibrium(cap);
+const samples = [12, 24, 30, 36, 48];
+const u = (k: number) => 36 + 6 * k;
+const v = (q: number) => 186 - 3 * q;
+const path = (firm: 'x' | 'y') => [0, symmetric, 48]
+  .map((k, i) => (i ? 'L' : 'M') + u(k) + ' ' + v(equilibrium(k)[firm])).join('');
+---
 <div class="scratch-work">
   <header>
-    <div>
-      <h3>校园咖啡摊赚了 70 元吗？</h3>
-      <p>每杯售价 12 元，可变成本 5 元。<br/>售出 10 杯，固定摊位费 30 元。</p>
-    </div>
-    <svg class="coffee" viewBox="0 0 132 104" aria-hidden="true" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path fill="var(--surface-low)" stroke="none" d="M17 63C7 32 43 13 76 17C129 23 130 86 82 91Q27 99 17 63"/>
-      <ellipse cx="60" cy="86" rx="51" ry="9" fill="var(--surface-high)" stroke="none"/>
-      <path d="M5 77Q54 68 115 77Q108 93 60 93Q12 93 5 77Z" fill="var(--card)"/>
-      <path d="M6 78Q52 91 114 78M24 85Q39 90 63 89" stroke="var(--outline)" stroke-width="1.4"/>
-      <path d="M94 43C124 31 118 65 88 67L91 60C106 60 113 43 94 50Z" fill="var(--card)"/>
-      <path d="M21 38Q22 69 45 80Q59 85 74 80Q96 67 97 38Z" fill="var(--accent-soft)"/>
-      <path d="M75 49Q86 50 95 43Q91 68 73 79Q61 84 49 80Q76 78 75 49Z" fill="var(--paint)" opacity=".25" stroke="none"/>
-      <path d="M29 51Q31 62 40 68" stroke="var(--card)" stroke-width="4"/>
-      <ellipse cx="59" cy="38" rx="38" ry="12" fill="var(--card)"/>
-      <ellipse cx="59" cy="39" rx="32" ry="8" fill="var(--accent)" stroke="none"/>
-      <path d="M59 45C54 40 44 41 46 37Q48 33 59 38Q68 33 72 37C74 41 64 40 59 45Z" fill="var(--on-accent)" stroke="none"/>
-      <path d="M39 38L42 36M78 37L81 38" stroke="var(--on-accent)"/>
-      <path d="M48 24C51 17 41 18 46 11M60 22C66 15 52 13 60 4M72 23C76 18 67 16 73 11" stroke="var(--paint)" stroke-width="2.6"/>
-      <g transform="rotate(-26 108 87)">
-        <ellipse cx="108" cy="87" rx="11" ry="7" fill="var(--accent)"/>
-        <path d="M98 87C106 82 109 92 118 87" stroke="var(--on-accent)" stroke-width="1.4"/>
-      </g>
-      <path d="M95 10V22M89 16H101M14 47v8M10 51h8" stroke="var(--mark)"/>
-    </svg>
+    <h3>甲厂限产，乙厂还该生产 36 吗？</h3>
+    <p>古诺双寡头同时选产量 x、y，市场价格 P = 120 − x − y。两厂边际成本均为 12，只有甲厂受限，<strong>x ≤ {cap}</strong>。</p>
   </header>
   <div class="notebook">
     <div class="lines">
-      <div><small class="heading">学生草稿（元）</small></div>
-      <div><small>①</small><span>12 × 10 =</span><strong>120</strong></div>
-      <div><small>②</small><span>5 × 10 =</span><strong>50</strong></div>
-      <div><small>③</small><span>120 − 50 =</span><strong>70</strong></div>
+      <div><small class="heading">学生草稿 · 求纳什均衡</small></div>
+      <div><small>①</small><span>π<sub>乙</sub> = ({netDemand} − x − y)y</span></div>
+      <div><small>②</small><span>不限产　x = y = {symmetric}</span></div>
+      <div><small>③</small><span class="substitute">x = {cap}，y = </span><strong>{symmetric}</strong></div>
     </div>
     <div class="corrections" aria-hidden="true">
       <div class="lines">
         <div><span>批注</span></div>
-        <div><span>✓ 收入</span></div>
-        <div><span>✓ 可变成本</span></div>
+        <div><span>✓ 利润</span></div>
+        <div><span>✓ 对称解</span></div>
         <div>
-          <svg viewBox="0 0 150 64" preserveAspectRatio="none">
-            <path d="M76 10C40 -3 5 9 5 32S46 64 79 53C111 40 95 3 59 7M99 33Q118 18 145 27L135 17M145 27L132 32"/>
+          <svg viewBox="0 0 116 54" preserveAspectRatio="none">
+            <path d="M44 6C22 0 2 9 3 28S28 53 49 44C68 36 61 3 31 5M65 28Q81 14 111 22L101 12M111 22L98 28"/>
           </svg>
-          <b>40</b>
+          <b>{answer.y}</b>
         </div>
       </div>
     </div>
@@ -55,38 +42,56 @@
   </div>
   <div class="ends" aria-hidden="true"><span>批注</span><span>原稿</span></div>
   <div class="diagnosis">
-    <span data-line hidden>向右拖动分隔线，看看哪一步漏算了成本。</span>
-    <span data-line hidden>前两步都对。每杯的可变成本里包含摊位费吗？</span>
-    <span data-line>第③步漏减了摊位费。利润为 <strong>120 − 50 − 30 = 40 元。</strong></span>
+    <span data-line hidden>向右拉开批注。第③步只改了甲的产量，乙还能靠增产多赚吗？</span>
+    <span data-line hidden>对 y 求偏导。若 x = 24、y = 36，乙的边际利润为 12，仍有增产动机。</span>
+    <span data-line>乙的最优反应是 <strong>y = (108 − x) / 2</strong>。甲产 24，乙就该产 <strong>{answer.y}</strong>。此时甲的边际利润仍为 {answer.marginalProfit}，产能上限确实有效。</span>
   </div>
+  <details>
+    <summary>如果甲厂扩产，均衡怎么变？</summary>
+    <figure>
+      <svg viewBox="0 0 382 222" role="img" aria-label="横轴是甲厂产能，纵轴是均衡产量。上限从零升至 36，甲增产、乙减产。再扩产，两厂产量都保持在 36。">
+        <g fill="none" stroke="var(--outline)" stroke-width="1.3">
+          <path d="M36 10V186H369"/>
+          <path d="M36 24H324M36 78H324M252 78V186" stroke-dasharray="4 5"/>
+        </g>
+        <g fill="var(--ink-2)">
+          <text x="7" y="30">54</text><text x="7" y="84">36</text>
+          <text x="19" y="191">0</text><text x="243" y="207">36</text><text x="279" y="207">甲厂产能</text>
+        </g>
+        <path d={path('x')} fill="none" stroke="var(--mark)" stroke-width="4"/>
+        <path d={path('y')} fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 4"/>
+        <text x="57" y="135" fill="var(--mark)">甲产量</text><text x="119" y="18" fill="var(--ink)">乙产量</text>
+        <text x="268" y="63" fill="var(--ink-2)">各产 36</text>
+        {samples.map((k) => (
+          <g data-cap={k} style={k !== cap ? 'display:none' : undefined}>
+            <path d={'M' + u(k) + ' 12V186'} stroke="var(--paint)" opacity=".65" stroke-dasharray="3 3"/>
+            <circle cx={u(k)} cy={v(equilibrium(k).x)} r="7" fill="var(--mark)" stroke="var(--card)" stroke-width="2"/>
+            <circle cx={u(k)} cy={v(equilibrium(k).y)} r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>
+          </g>
+        ))}
+      </svg>
+      <figcaption>
+        <div class="capacity" hidden role="group" aria-label="调整甲厂产能">
+          {samples.map((k) => <button type="button" aria-pressed={k === cap ? 'true' : 'false'}>{k}</button>)}
+        </div>
+        <div aria-live="polite">
+          {samples.map((k) => <p data-result hidden={k !== cap}>产能 {k}　甲产 {equilibrium(k).x}，乙产 {equilibrium(k).y}，价格 {equilibrium(k).price}。</p>)}
+        </div>
+        <p>产能在 36 以内时，甲每扩产 2，乙就少产 1。超过 36 后，继续扩产也不会改变均衡。</p>
+      </figcaption>
+    </figure>
+  </details>
 </div>
-
 <style>
   .scratch-work {
     container-type: inline-size;
     display: grid;
-    grid-template-rows: auto 196px auto minmax(3.3em, auto);
-    gap: 8px;
+    grid-template-rows: auto clamp(172px, 35cqi, 212px) auto auto auto;
+    gap: 6px;
     font-size: clamp(14px, 1.1vw, 16px);
   }
-  header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 24%;
-    gap: 6px;
-    align-items: center;
-    width: min(100%, 510px);
-    margin-inline: auto;
-  }
-  h3 { margin: 0; }
-  p {
-    margin: 4px 0 0;
-    color: var(--ink-2);
-    font-size: clamp(13px, 3.5cqi, 16px);
-  }
-  .coffee { width: 100%; color: var(--accent); }
-  @container (width < 300px) {
-    header { grid-template-columns: minmax(0, 1fr) 20%; }
-  }
+  h3, p { margin: 0; }
+  p { margin-top: 6px; color: var(--ink-2); }
   .notebook {
     position: relative;
     user-select: none;
@@ -96,54 +101,75 @@
     border-top: 1px solid var(--hairline);
   }
   .lines {
-    width: min(100% - 48px, 480px);
+    width: min(100% - 44px, 500px);
     margin-inline: auto;
-    font: 700 clamp(15px, 5.8cqi, 28px)/1 var(--site-font);
+    font: 600 clamp(14px, 4.8cqi, 24px)/1 var(--site-font);
     height: 100%;
   }
   .lines > div {
     height: 25%;
     display: grid;
-    grid-template-columns: 10% 40% 16% 34%;
+    grid-template-columns: 9% 66% 25%;
     align-items: center;
     position: relative;
     white-space: nowrap;
   }
   small {
-    font: 500 clamp(13px, 3cqi, 16px)/1 var(--site-font);
+    font: 500 clamp(12px, 3cqi, 16px)/1 var(--site-font);
     color: var(--ink-2);
   }
-  .heading { grid-column: 1 / 4; }
-  .lines span { text-align: right; }
-  .lines strong { text-align: center; }
+  .heading { grid-column: 1 / 3; }
+  .lines .substitute { grid-column: 2; width: 69%; text-align: right; }
+  .lines strong { position: absolute; left: 54%; width: 15%; text-align: center; font-weight: inherit; }
+  header strong { white-space: nowrap; font-weight: inherit; }
+  .lines sub { font-size: .65em; }
   .corrections,
-  #home-scratch-split {
-    position: absolute;
-    inset: 0;
-  }
-  .corrections {
-    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
-  }
-  .corrections span,
-  .corrections b {
-    grid-column: 4;
+  #home-scratch-split { position: absolute; inset: 0; }
+  .corrections { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+  .corrections span, .corrections b {
+    grid-column: 3;
     text-align: center;
-    color: var(--ink-2);
+    color: var(--mark);
     font: 600 clamp(12px, 3cqi, 16px)/1.4 var(--site-font);
     white-space: nowrap;
   }
-  .corrections b { color: var(--mark); font: inherit; }
+  .corrections b { font: inherit; }
   .corrections svg {
     position: absolute;
-    left: 49%;
-    width: 27%;
-    height: 1.55em;
+    left: 54%;
+    width: 29%;
+    height: 1.7em;
     stroke: var(--mark);
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 3;
   }
+  .diagnosis { display: grid; }
+  .diagnosis span { grid-area: 1 / 1; }
+  .diagnosis span[hidden] { display: block !important; visibility: hidden; }
+  @container (width < 360px) {
+    .corrections span { text-align: left; padding-left: 1px; }
+    .lines > div { grid-template-columns: 9% 63% 28%; }
+    .lines .substitute { width: 71.5%; }
+  }
+  summary { line-height: 44px; cursor: pointer; color: var(--accent); font-weight: 600; }
+  details { border-top: 1px dashed var(--rule); }
+  figure { margin: 0; }
+  figure svg { display: block; width: min(100%, 408px); margin: auto; font-size: 17px; }
+  .capacity:not([hidden]) { display: flex; justify-content: center; gap: 5px; }
+  .capacity button {
+    flex: 1;
+    max-width: 62px;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--accent);
+    background: var(--surface-low);
+    border-radius: var(--r-sm);
+    border: none;
+  }
+  .capacity button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  [data-result] { text-align: center; color: var(--accent); }
   .seam {
     position: absolute;
     inset: 0 auto 0 var(--cut);
@@ -153,7 +179,7 @@
     position: absolute;
     left: -2px;
     top: 50%;
-    width: 40px;
+    width: clamp(31px, 9cqi, 40px);
     max-width: none;
     transform: translate(-50%, -50%);
     background: var(--accent);
@@ -187,6 +213,5 @@
     color: var(--ink-2);
   }
   .scratch-work:has(#home-scratch-split[hidden]) .ends { visibility: hidden; }
-  .diagnosis { align-self: start; }
   .diagnosis strong { white-space: nowrap; color: var(--mark); }
 </style>

@@ -61,5 +61,9 @@ test('scratch annotations stay registered with all four original lines', async (
     );
     assert.equal(original.length, 4);
     assert.deepEqual(corrections, original);
+    const number = await page.locator('#demo-scratch .lines strong').boundingBox();
+    const ink = await page.locator('#demo-scratch .corrections svg').boundingBox();
+    // The circle occupies the first 60 of the 116 SVG units; the rest is an arrow.
+    assert.ok(Math.abs(number.x + number.width / 2 - (ink.x + ink.width * 30 / 116)) < 3);
   }
 });

@@ -248,7 +248,7 @@ test('keyboard lab changes dismiss the previous experiment’s hint', async (t) 
   assert.equal(await buddy.getAttribute('aria-pressed'), 'false');
   assert.notEqual(await p.innerText('#demo-labs .demo-hint'), fourier);
   await buddy.press('Enter');
-  assert.match(await p.innerText('#hint-labs'), /患病率/);
+  assert.match(await p.innerText('#hint-labs'), /次品率/);
   await p.press('#home-tab-bayes', 'ArrowRight');
   await buddy.press('Space');
   assert.match(await p.innerText('#hint-labs'), /高亮的那一行/);

@@ -15,13 +15,13 @@ const examples = [
     id: 'labs',
     subject: '大学数学',
     label: '互动实验',
-    headline: '先猜，再动手验证。',
-    hint: '波形、概率、矩阵，挑一个实验。先猜结果，再拖动滑杆验证。',
+    headline: '猜一猜，再验证。',
+    hint: '比较傅里叶级数的峰值、贝叶斯判别阈值和矩阵的秩。拖动滑杆验证你的判断。',
     icon: 'M2 12h20M2 12C6 -7 10 31 14 12S21 12 22 12',
     tips: [
-      '盯住方波的拐角。叠加更多谐波，小尖峰会消失吗？',
-      '把患病率调低。阳性的人里，哪一类占得更多？',
-      '对比前后两步。高亮的那一行里，哪个数变成了零？',
+      '把超出平台的高度除以跳跃高度。项数增加时，比值趋近多少？',
+      '把次品率调到 5%。真报警和误报警的数量一样吗？',
+      '高亮的那一行如果全为零，还能确定第三个未知数吗？',
     ],
     Demo: HomeLab,
   },
@@ -29,11 +29,11 @@ const examples = [
     id: 'voice',
     subject: '数据结构',
     label: '逐句板书',
-    headline: '下一个轮到谁？',
-    hint: '跟着板书看广度优先遍历。没看清谁先入队，就往回拖一步。',
+    headline: '找到终点，就能停吗？',
+    hint: '在带权图上跑一遍 Dijkstra。对照第 2 步和第 4 步，找出终点距离被改写的原因。',
     icon: 'M3 20h18M4 16l1-4L16 1l4 4L9 16l-5 1Zm10-13 4 4',
     tips: [
-      '退到第 2 步。C 比 D 先入队，谁该先出来？',
+      '退到第 2 步。E 暂时是 10，绕经 D 会更短吗？',
     ],
     Demo: HomeVoice,
   },
@@ -41,11 +41,11 @@ const examples = [
     id: 'branch',
     subject: '大学物理',
     label: '分支追问',
-    headline: '换个角度再试。',
-    hint: '沿着光路追问一步。入射角变大时，水里的光线怎么走？',
+    headline: '折射光去哪儿了？',
+    hint: '调大水中的入射角，找到折射光贴着界面前进的那一刻。再多转一点，会发生什么？',
     icon: 'M6 4v15m-3-3 3 3 3-3M6 8c0 6 12 0 12 7v4m-3-3 3 3 3-3',
     tips: [
-      '看水里的虚线。如果没有折射，光会沿着它继续走。',
+      '把折射角设为 90°，再用斯涅尔定律倒推入射角。',
     ],
     Demo: HomeBranch,
   },
@@ -53,23 +53,23 @@ const examples = [
     id: 'scratch',
     subject: '经济学',
     label: '草稿批注',
-    headline: '少算了哪笔钱？',
-    hint: '读一遍咖啡摊的账，再拉开批注，看看哪一步少算了成本。',
+    headline: '对手限产，我该增产吗？',
+    hint: '在古诺博弈中找出失效的对称假设。拉开批注，再改动产能上限，检验新的均衡。',
     icon: 'M3 5h10M3 11h8M3 17h7m3-2 3 3 6-8',
     tips: [
-      '就算一杯咖啡都没卖，哪笔钱也得付？',
+      '先固定甲的产量。将乙的利润对自己的产量求导，结果是零吗？',
     ],
     Demo: HomeScratch,
   },
   {
     id: 'source',
-    subject: '大学英语',
+    subject: '科技英语',
     label: '讲义原页',
-    headline: '答案藏在哪句？',
-    hint: '读一遍天文台的英文通知。先从原文找依据，再揭开答案。',
+    headline: '这颗行星有多大？',
+    hint: '从英文观测记录中分离伴星的光，再用凌日深度估算行星与主星的半径比。',
     icon: 'M2 4q6-2 10 1 4-3 10-1v15q-5-2-10 1-5-3-10-1V4Zm10 1v15',
     tips: [
-      '找找 last entry。它和讲座开始的时间一样吗？',
+      '留意 combined light。凌日遮住的究竟是哪颗星的光？',
     ],
     Demo: HomeSource,
   },
@@ -84,7 +84,7 @@ const examples = [
         <p class="eyeline">客户端实录 · 傅里叶级数</p>
         <h2 id="tools-title">一页课件，怎么练？</h2>
         <p class="film-intro">跟着板书看例题，拖动滑杆，把正弦波叠成方波。再换道题，试试自己能不能做对。</p>
-        <p class="buddy-guide">下方五门课，点皮皮看解题提示。</p>
+        <p class="buddy-guide">下方是五门课的网页示例，点皮皮看解题提示。</p>
         <button class="guide-switch" type="button" role="switch" aria-checked="true" aria-label="滚动与自动演示">
           <span aria-hidden="true"></span>
           <span class="on">滚动看变化，停下接着播</span>
