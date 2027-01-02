@@ -10,16 +10,13 @@ for (const [width, height, tools] of [
   test(`device options remain readable at ${width}×${height} with scripts off`, async (t) => {
     const page = await home(t, { width, height, tools, javaScriptEnabled: false });
     const choices = page.locator('#download .dl');
-    assert.equal(await choices.count(), 3);
+    assert.equal(await choices.count(), 2);
+    assert.equal(await page.locator('#trial, a[href$="#trial"]').count(), 0);
     for (const [file, label] of [[release.android, /Android 手机和平板.*arm64-v8a/s], [release.macos, /macOS.*Apple 芯片/s]]) {
       const link = page.locator(`#download a[href="${file.url}"]`);
       assert.match(await link.innerText(), label);
       assert.ok((await link.innerText()).includes(Math.round(file.bytes / 1024 ** 2) + ' MiB'));
     }
-    const web = page.locator('#download .web-trial');
-    assert.match(await web.innerText(), /iPhone.*iPad.*Windows.*Linux/s);
-    const url = new URL(await web.getAttribute('href'), page.url());
-    assert.equal(url.href, new URL('#trial', tools ? new URL('../', page.url()) : page.url()).href);
     for (const link of await choices.all()) {
       assert.ok(await link.evaluate((el) => {
         const { left, right, height } = el.getBoundingClientRect();
@@ -32,12 +29,10 @@ for (const [width, height, tools] of [
   });
 }
 
-test('the mobile web link starts an interactive example without loading the film', async (t) => {
+test('the mobile download button goes straight to the installers without loading the film', async (t) => {
   const page = await home(t, { width: 390, height: 844, isMobile: true, hasTouch: true });
-  await page.tap('.platforms a');
-  assert.equal(new URL(page.url()).hash, '#trial');
-  const slider = page.locator('#trial-x');
-  await slider.press('End');
-  assert.equal(await slider.inputValue(), '2');
+  await page.tap('.study-actions .download-cta');
+  assert.equal(new URL(page.url()).hash, '#download');
+  assert.equal(await page.locator('#download .dl').count(), 2);
   assert.equal(await page.locator('#client-demo video').getAttribute('src'), null);
 });

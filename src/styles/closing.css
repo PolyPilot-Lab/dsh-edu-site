@@ -75,7 +75,6 @@
 }
 .dl small span, .download-action { white-space: nowrap; }
 .dl small + small { color: var(--moon); font-size: 13px; }
-.web-trial small { max-width: 25em; }
 .download-help code { overflow-wrap: anywhere; }
 .download-action {
   gap: 8px;
