@@ -1,24 +1,24 @@
 ---
-import { tangents, construction, curve, px } from '../lib/tangent';
+import { tangents, construction, curve, formula, px } from '../lib/tangent';
 import '../styles/tangent.css';
 const first = tangents[0];
-const { cx, cy, line, target } = construction(first, first.start);
+const { cx, cy, line } = construction(first, first.start);
 ---
-<section id="trial" class="tangent" aria-labelledby="trial-title" tabindex="-1">
+<section id="trial" class="tangent" data-challenges={JSON.stringify(tangents)} aria-labelledby="trial-title" tabindex="-1">
   <div class="container trial-grid">
     <header>
-      <p class="eyeline">网页试学　/　微积分</p>
-      <h2 id="trial-title">切线在哪儿变平？</h2>
-      <p class="deck">拖动蓝点，让蓝色切线和水平虚线重合。</p>
+      <p class="eyeline">网页试学　/　非线性力学</p>
+      <h2 id="trial-title">{first.title}</h2>
+      <p class="deck">{first.prompt}</p>
     </header>
 
     <div class="tangent-sheet">
       <div class="trial-label">
-        <strong id="trial-formula">y = {first.formula}</strong>
-        <span id="trial-count">第 1 题 / 共 {tangents.length} 题</span>
+        <strong id="trial-formula">{formula(first)}</strong>
+        <span id="trial-count">1 / {tangents.length}</span>
       </div>
       <svg id="trial-plot" viewBox="0 0 520 272" width="520" height="272" role="img" aria-labelledby="trial-chart-title">
-        <title id="trial-chart-title">函数曲线与蓝点处的切线</title>
+        <title id="trial-chart-title">双阱势能曲线与蓝点处的切线</title>
         <defs>
           <clipPath id="trial-frame"><rect x="14" y="6" width="492" height="230" /></clipPath>
           <linearGradient id="trial-wash" x2="0" y2="1">
@@ -27,7 +27,7 @@ const { cx, cy, line, target } = construction(first, first.start);
           </linearGradient>
         </defs>
         <g fill="none" stroke="var(--outline)" stroke-width="1.4">
-          <path d="M22 236H501l-6-4m6 4-6 4M260 246V8l-4 6m4-6 4 6"/>
+          <path d="M22 236H501l-6-4m6 4-6 4M22 236V8l-4 6m4-6 4 6"/>
           {[-2,-1,0,1,2].map((x) => (
             <g>
               <path d={`M${px(x)} 236v5`}/>
@@ -35,11 +35,10 @@ const { cx, cy, line, target } = construction(first, first.start);
             </g>
           ))}
         </g>
-        <g fill="var(--ink-2)"><text x="498" y="261">x</text><text x="239" y="22">y</text></g>
-        <path id="trial-area" d={curve(first) + 'V236H52Z'} fill="url(#trial-wash)" />
+        <g fill="var(--ink-2)"><text x="498" y="261">x</text><text x="31" y="23">U</text></g>
+        <path id="trial-area" d={curve(first) + `V236H${px(-2.25)}Z`} fill="url(#trial-wash)" />
         <path id="trial-curve" d={curve(first)} fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
         <g clip-path="url(#trial-frame)" stroke="var(--mark)" stroke-width="3.5" fill="none">
-          <path id="trial-target" d={target} stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="9 7"/>
           <path id="trial-line" d={line} />
           <path id="trial-drop" d={`M${cx} ${cy} V236`} stroke-width="2" stroke-dasharray="4 6"/>
         </g>
@@ -53,14 +52,18 @@ const { cx, cy, line, target } = construction(first, first.start);
           <input type="range" id="trial-x" min="-2" max="2" step="0.25" value={first.start}
             aria-label="切点的横坐标 x" aria-describedby="trial-title trial-feedback" />
         </label>
-        <p id="trial-feedback" role="status">这一次，目标斜率是 0。</p>
+        <div class="measurements">
+          <span>斜率 U′ = <b id="trial-slope"></b></span>
+          <span>刚度 U″ = <b id="trial-stiffness"></b></span>
+        </div>
+        <p id="trial-feedback" role="status"></p>
         <div class="trial-actions">
           <button type="button" id="trial-hint">看一步提示</button>
-          <button type="button" id="trial-check">核对切线</button>
+          <button type="button" id="trial-check">核对位置</button>
         </div>
       </div>
       <noscript>
-        <p>令导数 2x − 1 等于 0，得到 x = 0.5。开启 JavaScript 后即可拖动蓝点试做。</p>
+        <p>{first.solution}开启 JavaScript 后即可拖动蓝点试做。</p>
       </noscript>
     </div>
 
