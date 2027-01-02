@@ -152,7 +152,16 @@
   box-shadow: 0 6px 30px #a7d7ff45;
 }
 .platforms, .study-actions .star-link { grid-column: 1 / -1; }
+.platforms a {
+  display: inline-flex;
+  align-items: center;
+  margin-left: .7em;
+  min-height: 44px;
+  color: var(--moon);
+  text-underline-offset: .3em;
+}
 .platforms {
+  margin-block: -8px;
   font-size: clamp(13px, 1.1vw, 15px);
   color: var(--mist);
 }
